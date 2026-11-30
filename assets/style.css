@@ -1449,3 +1449,21 @@ nav.bar{grid-template-columns:repeat(5,minmax(0,1fr))!important}.bar a,.bar butt
 #hesapla .calc .ip-q,#hesapla .calc .ip-mh{padding-inline:10px 34px;font-size:.92rem}
 #hesapla .calc .kx-stadd{font-size:.72rem;line-height:1.25}
 #hesapla .calc:not(:has(#svc button:not(:first-child)[aria-pressed=true])) #rowKg{display:none!important}
+
+/* ana 3 hizmet öne, diğerleri ikincil */
+#hesapla .calc .kx-chip-sub{background:#f3f7fb;font-weight:600;color:#44566b}
+#hesapla .calc .kx-chip-sub[aria-pressed=true]{color:#fff}
+#hesapla .calc .kx-chip:nth-child(3){margin-inline-end:6px}
+
+/* ek adresler: alım solda, teslim sağda, aynı sütunda alt alta */
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child>.kx-stop{grid-column:auto;order:3;min-width:0;margin:0!important;padding:0!important;border:0!important;background:none!important}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child>.kx-stop:has([id^=from]){grid-column:1}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child>.kx-stop:has([id^=to]){grid-column:2}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child>.kx-stw{order:4;min-width:0}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child>.kx-stw:not(.kx-stw ~ .kx-stw){grid-column:1}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child>.kx-stw ~ .kx-stw{grid-column:2}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child>.field:has(#from){grid-column:1}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child>.field:has(#to){grid-column:2}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child>.field:has(#from),#hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child>.field:has(#to){order:2}
+#hesapla .calc .kx-stop>label,#hesapla .calc .kx-stop .kx-stx{font-size:.78rem}
+#hesapla .calc .ip-loc[style*="hidden"]{display:none!important}

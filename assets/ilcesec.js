@@ -206,8 +206,11 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
   var row=document.createElement("div");row.className="kx-chips";row.setAttribute("role","group");
   var lb=f.querySelector("label");if(lb)row.setAttribute("aria-label",lb.textContent.replace(/[*]/g,"").trim());
   function sync(){var v=(inp.value||"").trim();[].forEach.call(row.children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===v?"true":"false")})}
-  L.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="kx-chip";b.setAttribute("data-l",t);b.setAttribute("aria-pressed","false");b.textContent=t.replace(/^[^\p{L}\p{N}]+/u,"").trim();
+  var ORD=[0,3,5,1,2,4,6,7,8,9].filter(function(i){return i<L.length});
+  ORD.forEach(function(i,n){var t=L[i];var b=document.createElement("button");b.type="button";b.className="kx-chip";b.setAttribute("data-l",t);b.setAttribute("aria-pressed","false");b.textContent=t.replace(/^[^\p{L}\p{N}]+/u,"").trim();
     b.addEventListener("click",function(){open();var li=[].filter.call(box.querySelectorAll("li"),function(l){return l.textContent===t})[0];if(li)li.dispatchEvent(new MouseEvent("mousedown",{bubbles:true,cancelable:true}));box.style.display="none";sync()});
-    row.appendChild(b)});
+    if(n>=3)b.className+=" kx-chip-sub";row.appendChild(b)});
   f.insertBefore(row,ac);sync();setInterval(sync,300);
+  // hizmet seçili değilse Moto kurye'yi varsayılan seç (alttaki alanlar hizmet seçilince açılır)
+  setTimeout(function(){if(!(inp.value||"").trim()&&!inp.getAttribute("data-def")){var m=row.children[0];if(m)m.click()}},250);
 }catch(e){}})();
