@@ -1397,3 +1397,34 @@ nav.bar{grid-template-columns:repeat(5,minmax(0,1fr))!important}.bar a,.bar butt
 @media(max-width:420px){.corp{grid-template-columns:1fr}}
 @media(min-width:1000px) and (max-width:1439px){.top nav{gap:12px}.top nav>a[href$="/rehber/"],.top nav>a[href$="/teslimat-guvence-sozlesmesi/"],.top nav>a[href$="/teslimatlar/"]{display:none}}
 @media(min-width:1000px) and (max-width:1199px){.top nav>a[href$="/hakkimizda/"],.top nav>a[href$="/nasil-calisir/"],.top nav>a[href$="#ilceler"]{display:none}}
+
+/* === Fiyat hesaplayıcı şablonu 5: koyu kompakt (yalnızca görünüm; fiyat mantığı app.js'te, değişmez) === */
+#hesapla .calc{background:#14293f;border:0;border-radius:22px;padding:12px;gap:12px;box-shadow:0 16px 36px -16px rgba(20,41,63,.6)}
+#hesapla .calc>div:first-child{background:#fff;border-radius:18px;padding:14px;display:grid;gap:12px;color:#14293f}
+#hesapla .calc .field{margin-top:0;gap:5px}
+#hesapla .calc .field>label,#hesapla .calc .field label{font-size:.82rem;color:#2a3f57;font-weight:700}
+#hesapla .calc .ac input,#hesapla .calc .ip-q,#hesapla .calc .ip-mh,#hesapla .calc .ip-adr,#hesapla .calc .ip-il,#hesapla .calc input[type=number]{min-height:46px;padding-block:0;padding-inline:14px 42px;border:1.5px solid #c9dae9;border-radius:12px;background:#fff;color:#14293f;font-weight:600;font-size:1rem}
+#hesapla .calc .ac input:focus,#hesapla .calc .ip-q:focus{border-color:#c9520a;outline:none}
+#hesapla .calc .kx-stadd{min-height:0;padding:4px 0;border:0;background:none;box-shadow:none;color:#9a3d06;font-size:.82rem;font-weight:700;text-decoration:underline;text-align:start;justify-content:flex-start}
+#hesapla .calc .moreopt{margin:0;padding:0;border:0;background:none}
+#hesapla .calc .moreopt summary{font-size:.85rem;font-weight:700;color:#2a3f57;padding:2px 0}
+#hesapla .calc .seg{gap:6px}
+#hesapla .calc .seg button{min-height:56px;padding:8px 4px;border:1.5px solid #c9dae9!important;border-radius:12px;background:#fff!important;box-shadow:none!important;color:#14293f!important;font-size:.84rem;line-height:1.25}
+#hesapla .calc .seg button small{display:block;font-size:.72rem;font-weight:600;color:#4f6076!important;opacity:1}
+#hesapla .calc .seg button[aria-pressed=true]{border:2px solid #c9520a!important;background:#fff1e6!important}
+#hesapla .calc .tmseg button{flex:1 1 calc(33.333% - 6px);padding:8px 4px}
+#hesapla .calc #calcBtn{min-height:52px;border-radius:14px;background:#c9520a!important;box-shadow:none;color:#fff;font-size:1.02rem}
+#hesapla .calc .cerr{margin:0;min-height:0}
+#hesapla .calc .result{text-align:start;padding:14px 16px;border:0;border-radius:18px;background:#ff7a1a;color:#14293f}
+#hesapla .calc .result small,#hesapla .calc .result .note,#hesapla .calc .result #km{color:#14293f}
+#hesapla .calc .result #svcname{color:#14293f}
+#hesapla .calc .price{color:#14293f;font-size:clamp(2.2rem,9vw,2.8rem);margin:2px 0}
+#hesapla .calc .kx-stadd{margin:0;width:auto;font-size:.8rem}
+#hesapla .calc .ip-r{gap:6px}
+#hesapla .calc .ip-adw{margin-top:6px}
+#hesapla .calc .field:has(#from),#hesapla .calc .field:has(#to){min-height:179px!important}
+#hesapla .calc #tm button[data-t=custom]{min-height:44px}
+
+#hesapla .calc .kx-stw{margin-top:-8px}
+#hesapla .calc .result :not(.btn):not(.btn *){color:#14293f}
+#hesapla .calc .result #plbl{color:#14293f!important}
