@@ -89,7 +89,7 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
     var lh=document.createElement("p");lh.className="ip-loch";lh.hidden=true;
     lb.textContent=word==="Teslim"?T("📍 Konumuma gelsin"):T("📍 Konumum");field.classList.add("ip-f");if(lab&&lab.parentNode===field)field.insertBefore(lb,lab.nextSibling);else w.insertBefore(lb,alt);w.insertBefore(lh,alt);
 
-    function lsay(t){lh.textContent=t;lh.hidden=!t}
+    function lsay(t){if(/Farklıysa/.test(t))t="";lh.textContent=t;lh.hidden=!t}
     lb.addEventListener("click",function(){if(!navigator.geolocation){lsay(T("Konum bu cihazda kullanılamıyor; ilçe ve mahalleyi listeden seçin."));return}
       lsay(T("Konumunuz alınıyor…"));lb.disabled=true;
       navigator.geolocation.getCurrentPosition(function(ps){nearMah(ps.coords.latitude,ps.coords.longitude).then(function(r){lb.disabled=false;
@@ -148,7 +148,7 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
 
     var GT=[[/moto/i,T("Moto kurye kapınızda!")],[/evrak/i,T("Evrakınız güvenle yolda!")],[/paket servis|restoran/i,T("Siparişleriniz sıcak sıcak yolda!")],[/express/i,T("Öncelikli, hızlı teslim!")],[/araçlı|aracli/i,T("Büyük gönderiler araçla taşınır!")],[/vip/i,T("Size özel kurye, doğrudan teslim!")],[/vale|şoför|sofor/i,T("Şoförünüz kapınıza gelsin!")],[/uçak|ucak/i,T("Havalimanından kapınıza!")],[/otobüs|otobus/i,T("Otogardan kapınıza!")]];
     var gb=g.querySelector("b"),gi=g.querySelector(".kx-ez-ic"),gh=g.querySelector(".kx-ez-h");
-    function gsay(t){gh.textContent=t;gh.hidden=!t}
+    function gsay(t){if(/Farklıysa/.test(t))t="";gh.textContent=t;gh.hidden=!t}
     function gset(v){var t=T("Kurye kapınıza gelsin!");GT.forEach(function(x){if(x[0].test(v))t=x[1]});gb.textContent=t;var e=(v||"").trim().split(/\s+/)[0];gi.textContent=e&&!/[a-zçğıöşü0-9]/i.test(e)?e:"🏍️"}
     function gloc(el,word){if(!navigator.geolocation){gsay(T("Konum bu cihazda kullanılamıyor; ilçe ve mahalleyi aşağıdan seçin."));return}gsay(T("Konumunuz alınıyor…"));
       navigator.geolocation.getCurrentPosition(function(ps){nearMah(ps.coords.latitude,ps.coords.longitude).then(function(r){
@@ -158,7 +158,7 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
     g.querySelector(".nb-go").onclick=function(){gloc(from,"Alım noktası")};
     g.querySelector(".nb-go2").onclick=function(){gloc(to,"Teslim noktası")};
     var near=w.querySelector(".nb-go"),own=w.querySelector(".nb-go2"),hint=w.querySelector(".kx-ez-h");
-    function say(t){hint.textContent=t;hint.hidden=!t}
+    function say(t){if(/Farklıysa/.test(t))t="";hint.textContent=t;hint.hidden=!t}
     near.onclick=function(){if(!navigator.geolocation){say(T("Konum bu cihazda kullanılamıyor; mahallenizi aşağıdan seçin."));return}say(T("Konumunuz alınıyor…"));
       navigator.geolocation.getCurrentPosition(function(ps){var lat=ps.coords.latitude,lon=ps.coords.longitude;if(!window.__ekNearestMah){say("");return}
         window.__ekNearestMah(lat,lon).then(function(r){if(r&&to.__ipSet&&to.__ipSet(r.il,r.mah+" Mah, "+r.il,r.mah)&&(!window.__kxGeo||__kxGeo(to,lat,lon)))say(T("📍 Teslim mahallesi konumunuza göre seçildi: ")+r.mah+", "+r.il+T(". Farklıysa aşağıdan değiştirin."));else say(T("Konumunuza yakın bir mahalle bulunamadı; mahallenizi aşağıdan seçin."))})},
@@ -184,7 +184,7 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
     el.dataset.ll=(+lat).toFixed(5)+","+(+lon).toFixed(5);
     var a=document.getElementById(el.id+"Adr");if(!a)return true;var h=document.getElementById(el.id+"AdrH");
     if(a.value&&!a.dataset.auto)return true;
-    function say(t){if(h){h.textContent=t;h.hidden=!t}}
+    function say(t){if(/Farklıysa/.test(t))t="";if(h){h.textContent=t;h.hidden=!t}}
     function get(u,pick){var ctl=window.AbortController?new AbortController():null;if(ctl)setTimeout(function(){ctl.abort()},6000);return fetch(u,ctl?{signal:ctl.signal}:{}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(pick)}
     function put(road,no){if(!road)return false;if(a.value&&!a.dataset.auto)return true;a.value=road+(no?" No:"+no:"");a.dataset.auto="1";a.dispatchEvent(new Event("input",{bubbles:true}));a.dataset.auto="1";say(kxT("📍 Konumunuzdan bulundu. Bina ve kapı numarasını kontrol edip düzeltebilirsiniz."));return true}
     say(kxT("Sokak bilgisi aranıyor…"));
@@ -195,3 +195,19 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
     return true};
   document.addEventListener("input",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("ip-adr")&&e.isTrusted){delete t.dataset.auto;var h=document.getElementById(t.id+"H");if(h)h.hidden=true}},true);
 })();
+
+// Şablon 5: hizmet düğmeleri (yalnızca görünüm; seçim mevcut listeye aktarılır, fiyat mantığı app.js'te)
+;(function(){try{
+  var inp=document.getElementById("svcsel");if(!inp||inp.__kc)return;inp.__kc=1;
+  var ac=inp.closest(".ac"),f=inp.closest(".field"),box=ac&&ac.querySelector(".acl");if(!f||!box)return;
+  function open(){inp.dispatchEvent(new Event("focus"))}
+  function labels(){open();var a=[].map.call(box.querySelectorAll("li"),function(l){return l.textContent});box.style.display="none";return a}
+  var L=labels();if(!L.length)return;
+  var row=document.createElement("div");row.className="kx-chips";row.setAttribute("role","group");
+  var lb=f.querySelector("label");if(lb)row.setAttribute("aria-label",lb.textContent.replace(/[*]/g,"").trim());
+  function sync(){var v=(inp.value||"").trim();[].forEach.call(row.children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===v?"true":"false")})}
+  L.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="kx-chip";b.setAttribute("data-l",t);b.setAttribute("aria-pressed","false");b.textContent=t.replace(/^[^\p{L}\p{N}]+/u,"").trim();
+    b.addEventListener("click",function(){open();var li=[].filter.call(box.querySelectorAll("li"),function(l){return l.textContent===t})[0];if(li)li.dispatchEvent(new MouseEvent("mousedown",{bubbles:true,cancelable:true}));box.style.display="none";sync()});
+    row.appendChild(b)});
+  f.insertBefore(row,ac);sync();setInterval(sync,300);
+}catch(e){}})();
