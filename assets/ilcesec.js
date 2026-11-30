@@ -256,6 +256,7 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
     var s=sig();if(s===last)return;last=s;clearTimeout(tmr);
     if(!ready()){zero();return}
     tmr=setTimeout(function(){if(ready()){res.classList.remove("kx-off");cb.click();setTimeout(function(){var e=document.getElementById("cerr");if(e&&e.textContent)zero(1)},40)}else zero()},220)}
+  try{if(window.IntersectionObserver){var fo=new IntersectionObserver(function(en){en.forEach(function(e){document.documentElement.classList.toggle("kx-focus",e.isIntersecting&&e.intersectionRatio>=0.2)})},{threshold:[0,0.2,0.4]});fo.observe(calc)}}catch(e){}
   zero();setTimeout(dflt,700);setTimeout(dflt,1600);setInterval(function(){dflt();tick()},250);
   document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#svc,#tm"))setTimeout(tick,60)},true);
 }catch(e){}})();
