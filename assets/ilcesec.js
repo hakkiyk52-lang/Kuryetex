@@ -206,8 +206,53 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
   var row=document.createElement("div");row.className="kx-chips";row.setAttribute("role","group");
   var lb=f.querySelector("label");if(lb)row.setAttribute("aria-label",lb.textContent.replace(/[*]/g,"").trim());
   function sync(){var v=(inp.value||"").trim();[].forEach.call(row.children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===v?"true":"false")})}
-  L.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="kx-chip";b.setAttribute("data-l",t);b.setAttribute("aria-pressed","false");b.textContent=t.replace(/^[^\p{L}\p{N}]+/u,"").trim();
+  var ORD=[0,3,5,1,2,4,6,7,8,9].filter(function(i){return i<L.length});
+  ORD.forEach(function(i,n){var t=L[i];var b=document.createElement("button");b.type="button";b.className="kx-chip";b.setAttribute("data-l",t);b.setAttribute("aria-pressed","false");b.textContent=t.replace(/^[^\p{L}\p{N}]+/u,"").replace(/\s*\([^)]*\)\s*$/,"").replace(/^(Araçlı) kurye$/,"$1").replace(/^Evrak gönderi$/,"Evrak").trim();
     b.addEventListener("click",function(){open();var li=[].filter.call(box.querySelectorAll("li"),function(l){return l.textContent===t})[0];if(li)li.dispatchEvent(new MouseEvent("mousedown",{bubbles:true,cancelable:true}));box.style.display="none";sync()});
-    row.appendChild(b)});
-  f.insertBefore(row,ac);sync();setInterval(sync,300);
+    if(n>=3)b.className+=" kx-chip-sub";row.appendChild(b)});
+  var cw=f.closest(".calc");if(cw&&!document.querySelector("#svcsel[data-def='eczane-kurye']")){row.className+=" kx-chips-top";cw.appendChild(row);f.className+=" kx-svc-h"}else f.insertBefore(row,ac);sync();setInterval(sync,300);
+  // hizmet seçili değilse Moto kurye'yi varsayılan seç (alttaki alanlar hizmet seçilince açılır)
+  setTimeout(function(){if(!(inp.value||"").trim()&&!inp.getAttribute("data-def")){var m=row.children[0];if(m)m.click()}},250);
+}catch(e){}})();
+
+
+// Şablon 5: üst bant, varsayılan seçimler, otomatik fiyat (hesaplama kodu app.js'te, burada yalnızca tetiklenir)
+;(function(){try{
+  var calc=document.querySelector("#hesapla .calc");if(!calc||calc.__kx2)return;calc.__kx2=1;
+  var res=document.getElementById("result"),pr=document.getElementById("price"),cb=document.getElementById("calcBtn"),svc=document.getElementById("svcsel");
+  if(!res||!pr||!cb||!svc)return;
+  var LG=(document.documentElement.lang||"tr").slice(0,2);
+  function ez(){return !!document.querySelector(".kx-ez:not([hidden])")}
+  var tel=(res.querySelector('a[href^="tel:"]')||{}).href||"tel:+905515315234";
+  var hd=document.createElement("aside");hd.className="kx-hd";hd.innerHTML='<span class="kx-lg">Kurye<b>TEX</b></span>';
+  var ar=document.createElement("a");ar.href=tel;ar.className="kx-ara";ar.setAttribute("data-ev","call_calc");ar.textContent=LG==="en"?"Call now":LG==="ar"?"اتصل الآن":"Hemen ara";hd.appendChild(ar);calc.appendChild(hd);
+  var kn=document.getElementById("kdvnote");if(!kn){kn=document.createElement("p");kn.id="kdvnote";kn.className="kdvn";kn.textContent=LG==="en"?"VAT included. · e-Invoice issued.":LG==="ar"?"السعر شامل ضريبة القيمة المضافة · تصدر فاتورة إلكترونية":"Fiyata KDV dahildir. · e-Fatura kesilir.";pr.parentNode.insertBefore(kn,pr.nextSibling)}
+  // sonuç kendiliğinden kaydırmasın
+  var so=res.scrollIntoView.bind(res);res.scrollIntoView=function(a){if(ez())so(a)};
+  function txt(l,re,to){var n=l.firstChild;while(n&&n.nodeType!==3)n=n.nextSibling;if(n){var v=n.nodeValue.replace(/^\s*\d+\.\s*/,"");if(re&&re.test(v))v=to;n.nodeValue=v}}
+  function labels(){[].forEach.call(calc.querySelectorAll("label"),function(l){
+    if(l.closest(".kx-stop"))return;
+    txt(l,/^Nereden/,"Nereden ");if(/^Nereden/.test(l.textContent))txt(l,/^Nereden/,"Nereden ");
+    txt(l,/^Nereye/,"Nereye ");txt(l,/^Gönderi boyutu/,"Gönderi ");txt(l,/^Teslim süresi/,"Süre ")});
+    [].forEach.call(calc.querySelectorAll(".kx-stadd"),function(b){var t=b.textContent,n=t.replace(/\s*\((birden|if|more)[^)]*\)/i,"");if(n!==t)b.textContent=n});
+    var d=document.getElementById("moreopt");if(d&&d.tagName==="DETAILS"&&!d.open)d.open=true}
+  function dflt(){
+    if(ez())return;
+    var sb=document.querySelectorAll("#svc button");if(sb.length&&!document.querySelector("#svc button[aria-pressed=true]"))sb[0].click();
+    var tb=document.querySelectorAll("#tm button");if(tb.length>1&&!document.querySelector("#tm button[aria-pressed=true]"))tb[1].click()}
+  function ready(){var f=document.getElementById("from"),t=document.getElementById("to");if(!f||!t||!f.value||!t.value)return false;
+    var ok=function(e){return /,/.test(e.value)||/^CITY:/.test(e.value)||!!e.dataset.ll};
+    var st=[].every.call(calc.querySelectorAll(".kx-stop input.ip-q,.kx-stop input[id$=Iq]"),function(){return true});
+    return ok(f)&&ok(t)&&!!(svc.value||"").trim()}
+  function sig(){var a=[svc.value];["from","to","kg","tmc"].forEach(function(i){var e=document.getElementById(i);a.push(e?(e.value+"|"+(e.dataset&&e.dataset.d)):"")});
+    [].forEach.call(calc.querySelectorAll("#svc button,#tm button"),function(b){a.push(b.getAttribute("aria-pressed"))});
+    [].forEach.call(calc.querySelectorAll(".kx-stop input"),function(i){a.push(i.value)});return a.join("~")}
+  var last="",tmr=0;
+  function zero(k){pr.className="price";pr.textContent="₺0";res.classList.add("kx-off");var e=document.getElementById("cerr");if(e&&!k)e.textContent=""}
+  function tick(){labels();if(ez()){res.classList.remove("kx-off");return}
+    var s=sig();if(s===last)return;last=s;clearTimeout(tmr);
+    if(!ready()){zero();return}
+    tmr=setTimeout(function(){if(ready()){res.classList.remove("kx-off");cb.click();setTimeout(function(){var e=document.getElementById("cerr");if(e&&e.textContent)zero(1)},40)}else zero()},220)}
+  zero();setTimeout(dflt,700);setTimeout(dflt,1600);setInterval(function(){dflt();tick()},250);
+  document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#svc,#tm"))setTimeout(tick,60)},true);
 }catch(e){}})();
