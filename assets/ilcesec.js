@@ -62,7 +62,7 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
       if(t&&t.length>=2){KXY.forEach(function(y){var k=nz(y[0]+" "+y[3]);if((" "+k).indexOf(" "+t)>-1&&D[y[1]])ps.push(y)});ps=ps.slice(0,6)}
       if(t&&t.length>=3&&window.EKZ){Object.keys(EKZ.d).forEach(function(ic){if(!D[ic])return;EKZ.d[ic][1].forEach(function(m){m=m.split("|")[0];if(nz(m).indexOf(t)===0)ms.push([ic,m])})});ms=ms.slice(0,8)}
       if(t&&t.length>=3){if(YC[t])os=YC[t].filter(function(o){return!ps.some(function(y){return nz(y[0])===nz(o.ad)})});else if(!YW[t]){ld=1;clearTimeout(YT);YT=setTimeout(function(){var q=t;YW[q]=1;fetch("/api/yer?q="+encodeURIComponent(qi.value.trim())).then(function(r){return r.json()}).then(function(j){YC[q]=Array.isArray(j)?j:[]}).catch(function(){YC[q]=[]}).then(function(){if(document.activeElement===qi&&nz(qi.value)===q)qshow()})},350)}else ld=1}
-      qb.innerHTML=(t?'':'<li class="adr" role="option" data-loc="1"><span>'+T("Şu anki konumum")+'</span></li>')+(qc.length||cty||ms.length||ps.length||os.length?qc.map(function(o,i){var g=o.parentNode.label||"";return'<li role="option" data-i="'+i+'"><span>'+o.value+'</span>'+(g&&g!=="İstanbul"?'<em>'+g+'</em>':'')+'</li>'}).join("")+xs.map(function(x,i){return'<li role="option" data-x="'+i+'"'+(x.ilce?' class="sub"':'')+'><span>'+(x.ilce?x.ilce+", "+x.il:x.il)+'</span><em>'+(x.ilce?T("İlçe"):T("Şehirler arası"))+'</em></li>'}).join("")+ps.map(function(y,i){return'<li role="option" data-p="'+i+'"><span>📍 '+y[0]+'</span><em>'+y[2]+", "+y[1]+'</em></li>'}).join("")+ms.map(function(m,i){return'<li role="option" data-m="'+i+'"><span>'+m[1]+' Mah.</span><em>'+m[0]+'</em></li>'}).join("")+os.map(function(o,i){return'<li role="option" data-o="'+i+'"><span>🗺️ '+o.ad+'</span><em>'+(o.alt||"")+'</em></li>'}).join("")+(ld?'<li class="none">'+T("Yerler aranıyor…")+'</li>':''):(ld?'<li class="none">'+T("Yerler aranıyor…")+'</li>':'<li class="none">'+T("Sonuç bulunamadı. İlçe adını yazmayı deneyin.")+'</li>'));
+      qb.innerHTML=(t?'':'<li class="adr" role="option" data-loc="1"><span>'+(function(){var g=(document.documentElement.lang||"tr").slice(0,2),t=/^to/.test(el.id);return g==="en"?(t?"Come to me":"My location"):g==="ar"?(t?"تعال إلى موقعي":"موقعي"):(t?"Konumuma gelsin":"Konumum")})()+'</span></li>')+(qc.length||cty||ms.length||ps.length||os.length?qc.map(function(o,i){var g=o.parentNode.label||"";return'<li role="option" data-i="'+i+'"><span>'+o.value+'</span>'+(g&&g!=="İstanbul"?'<em>'+g+'</em>':'')+'</li>'}).join("")+xs.map(function(x,i){return'<li role="option" data-x="'+i+'"'+(x.ilce?' class="sub"':'')+'><span>'+(x.ilce?x.ilce+", "+x.il:x.il)+'</span><em>'+(x.ilce?T("İlçe"):T("Şehirler arası"))+'</em></li>'}).join("")+ps.map(function(y,i){return'<li role="option" data-p="'+i+'"><span>📍 '+y[0]+'</span><em>'+y[2]+", "+y[1]+'</em></li>'}).join("")+ms.map(function(m,i){return'<li role="option" data-m="'+i+'"><span>'+m[1]+' Mah.</span><em>'+m[0]+'</em></li>'}).join("")+os.map(function(o,i){return'<li role="option" data-o="'+i+'"><span>🗺️ '+o.ad+'</span><em>'+(o.alt||"")+'</em></li>'}).join("")+(ld?'<li class="none">'+T("Yerler aranıyor…")+'</li>':''):(ld?'<li class="none">'+T("Yerler aranıyor…")+'</li>':'<li class="none">'+T("Sonuç bulunamadı. İlçe adını yazmayı deneyin.")+'</li>'));
       qb.style.display="block";qi.setAttribute("aria-expanded","true")}
     function xpick(x){xc={code:x.code,il:x.il,ilce:x.ilce};sel.value="";il="";list=[];inp.value="";setOrig(xlabel(),"CITY:"+x.code);
       if(x.ilce){qi.value=xlabel();qhide();qi.blur();inp.disabled=false;inp.placeholder=T("Mahalle seçin (isteğe bağlı)");xmah(x.code,x.ilce,function(L){if(xc&&xc.ilce===x.ilce)list=L})}
@@ -206,11 +206,11 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
   var row=document.createElement("div");row.className="kx-chips";row.setAttribute("role","group");
   var lb=f.querySelector("label");if(lb)row.setAttribute("aria-label",lb.textContent.replace(/[*]/g,"").trim());
   function sync(){var v=(inp.value||"").trim();[].forEach.call(row.children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===v?"true":"false")})}
-  var ORD=[0,3,5,1,2,4,6,7,8,9].filter(function(i){return i<L.length});
-  ORD.forEach(function(i,n){var t=L[i];var b=document.createElement("button");b.type="button";b.className="kx-chip";b.setAttribute("data-l",t);b.setAttribute("aria-pressed","false");b.textContent=t.replace(/^[^\p{L}\p{N}]+/u,"").replace(/\s*\([^)]*\)\s*$/,"").replace(/^(Araçlı) kurye$/,"$1").replace(/^Evrak gönderi$/,"Evrak").trim();
+  var ORD=[0,3,5,7,1,2,4,6,8,9].filter(function(i){return i<L.length});
+  ORD.forEach(function(i,n){var t=L[i];var b=document.createElement("button");b.type="button";b.className="kx-chip";b.setAttribute("data-l",t);b.setAttribute("data-k",i);b.setAttribute("aria-pressed","false");b.textContent=t.replace(/^[^\p{L}\p{N}]+/u,"").replace(/\s*\([^)]*\)\s*$/,"").replace(/^(Araçlı) kurye$/,"$1").replace(/^Evrak gönderi$/,"Evrak").trim();
     b.addEventListener("click",function(){open();var li=[].filter.call(box.querySelectorAll("li"),function(l){return l.textContent===t})[0];if(li)li.dispatchEvent(new MouseEvent("mousedown",{bubbles:true,cancelable:true}));box.style.display="none";sync()});
-    if(n>=3)b.className+=" kx-chip-sub";row.appendChild(b)});
-  var cw=f.closest(".calc");if(cw&&!document.querySelector("#svcsel[data-def='eczane-kurye']")){row.className+=" kx-chips-top";cw.appendChild(row);f.className+=" kx-svc-h"}else f.insertBefore(row,ac);sync();setInterval(sync,300);
+    if(n>=4)b.className+=" kx-chip-sub";row.appendChild(b)});
+  var cw=f.closest(".calc");if(cw){row.className+=" kx-chips-top";cw.appendChild(row);f.className+=" kx-svc-h"}else f.insertBefore(row,ac);sync();setInterval(sync,300);
   // hizmet seçili değilse Moto kurye'yi varsayılan seç (alttaki alanlar hizmet seçilince açılır)
   setTimeout(function(){if(!(inp.value||"").trim()&&!inp.getAttribute("data-def")){var m=row.children[0];if(m)m.click()}},250);
 }catch(e){}})();
@@ -228,7 +228,7 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
   var ar=document.createElement("a");ar.href=tel;ar.className="kx-ara";ar.setAttribute("data-ev","call_calc");ar.textContent=LG==="en"?"Call now":LG==="ar"?"اتصل الآن":"Hemen ara";hd.appendChild(ar);calc.appendChild(hd);
   var kn=document.getElementById("kdvnote");if(!kn){kn=document.createElement("p");kn.id="kdvnote";kn.className="kdvn";kn.textContent=LG==="en"?"VAT included. · e-Invoice issued.":LG==="ar"?"السعر شامل ضريبة القيمة المضافة · تصدر فاتورة إلكترونية":"Fiyata KDV dahildir. · e-Fatura kesilir.";pr.parentNode.insertBefore(kn,pr.nextSibling)}
   // sonuç kendiliğinden kaydırmasın
-  var so=res.scrollIntoView.bind(res);res.scrollIntoView=function(a){if(ez())so(a)};
+  res.scrollIntoView=function(){};
   function txt(l,re,to){var n=l.firstChild;while(n&&n.nodeType!==3)n=n.nextSibling;if(n){var v=n.nodeValue.replace(/^\s*\d+\.\s*/,"");if(re&&re.test(v))v=to;n.nodeValue=v}}
   function labels(){[].forEach.call(calc.querySelectorAll("label"),function(l){
     if(l.closest(".kx-stop"))return;
@@ -236,20 +236,23 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
     txt(l,/^Nereye/,"Nereye ");txt(l,/^Gönderi boyutu/,"Gönderi ");txt(l,/^Teslim süresi/,"Süre ")});
     [].forEach.call(calc.querySelectorAll(".kx-stadd"),function(b){var t=b.textContent,n=t.replace(/\s*\((birden|if|more)[^)]*\)/i,"");if(n!==t)b.textContent=n});
     var d=document.getElementById("moreopt");if(d&&d.tagName==="DETAILS"&&!d.open)d.open=true}
+  function pk(){var b=document.querySelector(".kx-chip[aria-pressed=true]");return b?b.getAttribute("data-k"):""}
   function dflt(){
+    var k=pk(),nd=(k==="5"||k==="7");calc.classList.toggle("kx-nodur",nd);
     if(ez())return;
+    if(nd){var t2=document.querySelectorAll("#tm button"),c=document.querySelector("#tm button[aria-pressed=true]");if(t2.length>1&&(!c||(c.getAttribute("data-t")!=="custom"&&c!==t2[1])))t2[1].click()}
     var sb=document.querySelectorAll("#svc button");if(sb.length&&!document.querySelector("#svc button[aria-pressed=true]"))sb[0].click();
     var tb=document.querySelectorAll("#tm button");if(tb.length>1&&!document.querySelector("#tm button[aria-pressed=true]"))tb[1].click()}
-  function ready(){var f=document.getElementById("from"),t=document.getElementById("to");if(!f||!t||!f.value||!t.value)return false;
+  function ready(){var f=document.getElementById("from"),t=document.getElementById("to");if(!f||!t||!t.value)return false;if(!ez()&&!f.value)return false;
     var ok=function(e){return /,/.test(e.value)||/^CITY:/.test(e.value)||!!e.dataset.ll};
     var st=[].every.call(calc.querySelectorAll(".kx-stop input.ip-q,.kx-stop input[id$=Iq]"),function(){return true});
-    return ok(f)&&ok(t)&&!!(svc.value||"").trim()}
+    return (ez()||ok(f))&&ok(t)&&!!(svc.value||"").trim()}
   function sig(){var a=[svc.value];["from","to","kg","tmc"].forEach(function(i){var e=document.getElementById(i);a.push(e?(e.value+"|"+(e.dataset&&e.dataset.d)):"")});
     [].forEach.call(calc.querySelectorAll("#svc button,#tm button"),function(b){a.push(b.getAttribute("aria-pressed"))});
     [].forEach.call(calc.querySelectorAll(".kx-stop input"),function(i){a.push(i.value)});return a.join("~")}
   var last="",tmr=0;
   function zero(k){pr.className="price";pr.textContent="₺0";res.classList.add("kx-off");var e=document.getElementById("cerr");if(e&&!k)e.textContent=""}
-  function tick(){labels();if(ez()){res.classList.remove("kx-off");return}
+  function tick(){labels();
     var s=sig();if(s===last)return;last=s;clearTimeout(tmr);
     if(!ready()){zero();return}
     tmr=setTimeout(function(){if(ready()){res.classList.remove("kx-off");cb.click();setTimeout(function(){var e=document.getElementById("cerr");if(e&&e.textContent)zero(1)},40)}else zero()},220)}
