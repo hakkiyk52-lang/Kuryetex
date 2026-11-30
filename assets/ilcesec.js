@@ -195,3 +195,19 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
     return true};
   document.addEventListener("input",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("ip-adr")&&e.isTrusted){delete t.dataset.auto;var h=document.getElementById(t.id+"H");if(h)h.hidden=true}},true);
 })();
+
+// Şablon 5: hizmet düğmeleri (yalnızca görünüm; seçim mevcut listeye aktarılır, fiyat mantığı app.js'te)
+;(function(){try{
+  var inp=document.getElementById("svcsel");if(!inp||inp.__kc)return;inp.__kc=1;
+  var ac=inp.closest(".ac"),f=inp.closest(".field"),box=ac&&ac.querySelector(".acl");if(!f||!box)return;
+  function open(){inp.dispatchEvent(new Event("focus"))}
+  function labels(){open();var a=[].map.call(box.querySelectorAll("li"),function(l){return l.textContent});box.style.display="none";return a}
+  var L=labels();if(!L.length)return;
+  var row=document.createElement("div");row.className="kx-chips";row.setAttribute("role","group");
+  var lb=f.querySelector("label");if(lb)row.setAttribute("aria-label",lb.textContent.replace(/[*]/g,"").trim());
+  function sync(){var v=(inp.value||"").trim();[].forEach.call(row.children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===v?"true":"false")})}
+  L.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="kx-chip";b.setAttribute("data-l",t);b.setAttribute("aria-pressed","false");b.textContent=t.replace(/^[^\p{L}\p{N}]+/u,"").trim();
+    b.addEventListener("click",function(){open();var li=[].filter.call(box.querySelectorAll("li"),function(l){return l.textContent===t})[0];if(li)li.dispatchEvent(new MouseEvent("mousedown",{bubbles:true,cancelable:true}));box.style.display="none";sync()});
+    row.appendChild(b)});
+  f.insertBefore(row,ac);sync();setInterval(sync,300);
+}catch(e){}})();

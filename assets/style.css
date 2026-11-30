@@ -1428,3 +1428,24 @@ nav.bar{grid-template-columns:repeat(5,minmax(0,1fr))!important}.bar a,.bar butt
 #hesapla .calc .kx-stw{margin-top:-8px}
 #hesapla .calc .result :not(.btn):not(.btn *){color:#14293f}
 #hesapla .calc .result #plbl{color:#14293f!important}
+
+/* === Şablon 5 düzeni: hizmet düğmeleri, Nereden|Nereye iki sütun, sokak gizli (alan DOM'da kalır, konumla dolar) === */
+#hesapla .calc .kx-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#hesapla .calc .kx-chips::-webkit-scrollbar{display:none}
+#hesapla .calc .kx-chip{flex:0 0 auto;min-height:42px;padding:0 15px;border-radius:999px;border:1.5px solid #c9dae9;background:#fff;color:#14293f;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}
+#hesapla .calc .kx-chip[aria-pressed=true]{background:#c9520a;border-color:#c9520a;color:#fff}
+#hesapla .calc .kx-chips+.ac{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child>*{grid-column:1/-1;order:5}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child>.field:has(#svcsel){order:1}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child>.field:has(#from){grid-column:auto;order:2;min-height:0!important}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child>.field:has(#to){grid-column:auto;order:3;min-height:0!important}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child>.kx-stw{grid-column:auto;order:4;margin-top:-6px}
+#hesapla .calc .field.ip-f .ip-loc{position:static!important;justify-self:start;margin:0;padding:4px 10px;font-size:.72rem}
+#hesapla .calc .field.ip-f>label{font-size:.78rem}
+#hesapla .calc .ip-r{grid-template-columns:1fr!important;gap:6px}
+#hesapla .calc .ip-adw,#hesapla .calc .ip-adh{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+#hesapla .calc .ip-q::placeholder,#hesapla .calc .ip-mh::placeholder{font-size:.8rem}
+#hesapla .calc .ip-q,#hesapla .calc .ip-mh{padding-inline:10px 34px;font-size:.92rem}
+#hesapla .calc .kx-stadd{font-size:.72rem;line-height:1.25}
+#hesapla .calc:not(:has(#svc button:not(:first-child)[aria-pressed=true])) #rowKg{display:none!important}
