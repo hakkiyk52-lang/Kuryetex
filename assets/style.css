@@ -1559,3 +1559,19 @@ html[lang=ar] #hesapla .calc #result>#waBtn::after{content:"إرسال"}
 html.kx-focus .langbar,html.kx-focus .tick,html.kx-focus .top,html.kx-focus .bar,html.kx-focus .lane,html.kx-focus .fab,html.kx-focus .ecob,html.kx-focus .ecot,html.kx-focus .roam{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .2s,visibility .2s}
 
 #hesapla .calc .kx-ez[hidden]{display:none!important}
+
+/* renk: gökyüzü mavisi, çerçeve 6 sn'de yavaşça koyu maviyle arasında kayar */
+@keyframes kxfr{0%,100%{background-color:#2f6a9e}50%{background-color:#1f3c88}}
+#hesapla .calc{background:#2f6a9e!important;animation:kxfr 6s ease-in-out infinite}
+#hesapla .calc:focus-within{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){#hesapla .calc{animation:none}}
+#hesapla .calc .kx-lg{color:#fff!important}
+#hesapla .calc .kx-lg b{color:#ff7a1a!important}
+#hesapla .calc .kx-ara{background:#ff7a1a!important;color:#fff!important}
+#hesapla .calc .kx-chips-top .kx-chip,#hesapla .calc .kx-chips-top .kx-chip-sub{background:#4f86bb!important;border-color:#8fb0d3!important;color:#fff!important}
+#hesapla .calc .kx-chips-top .kx-chip[aria-pressed=true]{background:#ff7a1a!important;border-color:#ff7a1a!important;color:#fff!important}
+#hesapla .calc .field>label{color:#16314b!important;font-weight:800!important}
+#hesapla .calc .seg button[aria-pressed=true]{border-color:#2f6a9e!important;background:#e4edf6!important}
+#hesapla .calc #result{background:#fff1e6!important}
+#hesapla .calc #result>#price{color:#14293f!important}
+#hesapla .calc #result>#kdvnote,#hesapla .calc #result>#pnote,#hesapla .calc #result>#km{color:#14293f!important}
