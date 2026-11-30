@@ -1467,3 +1467,56 @@ nav.bar{grid-template-columns:repeat(5,minmax(0,1fr))!important}.bar a,.bar butt
 #hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child>.field:has(#from),#hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child>.field:has(#to){order:2}
 #hesapla .calc .kx-stop>label,#hesapla .calc .kx-stop .kx-stx{font-size:.78rem}
 #hesapla .calc .ip-loc[style*="hidden"]{display:none!important}
+
+/* === Şablon 5 (bire bir): üst bant, koyu hizmet düğmeleri, turuncu fiyat şeridi === */
+#hesapla .calc{display:flex!important;flex-direction:column;gap:12px;padding:14px;border-radius:26px}
+#hesapla .calc>.kx-hd{order:-3;display:flex;align-items:center;justify-content:space-between;padding:2px 4px 4px}
+#hesapla .calc .kx-lg{font-style:italic;font-weight:800;font-size:1.6rem;letter-spacing:-.02em;color:#fff;line-height:1}
+#hesapla .calc .kx-lg b{color:#ff7a1a;font-weight:900}
+#hesapla .calc .kx-ara{background:#ff7a1a;color:#14293f;font-weight:800;font-size:.9rem;padding:10px 18px;border-radius:999px;text-decoration:none;line-height:1}
+#hesapla .calc>.kx-chips-top{order:-2;margin:0;padding:2px 2px 4px}
+#hesapla .calc .kx-chips-top .kx-chip{background:#2a4059;border:1.5px solid #4a6079;color:#fff;font-weight:700;min-height:48px;padding:0 20px;font-size:.98rem}
+#hesapla .calc .kx-chips-top .kx-chip-sub{background:#2a4059;color:#cfdbe8;font-weight:700}
+#hesapla .calc .kx-chips-top .kx-chip[aria-pressed=true]{background:#c9520a;border-color:#c9520a;color:#fff}
+#hesapla .calc .field.kx-svc-h{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+#hesapla .calc>div:not(.result){order:0;border-radius:22px}
+#hesapla .calc>.result{order:1}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) .field>label{font-size:.92rem;font-weight:700;color:#2a4059}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) .field>label .rq{display:none}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #calcBtn{display:none!important}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) .moreopt>summary{display:none}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) .moreopt{margin:0;padding:0;border:0;background:none}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #uyeDurum{font-size:.72rem;padding:4px 8px;margin:0;background:none;border:0;text-align:center;color:#5b6b7f}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #tm button[data-t=custom]{min-height:36px;font-size:.8rem;font-weight:600}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) .ip{min-height:98px}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child>.field:has(#from),#hesapla .calc:not(:has(.kx-ez:not([hidden]))) > div:first-child>.field:has(#to){min-height:150px!important}
+#hesapla .calc .ip-loc[style*="hidden"]{display:flex!important}
+#hesapla .calc .clrx{width:24px!important;height:24px!important;background:transparent!important;color:#8a9bb0!important;box-shadow:none!important;font-size:.9rem}
+#hesapla .calc .clrx svg{width:12px;height:12px}
+/* turuncu fiyat şeridi */
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result{display:grid!important;grid-template-columns:1fr auto;align-items:center;column-gap:12px;row-gap:0;background:#ff7a1a;border-radius:22px;padding:14px 16px;margin:0;text-align:left}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result.kx-off{background:#ff7a1a}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result>small#svcname,#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result>small#route,#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result>small#detail,#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result>small#plbl,#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result .btn-ghost,#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result #km a,#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result #waBtn svg{display:none!important}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result>#price{grid-column:1;grid-row:1;font-size:2.6rem;font-weight:900;color:#14293f;margin:0;line-height:1.1}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result>#kdvnote{grid-column:1;grid-row:2;margin:2px 0 0;font-size:.74rem;font-weight:700;color:#14293f}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result>#pnote{grid-column:1;grid-row:3;margin:2px 0 0;font-size:.72rem;color:#14293f}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result>#pnote:empty{display:none}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result>#km{grid-column:1;grid-row:4;margin:2px 0 0;font-size:.72rem;color:#14293f;font-weight:600}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result>#km:empty{display:none}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result>#waBtn{grid-column:2;grid-row:1/5;align-self:center;background:#15803d!important;color:#fff!important;border:0;box-shadow:none;padding:0 26px;min-height:54px;border-radius:16px;font-size:0;display:flex!important;align-items:center;justify-content:center}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result>#waBtn::after{content:"Gönder";font-size:1.1rem;font-weight:800;color:#fff}
+html[lang=en] #hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result>#waBtn::after{content:"Send"}
+html[lang=ar] #hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result>#waBtn::after{content:"إرسال"}
+#hesapla .calc:not(:has(.kx-ez:not([hidden]))) #result.kx-off>#waBtn{opacity:.4;pointer-events:none}
+
+#hesapla .calc>div:not(.result):not(.kx-chips){order:0}
+#hesapla .calc>.kx-chips.kx-chips-top{order:-2}
+#hesapla .calc p.cerr:empty{display:none}
+#hesapla .calc .moreopt{box-shadow:none!important;background:none!important;border:0!important;padding:0!important}
+#hesapla .calc .ip-q,#hesapla .calc .ip-mh{font-size:.95rem!important;padding-right:28px!important}
+#hesapla .calc>div:first-child{padding-bottom:10px}
+
+#hesapla .calc #result>#kdvnote{font-size:.68rem!important;letter-spacing:-.01em}
+#hesapla .calc #result>#waBtn{padding:0 20px!important;min-height:50px!important}
+#hesapla .calc .kx-stw{margin:-6px 0 -2px!important}
+#hesapla .calc #uyeDurum{margin-top:-4px}
