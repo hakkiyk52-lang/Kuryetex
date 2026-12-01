@@ -1560,11 +1560,11 @@ html.kx-focus .langbar,html.kx-focus .tick,html.kx-focus .top,html.kx-focus .bar
 
 #hesapla .calc .kx-ez[hidden]{display:none!important}
 
-/* renk: gökyüzü mavisi, çerçeve 6 sn'de yavaşça koyu maviyle arasında kayar */
-@keyframes kxfr{0%,100%{background-color:#2f6a9e}50%{background-color:#1f3c88}}
-#hesapla .calc{background:#2f6a9e!important;animation:kxfr 6s ease-in-out infinite}
-#hesapla .calc:focus-within{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){#hesapla .calc{animation:none}}
+/* renk: gökyüzü mavisi, sabit */
+
+#hesapla .calc{background:#2f6a9e!important}
+
+
 #hesapla .calc .kx-lg{color:#fff!important}
 #hesapla .calc .kx-lg b{color:#ff7a1a!important}
 #hesapla .calc .kx-ara{background:#ff7a1a!important;color:#fff!important}
