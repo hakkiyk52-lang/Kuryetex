@@ -157,10 +157,10 @@ label{font-weight:600;font-size:15px}
 (function(){var $=function(i){return document.getElementById(i)};function S(){try{return sessionStorage.getItem("kx_s")||""}catch(e){return""}}
 function A(b){return fetch("/api/uye",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({sifre:S()},b))}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.hata||"Hata");return j})}
 function e(x){return String(x||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function kart(u){var on=u.durum==="onayli",red=u.durum==="red",bek=!on&&!red,tel=u.telG||"0"+String(u.tel).slice(2),tn=String(tel).replace(/\s/g,"");
+function kart(u){var dg=u.dogrulanmadi,on=u.durum==="onayli"&&!dg,red=u.durum==="red",bek=!on&&!red&&!dg,tel=u.telG||"0"+String(u.tel).slice(2),tn=String(tel).replace(/\s/g,"");
  var ind=on?(u.oran?"%"+u.oran+" indirim":"normal fiyat"):"—";
  var o=[0,5,10,15,20,25].map(function(v){return'<option value="'+v+'"'+(u.elleOran===v?" selected":"")+'>'+(v?"En az %"+v:"Oran: günlük kademe")+'</option>'}).join("");
- return'<div class="uy'+(bek?' bk':'')+'" data-tel="'+u.tel+'"><div class="ust"><div><b>'+e(u.ad)+'</b> <span class="tg">'+e(u.turAd)+'</span>'+(u.firma?' · '+e(u.firma):'')+'</div><b class="r '+(on?"onl":"bek")+'">'+(on?"✅ Aktif":red?"✖ Reddedildi":"⏳ Onay bekliyor")+'</b></div>'
+ return'<div class="uy'+(bek?' bk':'')+'" data-tel="'+u.tel+'"><div class="ust"><div><b>'+e(u.ad)+'</b> <span class="tg">'+e(u.turAd)+'</span>'+(u.firma?' · '+e(u.firma):'')+'</div><b class="r '+(on?"onl":"bek")+'">'+(dg?"✉️ E-posta doğrulanmadı":on?"✅ Aktif":red?"✖ Reddedildi":"⏳ Onay bekliyor")+'</b></div>'
  +'<div class="ozt">📞 '+tel+' · 📦 Bugün <b>'+(u.bugun||0)+'</b> · Toplam <b>'+u.toplam+'</b> · Sıradaki: <b>'+ind+'</b></div>'
  +'<div class="bt">'+(bek||red?'<button class="ok" data-i="onay">✓ Onayla</button>':'')+(bek?'<button class="kapat" data-i="red">Reddet</button>':'')+'<a class="wa" href="https://wa.me/'+u.tel+'" target="_blank" rel="noopener">WhatsApp</a><a class="ar" href="tel:'+tn+'">Ara</a></div>'
  +'<details class="dt"><summary>Detay ve diğer işlemler</summary><small>'+(u.eposta?'✉️ '+e(u.eposta)+'<br>':'')+(u.hacim?'Beyan: '+e(u.hacim)+'<br>':'')+(u.odeme?'Ödeme: '+e(u.odeme)+'<br>':'')+(u.vkn?'Vergi/TC: '+e(u.vkn)+' · '+e(u.vd)+(u.ilce?' · '+e(u.ilce):'')+(u.adres?'<br>'+e(u.adres):'')+'<br>':'')+'Pazarlama izni: '+(u.ticari?"Evet":"Hayır")+' · Kayıt: '+new Date(u.kayit).toLocaleDateString("tr-TR")+'</small>'
@@ -169,10 +169,10 @@ function bugun(){A({islem:"admin_bugun"}).then(function(j){var l=j.gonderiler||[
 $("bugunL").addEventListener("click",function(ev){var b=ev.target.closest("button[data-i=iptal]");if(!b)return;var k=b.closest(".uy");if(!confirm("Bu gönderi iptal edilsin ve sayımdan düşülsün mü?"))return;b.disabled=true;A({islem:"admin_gonderi_iptal",tel:k.dataset.tel,id:k.dataset.id}).then(function(){bugun();yukle()}).catch(function(x){alert(x.message);b.disabled=false})});
 var SON=[],FL="hepsi",Q="";
 function sifirTr(s){return String(s||"").toLocaleLowerCase("tr-TR")}
-function uygun(u){var ok=true;if(FL==="bekleyen")ok=u.durum!=="onayli"&&u.durum!=="red";else if(FL==="aktif")ok=u.durum==="onayli";else if(FL==="bireysel"||FL==="isletme"||FL==="restoran")ok=u.tur===FL;else if(FL==="bugun")ok=(u.bugun||0)>0;
+function uygun(u){var ok=true;if(FL==="bekleyen")ok=u.durum!=="onayli"&&u.durum!=="red"&&!u.dogrulanmadi;else if(FL==="aktif")ok=u.durum==="onayli"&&!u.dogrulanmadi;else if(FL==="bireysel"||FL==="isletme"||FL==="restoran")ok=u.tur===FL;else if(FL==="bugun")ok=(u.bugun||0)>0;
  if(ok&&Q){var q=sifirTr(Q),d=Q.replace(/\D/g,"");ok=sifirTr(u.ad+" "+u.firma+" "+u.eposta).indexOf(q)>-1||(d.length>2&&String(u.tel).indexOf(d.replace(/^0/,"90"))>-1)||(d.length>2&&String(u.tel).slice(2).indexOf(d.replace(/^0/,""))>-1)}return ok}
 function say(f){return SON.filter(function(u){var o=FL;FL=f;var r=uygun(u);FL=o;return r}).length}
-function ciz(){var bk=SON.filter(function(u){return u.durum!=="onayli"&&u.durum!=="red"}).length,ak=SON.filter(function(u){return u.durum==="onayli"}).length,bg=SON.reduce(function(s,u){return s+(u.bugun||0)},0);
+function ciz(){var bk=SON.filter(function(u){return u.durum!=="onayli"&&u.durum!=="red"&&!u.dogrulanmadi}).length,ak=SON.filter(function(u){return u.durum==="onayli"&&!u.dogrulanmadi}).length,bg=SON.reduce(function(s,u){return s+(u.bugun||0)},0);
  $("uOz").innerHTML='<div><b>'+SON.length+'</b><span>Toplam üye</span></div><div class="'+(bk?'al':'')+'"><b>'+bk+'</b><span>Onay bekleyen</span></div><div><b>'+ak+'</b><span>Aktif</span></div><div><b>'+bg+'</b><span>Bugün sipariş</span></div>';
  var F=[["hepsi","Hepsi"],["bekleyen","⏳ Onay bekleyen"],["aktif","✅ Aktif"],["bugun","📦 Bugün gönderen"],["bireysel","Bireysel"],["isletme","İşletme"],["restoran","Restoran"]];
  var sv=FL,qv=Q;Q="";$("uFil").innerHTML=F.map(function(f){return'<button type="button" data-f="'+f[0]+'" class="'+(FL===f[0]?'on':'')+(f[0]==="bekleyen"&&bk?' al':'')+'">'+f[1]+' '+say(f[0])+'</button>'}).join("");Q=qv;
