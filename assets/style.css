@@ -1619,3 +1619,4 @@ html[lang=ar] body #hesapla .calc #result>#price::before{content:"السعر ا�
 html body #hesapla .calc:has(.kx-ez:not([hidden])) #result>#price::before{content:"Kurye ücreti"}
 html[lang=en] body #hesapla .calc:has(.kx-ez:not([hidden])) #result>#price::before{content:"Courier fee"}
 html[lang=ar] body #hesapla .calc:has(.kx-ez:not([hidden])) #result>#price::before{content:"أجرة المندوب"}
+#hesapla #vipNote,#hesapla #cevNote,#hesapla .ip-ilh,#hesapla .kx-ez-hd small{display:none!important}
