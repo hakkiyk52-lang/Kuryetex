@@ -456,6 +456,6 @@ html[dir=rtl] #hesapla .kx-hd .kx-rst{margin-left:8px;margin-right:auto}
 #hesapla .calc a[href="/uyelik/#uye-ol"]{color:#b84a08}
 *:has(>a[href="/uyelik/#uye-ol"])>small{color:#44566b!important}
 .faq details p a{color:#b84a08}
-#hesapla .kx-rsth>.kx-rst{top:5px;right:2px;min-height:0;height:28px;box-sizing:border-box;font-size:12.5px;line-height:1;padding:0 11px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+#hesapla .kx-rsth>.kx-rst{position:absolute;top:2px;right:16px;z-index:45;display:inline-flex;align-items:center;gap:4px;width:auto;height:16px;min-height:0;margin:0;padding:0 2px;border:0;background:none;box-shadow:none;color:#c2620e;font-size:12px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap}
 #hesapla .kx-rsth>.kx-rst[hidden]{display:none}
-@media(max-width:380px){#hesapla .kx-rsth>.kx-rst{font-size:12px;padding:0 9px;height:26px}}
+html[dir=rtl] #hesapla .kx-rsth>.kx-rst{right:auto;left:16px}
