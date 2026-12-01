@@ -1623,3 +1623,12 @@ html[lang=ar] body #hesapla .calc:has(.kx-ez:not([hidden])) #result>#price::befo
 
 /* 1 Ara 2026: sokak kutusunun × düğmesi kendi kutusunda kalsın */
 #hesapla .calc .ip:has(.ip-mh:not(:placeholder-shown))>.ip-adw:not(.ip-ilac){position:relative}
+
+/* Hesaplayıcı: Temizle düğmesi */
+#hesapla .kx-rsth{position:relative}
+#hesapla .kx-rst{position:absolute;top:-4px;right:0;z-index:45;border:1.5px solid #f4c89f;background:#fff8f1;color:#c2620e;font:inherit;font-weight:800;font-size:13px;line-height:1;padding:7px 12px;border-radius:999px;cursor:pointer}
+#hesapla .kx-rst[hidden]{display:none}
+#hesapla .kx-rst:active{transform:scale(.96)}
+html[dir=rtl] #hesapla .kx-rst{right:auto;left:0}
+#hesapla .kx-hd .kx-rst{position:static;margin-left:auto;margin-right:8px;background:transparent;border:1.5px solid rgba(255,255,255,.75);color:#fff;font-size:14px;padding:8px 13px}
+html[dir=rtl] #hesapla .kx-hd .kx-rst{margin-left:8px;margin-right:auto}
