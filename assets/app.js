@@ -1100,3 +1100,12 @@ if(gal){var ga=document.createElement("a");ga.className="mp";ga.href=gal.getAttr
 ["rehber","iletisim"].forEach(function(s){var a=bul(L,s);if(a)q.appendChild(a)});
 if(pH){pH.parentNode.insertBefore(q,pH);var dp=document.createElement("details");dp.className="mpg";var s2=document.createElement("summary");s2.textContent=T.sy;dp.appendChild(s2);pH.parentNode.insertBefore(dp,pH);dp.appendChild(L);pH.remove()}
 }catch(e){}})();
+;(function(){/* fiyat görüldü sayacı: Analytics + Clarity (fiyat hesabına dokunmaz) */
+var p=document.getElementById("price"),r=document.getElementById("result");if(!p||!r||!window.MutationObserver)return;var last="",t=0;
+function fire(){var v=(p.textContent||"").replace(/[^\d]/g,"");if(!v||v==="0"||r.style.display==="none")return;var n=+v,s=((document.getElementById("svcname")||{}).textContent||"").trim().slice(0,40),k=s+"|"+n;if(k===last)return;last=k;
+var b=n<500?"0-499":n<750?"500-749":n<1000?"750-999":n<1500?"1000-1499":n<2500?"1500-2499":"2500+",pg=location.pathname;
+try{if(window.gtag)gtag("event","fiyat_goruldu",{hizmet:s,fiyat:n,fiyat_araligi:b,sayfa:pg})}catch(e){}
+try{if(window.clarity){clarity("set","fiyat_goruldu","evet");clarity("set","fiyat_araligi",b);clarity("event","fiyat_goruldu")}}catch(e){}}
+new MutationObserver(function(){clearTimeout(t);t=setTimeout(fire,1500)}).observe(p,{childList:true,characterData:true,subtree:true});
+var w=document.getElementById("waBtn");if(w)w.addEventListener("click",function(){try{if(window.clarity){clarity("set","gonder_basti","evet");clarity("event","gonder_basti")}}catch(e){}},true);
+})();
