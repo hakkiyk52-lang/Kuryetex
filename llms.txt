@@ -91,7 +91,7 @@
 - Ödeme: ilacı Kuryetex satın alır; müşteri ilaç bedeli ve kurye ücretini teslimde kapıda tek seferde nakit, kredi kartı veya havaleyle öder. Eczane fişinin fotoğrafı WhatsApp'tan gönderilir. Müşteri dilerse ilaç bedelini eczaneye doğrudan ödeyebilir.
 - E-reçete: müşteri reçete numarasını ve hastanın T.C. kimlik numarasını WhatsApp'tan gönderir; kurye ilacı eczaneden alır.
 - Kırmızı ve yeşil reçeteli ilaçlar da getirilir; eczane reçetenin aslını isterse kurye reçeteyi müşterinin adresinden alıp eczaneye götürür (ek kurye ücretiyle).
-- Reçetesiz ilaç, medikal ürün, bebek maması ve soğuk zincir ürünleri de getirilir (ısı yalıtımlı çanta).
+- Eczanede reçetesiz satılan ilaç, medikal ürün, bebek maması ve soğuk zincir ürünleri de fişiyle getirilir (ısı yalıtımlı çanta).
 - İstenen ilacın birebir aynısı alınır; bulunamazsa önce müşteriye sorulur, muadili eczacı önerir. Kuryetex eczane değildir, ilaç önermez; yalnızca Türkiye'de eczanelerde satılan ürünleri getirir. İlaç eczaneden alındıktan sonra sipariş iptal edilemez.
 - Eczaneyi arayıp ilacın stokta olup olmadığı teyit edilir; istenirse ürünün fotoğrafı gönderilir. Birden fazla kutu veya farklı ürün tek siparişte getirilir. İlaç kapalı pakette, yalnızca müşteriye ya da belirttiği kişiye teslim edilir.
 - Otele teslim: otel adı, oda numarası ve konum yeterli; odaya ya da resepsiyona teslim. Türk telefon numarası gerekmez, WhatsApp (Türkçe/İngilizce/Arapça) yeterli.
