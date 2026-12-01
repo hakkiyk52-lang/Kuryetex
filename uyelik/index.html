@@ -24,6 +24,7 @@
 <p class="sub">Ücretsiz üye olun: aynı gün 2. gönderinizden itibaren %10, gönderdikçe %25'e kadar indirim. İndirim fiyat hesaplayıcıda otomatik yansır.</p>
 </div></section><main data-nofold><style>
 .uy-top{padding:142px 0 4px;background:linear-gradient(180deg,#fff7ef,#fff)}.uy-top .crumb{margin:0 0 8px;font-size:.85rem}.uy-top-img{display:block;width:100%;max-width:760px;height:clamp(150px,30vw,260px);object-fit:cover;border-radius:18px}.uy-top h1{font-size:clamp(1.35rem,3.6vw,2.1rem);line-height:1.2;margin:12px 0 6px;color:var(--tx)}.uy-top .sub{margin:0;color:var(--tx2);max-width:62ch}#uye-ol{padding-top:14px}
+.uy-sl{margin:0 0 14px}.uy-sl-t{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}.uy-sl-t::-webkit-scrollbar{display:none}.uy-sl-c{flex:0 0 46%;max-width:230px;scroll-snap-align:start;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;row-gap:4px;background:#fff;border:1px solid #ffe0c7;border-radius:16px;padding:10px 12px;box-sizing:border-box}.uy-sl-c i{grid-row:span 2;font-style:normal;font-size:1.5rem}.uy-sl-c span{font-weight:700;font-size:.9rem;color:var(--tx);line-height:1.25}.uy-sl-c b{justify-self:start;background:var(--acc,#ff7a1a);color:#fff;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800}@media(min-width:760px){.uy-sl-c{flex-basis:23%}}
 .uy-av-s{padding:8px 0 4px}.uy-av{display:grid;gap:10px}@media(min-width:760px){.uy-av{grid-template-columns:repeat(3,1fr)}}.uy-av>div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:start;background:#fff;border:1px solid #ffe0c7;border-radius:16px;padding:12px 14px}.uy-av i{font-style:normal;font-size:1.4rem;grid-row:span 2}.uy-av b{color:var(--tx)}.uy-av span{color:var(--tx2);font-size:.95rem}
 .uy-hero{background:linear-gradient(180deg,#fff7ef,#fff);padding:46px 0 26px}@media(max-width:819px){.uy-hero{padding:22px 0 14px}.uy-k{gap:10px;margin-top:12px}.uy-c{padding:16px;gap:6px}.uy-c i{font-size:1.5rem}.uy-c h2{font-size:1.15rem}.uy-c b.big{font-size:1.2rem}}
 .uy-hero h1{font-size:clamp(1.7rem,4.4vw,2.5rem);line-height:1.15;color:var(--tx);margin:0 0 10px}
@@ -75,6 +76,7 @@
 .uy-faq h3{margin:18px 0 6px;color:var(--tx);font-size:1.08rem}.uy-faq p{margin:0;color:var(--tx2)}
 </style>
 <section class="sec sunny" id="uye-ol"><div class="wrap">
+<div class="uy-sl" aria-label="Üyelik avantajları ve günlük indirim"><div class="uy-sl-t" id="uySl"><div class="uy-sl-c"><i aria-hidden="true">⚡</i><span>Kolay sipariş</span><b>Tek mesaj</b></div><div class="uy-sl-c"><i aria-hidden="true">📦</i><span>Gönderilerinizi izleyin</span><b>Gönderilerim</b></div><div class="uy-sl-c"><i aria-hidden="true">🏆</i><span>Gönderdikçe kazanın</span><b>%25'e kadar</b></div><div class="uy-sl-c"><i aria-hidden="true">1️⃣</i><span>Günün 1. gönderisi</span><b>Normal fiyat</b></div><div class="uy-sl-c"><i aria-hidden="true">🔟</i><span>2.–9. gönderi</span><b>%10</b></div><div class="uy-sl-c"><i aria-hidden="true">📈</i><span>10.–19. gönderi</span><b>%15</b></div><div class="uy-sl-c"><i aria-hidden="true">🚀</i><span>20.–29. gönderi</span><b>%20</b></div><div class="uy-sl-c"><i aria-hidden="true">👑</i><span>30. gönderi ve sonrası</span><b>%25</b></div><div class="uy-sl-c"><i aria-hidden="true">👤</i><span>Bireysel üyelik</span><b>Anında aktif</b></div><div class="uy-sl-c"><i aria-hidden="true">🏢</i><span>İşletme üyeliği</span><b>Onaylı</b></div><div class="uy-sl-c"><i aria-hidden="true">🍔</i><span>Restoran üyeliği</span><b>Onaylı</b></div></div></div>
 <div id="uyForm"><span class="eyebrow">Ücretsiz kayıt</span><h2>Üye ol veya giriş yap</h2><p class="uy-sec" id="uySec" hidden></p>
 <div class="cform sform" style="margin-top:18px">
 <div class="uy-tab" role="tablist"><button type="button" class="on" data-t="kayit">Üye ol</button><button type="button" data-t="giris">Giriş yap</button></div>
@@ -149,6 +151,10 @@
 <h3>Ödemeyi nasıl yaparım?</h3><p>Kayıt olurken ödeme şeklinizi seçersiniz: günlük (her siparişte teslimde), haftalık veya aylık. Haftalık ödemede her pazartesi e-fatura kesilir, ödeme salı günü havale/EFT ile yapılır. E-imza ve e-fatura kullanıyoruz. Ayrıntılar: <a href="/faturali-kurye/">Faturalı kurye</a>.</p>
 <h3>Restoranıma özel kurye ayırabilir misiniz?</h3><p>Haftada 150 ve üzeri paketi olan restoranlara anlaşılan gün ve saatlerde özel kurye ayırıyoruz. Teklif için WhatsApp'tan yazabilirsiniz.</p>
 </div></section>
+<script>(function(){var t=document.getElementById("uySl");if(!t)return;var dur=0,rm=false;try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}if(rm)return;
+function dur_(ms){dur=Date.now()+ms}["pointerdown","touchstart","wheel","mouseenter","focusin"].forEach(function(ev){t.addEventListener(ev,function(){dur_(8000)},{passive:true})});
+setInterval(function(){if(Date.now()<dur||document.hidden)return;var r=t.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var c=t.firstElementChild;if(!c)return;var w=c.getBoundingClientRect().width+10;
+if(t.scrollLeft+t.clientWidth>=t.scrollWidth-4)t.scrollTo({left:0,behavior:"smooth"});else t.scrollBy({left:w,behavior:"smooth"})},2800)})();</script>
 <script>
 (function(){var K="kxUye",API="/api/uye";function $(i){return document.getElementById(i)}
 var fk=$("fKayit"),fg=$("fGiris");
