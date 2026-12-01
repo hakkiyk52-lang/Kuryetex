@@ -49,7 +49,7 @@
 - Kuryetex, İstanbul'da diş klinikleri ile diş laboratuvarları arasında ölçü, alçı model, prova, kron/köprü, protez, implant parçası ve ortodontik plak taşır.
 - Aynı gün gidiş-dönüş ve bekle-getir (kurye laboratuvarda bekleyip işi kliniğe geri getirir) yapılır; acil işler 60 dakikalık VIP teslimatla gönderilebilir.
 - Ölçü ve protezler kapalı kutuda, sarsılmadan taşınır; teslimde fotoğraf çekilir; paket alındığı andan teslime kadar sorumluluk Kuryetex'tedir.
-- Düzenli çalışan klinik ve laboratuvarlara aylık gönderi sayısına göre %10–25 üye indirimi, e-fatura ve haftalık cari hesap.
+- Düzenli çalışan klinik ve laboratuvarlara aynı gün içindeki gönderi sayısına göre %10–25 üye indirimi, e-fatura ve haftalık cari hesap.
 - Yoğun bölgeler: Kadıköy, Göztepe, Bağdat Caddesi, Nişantaşı, Şişli, Beşiktaş, Bakırköy.
 - Sayfa: https://kuryetex.com.tr/dental-kurye/
 
@@ -120,7 +120,7 @@
 - Ödeme: teslimden sonra kapıda nakit, kredi kartı veya havale; işletmelere cari hesap ve e-fatura.
 - Araçlı kurye ve vale/şoför hizmeti moto kurye fiyatının 2 katıdır.
 - Kesin fiyatı yalnızca sitedeki hesaplayıcı verir; sayfalarda sabit ya da başlangıç fiyatı yazılmaz. Fiyatlara KDV dahildir.
-- Üyelik / abonelik (ücretsiz, https://kuryetex.com.tr/uyelik/): Bireysel üyelere 5. gönderiden sonra her siparişte %10 indirim. İşletme abonelerine aylık gönderi sayısına göre indirim: 1–9 gönderi %10, 10–19 %15, 20–29 %20, 30 ve üzeri %25. Restoranlara 5 km çapında %25 indirim; haftada 150+ paketi olan restoranlara özel kurye. Aynı seferde giden 2. paketten itibaren ek %10 indirim. Aylık asgari gönderi şartı yoktur. Bireysel hesap kayıtla birlikte aktif olur; işletme ve restoran başvuruları incelenip onaylanır. Ödeme günlük, haftalık veya aylık; e-imza ve e-fatura kullanılır. Aktif üye giriş yaptığında fiyat hesaplayıcı indirimli fiyatı otomatik gösterir.
+- Üyelik / abonelik (ücretsiz, https://kuryetex.com.tr/uyelik/): Bireysel, işletme ve restoran üyeliğinde aynı günlük kademe uygulanır: günün 1. gönderisi normal fiyat; 2.–9. gönderi %10, 10.–19. gönderi %15, 20.–29. gönderi %20, 30. gönderi ve sonrası %25 indirim (en fazla %25). Sayaç her gece 00:00'da (İstanbul saati) sıfırlanır. Gönderi, giriş yapmış üye hesaplayıcıdaki Gönder düğmesine bastığında sayılır; iptal edilen gönderi düşülür. Haftada 150+ paketi olan restoranlara özel kurye. Asgari gönderi şartı yoktur. Bireysel hesap kayıtla birlikte aktif olur; işletme ve restoran başvuruları incelenip onaylanır. Ödeme günlük, haftalık veya aylık; e-imza ve e-fatura kullanılır. Aktif üye giriş yaptığında fiyat hesaplayıcı indirimli fiyatı otomatik gösterir.
 - Eski sabit abone fiyat listesi ve "her mesafede %25" kuralı artık geçerli değildir.
 - Güncel fiyat: https://kuryetex.com.tr/fiyatlar/
 

@@ -280,7 +280,7 @@ var lastFl=0;function txn(){if(cur&&cur.np)return _t("Eczane teslimi mahalle bö
         ln.push(kxL("🚨 ACİL İLAÇ – KURYE ÇAĞRISI","🚨 URGENT MEDICINE – COURIER REQUEST","🚨 دواء عاجل – طلب مندوب"),S);
         ln.push(kxL("📍 Mahalle: ","📍 Neighbourhood: ","📍 الحي: ")+tv);
         ln.push(pE?kxL("💰 Kurye ücreti: ","💰 Courier fee: ","💰 أجرة المندوب: ")+tl(pE)+kxL(" + ilaç ücreti"," + medicine cost"," + ثمن الدواء"):kxL("💰 Kurye ücreti: WhatsApp'ta netleşecek","💰 Courier fee: to be confirmed","💰 الأجرة: يتم تأكيدها"));
-        if(pE)ln.push(kdvLn(pE));if(abE&&window.__kxUye){var U=window.__kxUye;ln.push("👤 Üye: "+U.ad+(U.firma?" ("+U.firma+")":"")+" – "+U.turAd+", %"+U.oran+" indirim uygulandı");ln.push("📞 Üye tel: "+(U.telG||"0"+String(U.tel).slice(2)))}ln.push(kxL("💊 İlaç ücreti: eczane fişine göre","💊 Medicine cost: as per pharmacy receipt","💊 ثمن الدواء: حسب إيصال الصيدلية"));
+        if(pE)ln.push(kdvLn(pE));if(abE&&window.__kxUye){var U=window.__kxUye;ln.push("👤 Üye: "+U.ad+(U.firma?" ("+U.firma+")":"")+" – "+U.turAd+", %"+U.oran+" indirim uygulandı (bugünkü "+(U.sira||1)+". gönderi)");ln.push("📞 Üye tel: "+(U.telG||"0"+String(U.tel).slice(2)))}ln.push(kxL("💊 İlaç ücreti: eczane fişine göre","💊 Medicine cost: as per pharmacy receipt","💊 ثمن الدواء: حسب إيصال الصيدلية"));
         ln.push(kxL("💳 Ödeme: ilaç + kurye ücreti teslimde kapıda nakit veya IBAN (havale)","💳 Payment: medicine + courier fee on delivery, cash or bank transfer","💳 الدفع: الدواء + الأجرة عند التسليم نقداً أو تحويل"));
         
         ln.push(S);
@@ -310,7 +310,7 @@ var lastFl=0;function txn(){if(cur&&cur.np)return _t("Eczane teslimi mahalle bö
         ln.push("🅰️ Alım: "+from.value);ln.push("🅱️ Teslim: "+to.value);
         if(cur.size&&sizeName)ln.push("📐 Boyut: "+sizeName);if(cur.kg)ln.push("⚖️ Ağırlık: "+(w||0)+" kg");
         ln.push("⏱️ Teslim: VIP kurye (süre WhatsApp'ta netleşir)");ln.push("📏 Tahmini mesafe: ~"+Math.round(ikm/10)*10+" km");
-        ln.push("💰 Fiyat: "+tl(ip)+" (şehirler arası tahmini, KDV dahil)");if(abC&&window.__kxUye){var U=window.__kxUye;ln.push("👤 Üye: "+U.ad+(U.firma?" ("+U.firma+")":"")+" – "+U.turAd+", %"+U.oran+" indirim uygulandı");ln.push("📞 Üye tel: "+(U.telG||"0"+String(U.tel).slice(2)))}
+        ln.push("💰 Fiyat: "+tl(ip)+" (şehirler arası tahmini, KDV dahil)");if(abC&&window.__kxUye){var U=window.__kxUye;ln.push("👤 Üye: "+U.ad+(U.firma?" ("+U.firma+")":"")+" – "+U.turAd+", %"+U.oran+" indirim uygulandı (bugünkü "+(U.sira||1)+". gönderi)");ln.push("📞 Üye tel: "+(U.telG||"0"+String(U.tel).slice(2)))}
         var fx=[];if(sx)fx.push("koli ebat +"+tl(sx));if(wx)fx.push("ağırlık +"+tl(wx));if(fx.length)ln.push("   (dahil: "+fx.join(", ")+")");
         
         ln.push(S,"📝 Gönderi / not: ","👤 Teslim alacak kişi / tel: ",S);
@@ -343,7 +343,7 @@ var lastFl=0;function txn(){if(cur&&cur.np)return _t("Eczane teslimi mahalle bö
     var PK=[from].concat(SS.from),DL=[to].concat(SS.to),mP=PK.length>1,mD=DL.length>1;PK.forEach(function(e,i){ln.push((cur.ezf?"🏥 Alınacak eczane: ":"🅰️ Alım"+(mP?" "+(i+1):"")+": ")+e.value)});DL.forEach(function(e,i){ln.push("🅱️ Teslim"+(mD?" "+(i+1):"")+": "+e.value)});if(STT.n)ln.push("📍 Ek durak: "+STT.n+" adet (+"+tl(STT.tot)+" dahil)");if(cur.ezf){ln.push("💊 İlaç bilgisi: (WhatsApp'tan iletilecek)");ln.push("💳 İlaç ücreti eczane fişine göre, kapıda ödenir")}
     if(cur.size&&sizeName)ln.push("📐 Boyut: "+sizeName);if(cur.kg)ln.push("⚖️ Ağırlık: "+(w||0)+" kg");
     ln.push("⏱️ Teslim süresi: "+tmText());ln.push("📏 Tahmini mesafe: "+km.toFixed(1).replace(".",",")+" km");
-    ln.push("💰 Fiyat: "+(p!==null?tl(p)+" (KDV dahil)":_t("WhatsApp'ta netleşecek")));if(window.__kxAb&&window.__kxUye){var U=window.__kxUye;ln.push("👤 Üye: "+U.ad+(U.firma?" ("+U.firma+")":"")+" – "+U.turAd+", %"+U.oran+" indirim uygulandı");ln.push("📞 Üye tel: "+(U.telG||"0"+String(U.tel).slice(2)))}
+    ln.push("💰 Fiyat: "+(p!==null?tl(p)+" (KDV dahil)":_t("WhatsApp'ta netleşecek")));if(window.__kxAb&&window.__kxUye){var U=window.__kxUye;ln.push("👤 Üye: "+U.ad+(U.firma?" ("+U.firma+")":"")+" – "+U.turAd+", %"+U.oran+" indirim uygulandı (bugünkü "+(U.sira||1)+". gönderi)");ln.push("📞 Üye tel: "+(U.telG||"0"+String(U.tel).slice(2)))}
     var fx=[];if(sx)fx.push("koli ebat +"+tl(sx));if(wx)fx.push("ağırlık +"+tl(wx));if(fx.length)ln.push("   (dahil: "+fx.join(", ")+")");
     
     ln.push(S,"📝 Gönderi / not: ","👤 Teslim alacak kişi / tel: ",S);
@@ -992,16 +992,25 @@ var st=document.createElement("style");st.textContent=".kxf .field:not(.kxfo) .i
 ;(function(){/*uye_bar_lbl*/try{if(!localStorage.getItem("kxUye"))return}catch(e){return}[].forEach.call(document.querySelectorAll('a[data-ev="uye_bar"]'),function(x){x.lastChild.textContent="Hesabım"})})();
 
 ;(function(){/*uye_fiyat*/var K="kxUye",tok=null;try{tok=localStorage.getItem(K)}catch(e){}
+var L=(document.documentElement.lang||"tr").slice(0,2);
 function yer(){var c=document.getElementById("calcBtn");if(!c)return null;var d=document.getElementById("uyeDurum");if(!d){d=document.createElement("p");d.id="uyeDurum";d.className="uye-dr";var e=document.getElementById("cerr")||c;e.parentNode.insertBefore(d,e)}return d}
-function yaz(u){var d=yer();if(!d)return;if(!u){var g=(document.documentElement.lang||"tr").slice(0,2);d.innerHTML=g==="en"?'👤 Member? <a href="/uyelik/#uye-ol">Log in</a> so the discount on your account shows in your price.<small>You can also get a price and order without signing up.</small>':g==="ar"?'👤 هل لديك عضوية؟ <a href="/uyelik/#uye-ol">سجّل الدخول</a> لينعكس الخصم المعرّف لحسابك على السعر.<small>يمكنك أيضاً حساب السعر وإرسال الطلب دون تسجيل.</small>':'👤 Üyeliğiniz var mı? <a href="/uyelik/#uye-ol">Giriş yapın</a>, hesabınıza tanımlı indirim fiyatınıza otomatik yansısın.<small>Üye olmadan da fiyat hesaplayabilir ve sipariş verebilirsiniz.</small>';return}
- if(u.durum!=="onayli"){d.innerHTML="⏳ "+u.ad.split(" ")[0]+", başvurunuz inceleniyor. Onaylanınca indirim otomatik uygulanır.";return}
- if(u.oran>0)d.innerHTML="✅ "+u.ad.split(" ")[0]+", üye fiyatınız gösteriliyor: <b>%"+u.oran+" indirim</b> otomatik uygulanır.";
- else d.innerHTML="👤 "+u.ad.split(" ")[0]+", "+(u.tur==="bireysel"&&(u.esik==null?5:u.esik)>(u.toplam||0)?((u.esik==null?5:u.esik)-(u.toplam||0))+" gönderi sonra %"+(u.bireyselOran||10)+" indiriminiz başlar.":"üyeliğiniz aktif.")}
+function yaz(u){var d=yer();if(!d)return;if(!u){d.innerHTML=L==="en"?'👤 Member? <a href="/uyelik/#uye-ol">Log in</a> so the discount on your account shows in your price.<small>You can also get a price and order without signing up.</small>':L==="ar"?'👤 هل لديك عضوية؟ <a href="/uyelik/#uye-ol">سجّل الدخول</a> لينعكس الخصم المعرّف لحسابك على السعر.<small>يمكنك أيضاً حساب السعر وإرسال الطلب دون تسجيل.</small>':'👤 Üyeliğiniz var mı? <a href="/uyelik/#uye-ol">Giriş yapın</a>, hesabınıza tanımlı indirim fiyatınıza otomatik yansısın.<small>Üye olmadan da fiyat hesaplayabilir ve sipariş verebilirsiniz.</small>';return}
+ var ad=String(u.ad||"").split(" ")[0].replace(/[<>&]/g,"");
+ if(u.durum!=="onayli"){d.innerHTML=L==="en"?"⏳ "+ad+", your application is under review. The discount applies automatically once approved.":L==="ar"?"⏳ "+ad+"، طلبك قيد المراجعة. يُطبَّق الخصم تلقائياً بعد الموافقة.":"⏳ "+ad+", başvurunuz inceleniyor. Onaylanınca indirim otomatik uygulanır.";return}
+ var sr=u.sira||1,nx=u.sonraki;
+ if(u.oran>0)d.innerHTML=L==="en"?"✅ "+ad+", today's shipment #"+sr+": <b>"+u.oran+"% off</b> is applied.":L==="ar"?"✅ "+ad+"، شحنتك رقم "+sr+" اليوم: يُطبَّق <b>خصم "+u.oran+"٪</b>.":"✅ "+ad+", bugünkü "+sr+". gönderiniz: <b>%"+u.oran+" indirim</b> uygulandı.";
+ else d.innerHTML=L==="en"?"👤 "+ad+", today's shipment #"+sr+" is at the normal price"+(nx?"; from the next one "+nx.oran+"% off.":"."):L==="ar"?"👤 "+ad+"، شحنتك رقم "+sr+" اليوم بالسعر العادي"+(nx?"، ومن الشحنة التالية خصم "+nx.oran+"٪.":"."):"👤 "+ad+", bugünkü "+sr+". gönderiniz normal fiyat"+(nx?"; sonraki gönderiden itibaren %"+nx.oran+" indirim.":".")}
 function uygula(u){window.__kxUye=u||null;window.__kxUyeOran=u&&u.durum==="onayli"?(+u.oran||0):0;yaz(u);var r=document.getElementById("result"),b=document.getElementById("calcBtn");if(r&&b&&r.style.display!=="none")b.click()}
+function sakla(u){try{sessionStorage.setItem("kxUyeD",JSON.stringify({t:Date.now(),u:u}))}catch(e){}}
+/* Üye "Gönder"e bastığında gönderi hesabına kaydolur; günün sırası ve sonraki indirim güncellenir. */
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#waBtn");if(!b||!tok||!window.__kxUye)return;var r=document.getElementById("result");if(!r||r.style.display==="none")return;
+ var g=function(id){var x=document.getElementById(id);return x?x.textContent:""};
+ try{fetch("/api/uye",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({islem:"gonderi",token:tok,hizmet:g("svcname"),rota:g("route"),fiyat:g("price")})}).then(function(x){return x.json()}).then(function(j){if(j&&j.ok&&j.uye){sakla(j.uye);window.__kxUye=j.uye;window.__kxUyeOran=j.uye.durum==="onayli"?(+j.uye.oran||0):0;yaz(j.uye)}}).catch(function(){})}catch(e){}},false);
 if(!tok){yaz(null);return}
 var c=null;try{c=JSON.parse(sessionStorage.getItem("kxUyeD")||"null")}catch(e){}
-if(c&&Date.now()-c.t<300000){uygula(c.u);return}
-yaz(null);fetch("/api/uye",{headers:{Authorization:"Bearer "+tok}}).then(function(r){return r.json()}).then(function(j){if(j.ok){try{sessionStorage.setItem("kxUyeD",JSON.stringify({t:Date.now(),u:j.uye}))}catch(e){}uygula(j.uye)}else{try{localStorage.removeItem(K)}catch(e){}yaz(null)}}).catch(function(){})})();
+if(c&&Date.now()-c.t<120000&&c.u&&c.u.sira){uygula(c.u);return}
+yaz(null);fetch("/api/uye",{headers:{Authorization:"Bearer "+tok}}).then(function(r){return r.json()}).then(function(j){if(j.ok){sakla(j.uye);uygula(j.uye)}else{try{localStorage.removeItem(K)}catch(e){}yaz(null)}}).catch(function(){})})();
+
 
 /* kx-fold: uzun sayfaları "Devamını göster" ile katla (içerik HTML'de kalır) */
 (function(){try{
@@ -1041,26 +1050,27 @@ function run(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 }catch(e){}})();
 
-/* kx-menu: menüyü kısa tut — üye kartı üstte, 6 ana hizmet + "Tüm hizmetler", "Sayfalar" açılır (içerik HTML'de kalır) */
+/* kx-menu: ana hizmetler tek dokunuşla açılır, diğer hizmetler ve sayfalar açılır başlıkta (tüm linkler HTML'de kalır) */
 ;(function(){try{
 var d=document.querySelector(".mnav .mdr");if(!d||d.dataset.kxm)return;d.dataset.kxm="1";
 var g=d.querySelector(".mgrid"),L=d.querySelector(".mlist");if(!g||!L)return;
-var lg=(document.documentElement.lang||"tr").slice(0,2),T={tr:["Tüm hizmetler","Daha az göster","Hesabım"],en:["All services","Show fewer","My account"],ar:["كل الخدمات","عرض أقل","حسابي"]}[lg]||["Tüm hizmetler","Daha az göster","Hesabım"];
+var lg=(document.documentElement.lang||"tr").slice(0,2);
+var T=({tr:{dg:"Diğer hizmetler",bl:"Bölgeler (39 ilçe)",sy:"Diğer sayfalar",hs:"Hesabım"},en:{dg:"Other services",bl:"Districts (39)",sy:"More pages",hs:"My account"},ar:{dg:"خدمات أخرى",bl:"المناطق (39 منطقة)",sy:"صفحات أخرى",hs:"حسابي"}})[lg]||{dg:"Diğer hizmetler",bl:"Bölgeler (39 ilçe)",sy:"Diğer sayfalar",hs:"Hesabım"};
 var H=d.querySelectorAll(".mh5"),hH=H[0],pH=H[1];
+function seg(a){return(a.getAttribute("href")||"").replace(/[?#].*$/,"").replace(/\/$/,"").split("/").pop()}
+function bul(k,s){return[].filter.call(k.children,function(a){return seg(a)===s})[0]}
 var hl=L.querySelector(".mp.hl");
 if(hl){var box=document.createElement("div");box.className="mu";hl.classList.add("mu-big");box.appendChild(hl);d.insertBefore(box,hH||g);
- try{if(localStorage.getItem("kxUye")){var sp=hl.querySelector("span");if(sp)sp.textContent=T[2];hl.setAttribute("href","/uyelik/#uye-ol")}}catch(e){}}
-var P=["moto-kurye","eczane-kurye","aracli-kurye","evrak-kurye","paket-servis-kurye","express-kurye"];
-function seg(a){return(a.getAttribute("href")||"").replace(/[?#].*$/,"").replace(/\/$/,"").split("/").pop()}
-var it=[].slice.call(g.children),first=[];
-P.forEach(function(p){it.forEach(function(a){if(seg(a)===p&&first.indexOf(a)<0)first.push(a)})});
-var rest=it.filter(function(a){return first.indexOf(a)<0}),all=first.concat(rest);
-all.forEach(function(a){g.appendChild(a)});
-var n=first.length>=3?first.length:6;
-all.forEach(function(a,i){if(i>=n)a.classList.add("mx")});
-if(all.length>n){var b=document.createElement("button");b.type="button";b.className="mall";b.setAttribute("aria-expanded","false");b.textContent=T[0]+" ▾";
- b.onclick=function(){var o=g.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");b.textContent=(o?T[1]+" ▴":T[0]+" ▾")};
- g.parentNode.insertBefore(b,g.nextSibling)}
-if(pH){var dt=document.createElement("details");dt.className="mpg";var sm=document.createElement("summary");sm.textContent=pH.textContent;dt.appendChild(sm);
- pH.parentNode.insertBefore(dt,pH);dt.appendChild(L);pH.remove()}
+ try{if(localStorage.getItem("kxUye")){var sp=hl.querySelector("span");if(sp)sp.textContent=T.hs;hl.setAttribute("href","/uyelik/#uye-ol")}}catch(e){}}
+var w=document.createElement("div");w.className="macc";g.parentNode.insertBefore(w,g);
+function satir(a){if(a){a.classList.remove("mt");a.classList.add("mrow");w.appendChild(a)}}
+["moto-kurye","eczane-kurye","aracli-kurye"].forEach(function(s){satir(bul(g,s))});
+var kur=bul(g,"kurumsal");
+var dt=document.createElement("details");dt.className="mac";var sm=document.createElement("summary");sm.innerHTML='<i aria-hidden="true">📦</i><span></span>';sm.lastChild.textContent=T.dg;dt.appendChild(sm);dt.appendChild(g);w.appendChild(dt);
+var il=[].filter.call(L.children,function(a){return/#ilceler$/.test(a.getAttribute("href")||"")})[0];
+if(il){il.classList.remove("mp");il.classList.add("mrow");var x=il.querySelector("em");if(x)x.remove();var y=il.querySelector("span");if(y)y.textContent=T.bl;w.appendChild(il)}
+if(kur)satir(kur);
+var q=document.createElement("div");q.className="mql";
+["fiyatlar","rehber","iletisim"].forEach(function(s){var a=bul(L,s);if(a)q.appendChild(a)});
+if(pH){pH.parentNode.insertBefore(q,pH);var dp=document.createElement("details");dp.className="mpg";var s2=document.createElement("summary");s2.textContent=T.sy;dp.appendChild(s2);pH.parentNode.insertBefore(dp,pH);dp.appendChild(L);pH.remove()}
 }catch(e){}})();
