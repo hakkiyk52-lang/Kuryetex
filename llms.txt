@@ -35,7 +35,7 @@
 - Yurt dışındaki müşteriler de sipariş verebilir; ürün İstanbul'daki yakınındaysa oradan alınır ve ona teslim edilir.
 - Fiyat: hesaplayıcının gidiş-dönüş fiyatına mağazadaki bekleme/işlem için ek ücret eklenir; net tutar sipariş öncesi WhatsApp'ta yazılı bildirilir. Kurye iade parasını tahsil etmez.
 - Rehber: https://kuryetex.com.tr/rehber/magaza-iade-degisim-kurye/
-- Rehber: https://kuryetex.com.tr/rehber/tasimadigimiz-urunler/ (taşımadığımız ürünler: tütün, alkol, reçetesiz ve fişsiz ilaç, yasa dışı ve tehlikeli maddeler)
+- Rehber: https://kuryetex.com.tr/rehber/tasimadigimiz-urunler/ (taşımadığımız ürünler: tütün, alkol, fişsiz ya da eczane dışı kaynaklı ilaç, yasa dışı ve tehlikeli maddeler)
 
 ## Faturalı kurye (e-fatura, cari hesap)
 - Kuryetex, İstanbul'da e-fatura kesen, cari hesapla çalışan, vergi levhalı ve Bakanlık P1* yetki belgeli bir kurye firmasıdır.
