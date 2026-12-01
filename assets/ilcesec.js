@@ -226,7 +226,7 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
   var tel=(res.querySelector('a[href^="tel:"]')||{}).href||"tel:+905515315234";
   var hd=document.createElement("aside");hd.className="kx-hd";hd.innerHTML='<span class="kx-lg">Kurye<b>TEX</b></span>';
   var ar=document.createElement("a");ar.href=tel;ar.className="kx-ara";ar.setAttribute("data-ev","call_calc");ar.textContent=LG==="en"?"Call now":LG==="ar"?"اتصل الآن":"Hemen ara";hd.appendChild(ar);calc.appendChild(hd);
-  var kn=document.getElementById("kdvnote");if(!kn){kn=document.createElement("p");kn.id="kdvnote";kn.className="kdvn";kn.textContent=LG==="en"?"VAT included. · e-Invoice issued.":LG==="ar"?"السعر شامل ضريبة القيمة المضافة · تصدر فاتورة إلكترونية":"Fiyata KDV dahildir. · e-Fatura kesilir.";pr.parentNode.insertBefore(kn,pr.nextSibling)}
+  var kn=document.getElementById("kdvnote");if(!kn){kn=document.createElement("p");kn.id="kdvnote";kn.className="kdvn";kn.textContent=LG==="en"?"VAT included. · Invoice issued.":LG==="ar"?"السعر شامل ضريبة القيمة المضافة · تصدر فاتورة":"Fiyata KDV dahildir. · Fatura kesilir.";pr.parentNode.insertBefore(kn,pr.nextSibling)}
   // sonuç kendiliğinden kaydırmasın
   res.scrollIntoView=function(){};
   function txt(l,re,to){var n=l.firstChild;while(n&&n.nodeType!==3)n=n.nextSibling;if(n){var v=n.nodeValue.replace(/^\s*\d+\.\s*/,"");if(re&&re.test(v))v=to;n.nodeValue=v}}
@@ -260,3 +260,11 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
   zero();setTimeout(dflt,700);setTimeout(dflt,1600);setInterval(function(){dflt();tick()},250);
   document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#svc,#tm"))setTimeout(tick,60)},true);
 }catch(e){}})();
+;(function(){/* uzun ilçe/mahalle adları: kutuda 2 satır; sokak kutusu ipucu */
+var LG=(document.documentElement.lang||"tr").slice(0,2),PH=LG==="en"?"Street, no. (optional)":LG==="ar"?"الشارع (اختياري)":"Sokak, no (varsa)";
+function fit(inp){var w=inp.parentNode;if(!w)return;var o=w.querySelector(":scope>.ip-ov");if(!o){o=document.createElement("span");o.className="ip-ov";o.setAttribute("aria-hidden","true");w.appendChild(o)}
+var v=inp.value||"",on=v&&document.activeElement!==inp&&inp.scrollWidth>inp.clientWidth+2;if(o.textContent!==v)o.textContent=v;w.classList.toggle("ovon",!!on);if(on){var z=13;o.style.fontSize=z+"px";while(z>10&&o.scrollWidth>o.clientWidth+1){z-=.5;o.style.fontSize=z+"px"}}}
+function run(){document.querySelectorAll("#hesapla .ip-mh,#hesapla .ip-q").forEach(function(i){if(!i._fit){i._fit=1;["focus","blur","input","change"].forEach(function(e){i.addEventListener(e,function(){setTimeout(function(){fit(i)},0)})})}fit(i)});
+document.querySelectorAll("#hesapla .ip-adr:not(.ip-ilin)").forEach(function(a){if(a.placeholder!==PH)a.placeholder=PH})}
+setInterval(run,600);addEventListener("resize",run);
+})();
