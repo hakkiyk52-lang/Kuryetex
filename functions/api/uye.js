@@ -298,26 +298,40 @@ async function sifreIste(env, request, b, waitUntil) {
   const gir = String(b.tel || "").trim();
   let tel = "";
   if (gir.includes("@")) tel = await env.AYAR.get("uyeep:" + gir.toLowerCase()) || ""; else tel = telNorm(gir);
-  const GENEL = { ok: true, mesaj: "Eğer bu bilgilerle eşleşen bir hesap ve kayıtlı e-posta varsa, şifre yenileme bağlantısı gönderilecektir. Gelen kutunuzu ve spam/gereksiz klasörünüzü kontrol edin." };
+  const GENEL = { ok: true, mesaj: "Eğer bu bilgilerle eşleşen bir hesap ve kayıtlı e-posta varsa, 6 haneli bir kod gönderilecektir. Gelen kutunuzu ve spam/gereksiz klasörünüzü kontrol edin." };
   if (!tel) return json(GENEL);
   const u = JSON.parse(await env.AYAR.get("uye:" + tel) || "null");
   if (!u || !EPOSTA_RE.test(u.eposta || "")) return json(GENEL);
   if (await sinirDolu(env, "sifreH:" + tel, 3)) return json(GENEL);
   await sinirArtir(env, "sifreH:" + tel, 3600);
-  const jeton = hex(crypto.getRandomValues(new Uint8Array(32)).buffer);
-  await env.AYAR.put("reset:" + await sha256(jeton), tel, { expirationTtl: 1800 });
-  const link = new URL(request.url).origin + "/uyelik/?sifre=" + jeton + "#uye-ol";
-  const s = await posta(env, u.eposta, "Kuryetex şifre yenileme",
-    SARMAL("Şifrenizi yenileyin", '<p>Şifre yenileme talebi aldık. Aşağıdaki düğme 30 dakika geçerlidir ve yalnızca bir kez kullanılabilir.</p><p><a href="' + link + '" style="background:#ff7a1a;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700">Şifremi yenile</a></p><p style="color:#5a6b7c;font-size:14px">Bu talebi siz yapmadıysanız bu e-postayı yok sayabilirsiniz.</p>'));
+  const kod = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0");
+  await env.AYAR.put("resetk:" + tel, JSON.stringify({ h: await sha256(kod + ":" + tel), d: 0 }), { expirationTtl: 600 });
+  const s = await posta(env, u.eposta, "Kuryetex şifre yenileme kodunuz: " + kod,
+    SARMAL("Şifre yenileme kodunuz", '<p>Şifre yenileme talebi aldık. Sitedeki ekrana aşağıdaki kodu yazın. Kod 10 dakika geçerlidir.</p><p style="font-size:34px;letter-spacing:8px;font-weight:800;margin:14px 0;color:#16314b">' + kod + '</p><p style="color:#5a6b7c;font-size:14px">Bu talebi siz yapmadıysanız bu e-postayı yok sayabilirsiniz. Kodu kimseyle paylaşmayın.</p>'));
   if (!s.ok) return json({ ok: false, hata: "E-posta şu an gönderilemedi. Birkaç dakika sonra tekrar deneyin veya WhatsApp'tan yazın.", wa: WA_YEDEK });
   return json(GENEL);
 }
 async function sifreYenile(env, b) {
   const sifre = String(b.sifre || "");
   if (!sifreUygun(sifre)) return json({ ok: false, hata: SIFRE_HATA });
-  const kj = "reset:" + await sha256(String(b.jeton || ""));
-  const tel = await env.AYAR.get(kj);
-  if (!tel) return json({ ok: false, hata: "Bağlantının süresi dolmuş ya da daha önce kullanılmış. Yeni bir şifre yenileme bağlantısı isteyin." });
+  let kj = "", tel = "";
+  if (b.kod) {
+    const gir = String(b.tel || "").trim();
+    tel = gir.includes("@") ? (await env.AYAR.get("uyeep:" + gir.toLowerCase()) || "") : telNorm(gir);
+    kj = "resetk:" + tel;
+    const kay = tel ? JSON.parse(await env.AYAR.get(kj) || "null") : null;
+    const YANLIS = { ok: false, hata: "Kod hatalı ya da süresi dolmuş. Yeni kod isteyin." };
+    if (!kay) return json(YANLIS);
+    if (kay.d >= 5) { await env.AYAR.delete(kj); return json({ ok: false, hata: "Çok fazla hatalı deneme. Yeni kod isteyin." }); }
+    if (kay.h !== await sha256(String(b.kod).trim() + ":" + tel)) {
+      kay.d++; await env.AYAR.put(kj, JSON.stringify(kay), { expirationTtl: 600 });
+      return json({ ok: false, hata: "Kod hatalı. Kalan deneme: " + (5 - kay.d) + "." });
+    }
+  } else {
+    kj = "reset:" + await sha256(String(b.jeton || ""));
+    tel = await env.AYAR.get(kj);
+    if (!tel) return json({ ok: false, hata: "Bağlantının süresi dolmuş ya da daha önce kullanılmış. Yeni kod isteyin." });
+  }
   const u = JSON.parse(await env.AYAR.get("uye:" + tel) || "null");
   if (!u) return json({ ok: false, hata: "Hesap bulunamadı." });
   await env.AYAR.delete(kj);
