@@ -425,9 +425,9 @@ nav.bar{grid-template-columns:repeat(5,minmax(0,1fr))!important}.bar a,.bar butt
 [dir=rtl] .mnav a.mrow::after{content:"‹"}
 .mnav details.mac,.mnav details.mpg{display:block;border:0;padding:0;background:none;box-shadow:none;border-radius:0}.mnav details.mac>summary{margin:0}
 .mnav details.mac>summary::-webkit-details-marker{display:none}
-.mnav details.mac>summary::after{content:"▾";margin-inline-start:auto;font-size:1.1rem;color:var(--acc2,#c2410c)}
+.mnav details.mac>summary::after{content:"›";margin-inline-start:auto;font-size:1.4rem;line-height:1;color:var(--mute,#6b7a8c);transform:rotate(90deg);transition:transform .2s}
 .mnav details.mac[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
-.mnav details.mac[open]>summary::after{content:"▴"}
+.mnav details.mac[open]>summary::after{transform:rotate(-90deg)}
 .mnav details.mac>.mgrid{margin:0;padding:10px;border:1px solid var(--line,#e3e8ef);border-top:0;border-radius:0 0 14px 14px;background:var(--card,#fff)}
 .mnav .mql{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:14px 0 2px}
 .mnav .mql a.mp{display:inline-flex;padding:8px 2px;min-height:44px;align-items:center;border:0;background:none;box-shadow:none;color:var(--acc2,#c2410c);font-weight:800}
@@ -435,6 +435,6 @@ nav.bar{grid-template-columns:repeat(5,minmax(0,1fr))!important}.bar a,.bar butt
 .mnav details.mpg{margin-top:6px}
 .mnav details.mpg>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:6px 2px;margin:0 0 6px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:800;min-height:44px}
 .mnav details.mpg>summary::-webkit-details-marker{display:none}
-.mnav details.mpg>summary::after{content:"▾";font-size:1rem;letter-spacing:0}
-.mnav details.mpg[open]>summary::after{content:"▴"}
+.mnav details.mpg>summary::after{content:"›";font-size:1.4rem;line-height:1;letter-spacing:0;color:var(--mute,#6b7a8c);transform:rotate(90deg);transition:transform .2s;margin-inline-end:14px}
+.mnav details.mpg[open]>summary::after{transform:rotate(-90deg)}
 
