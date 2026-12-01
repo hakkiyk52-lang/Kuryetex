@@ -199,6 +199,15 @@ async function yonetim(env, b) {
       const gl = JSON.parse(await env.AYAR.get(gunListeKey(x.gun)) || "[]");
       const y = gl.find(o => o.id === id); if (y) { y.iptal = true; await env.AYAR.put(gunListeKey(x.gun), JSON.stringify(gl), { expirationTtl: 86400 * 120 }); }
     }
+  } else if (b.islem === "admin_sifre_sifirla") {
+    const AL = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ", RK = "23456789";
+    const r = crypto.getRandomValues(new Uint8Array(8));
+    let g = ""; for (let i = 0; i < 5; i++) g += AL[r[i] % AL.length];
+    g += RK[r[5] % RK.length] + RK[r[6] % RK.length] + RK[r[7] % RK.length];
+    u.tuz = crypto.randomUUID(); u.hash = await hashle(g, u.tuz); u.gecici = true; u.sifreDeg = new Date().toISOString();
+    await env.AYAR.put(anahtar, JSON.stringify(u));
+    await logla(env, "sifre_sifirla", tel);
+    return json({ ok: true, gecici: g, uye: Object.assign(disaAc(u, k), { elleOran: u.oran || 0 }) });
   } else if (b.islem === "admin_oran") u.oran = Math.max(0, Math.min(50, Math.round(+b.oran) || 0));
   else if (b.islem === "admin_sil") {
     await env.AYAR.delete(anahtar);
@@ -335,7 +344,18 @@ async function sifreYenile(env, b) {
   const u = JSON.parse(await env.AYAR.get("uye:" + tel) || "null");
   if (!u) return json({ ok: false, hata: "Hesap bulunamadı." });
   await env.AYAR.delete(kj);
-  u.tuz = crypto.randomUUID(); u.hash = await hashle(sifre, u.tuz); u.sifreDeg = new Date().toISOString();
+  u.tuz = crypto.randomUUID(); u.hash = await hashle(sifre, u.tuz); u.sifreDeg = new Date().toISOString(); delete u.gecici;
+  await env.AYAR.put("uye:" + tel, JSON.stringify(u));
+  return json({ ok: true, token: await tokenVer(env, tel), uye: disaAc(u, await kuralAl(env)) });
+}
+async function sifreDegistir(env, b) {   // geçici şifreyle girmiş üye kendi şifresini belirler
+  const sifre = String(b.sifre || "");
+  if (!sifreUygun(sifre)) return json({ ok: false, hata: SIFRE_HATA });
+  const tel = await tokenCoz(env, b.token);
+  if (!tel) return json({ ok: false, hata: "Oturum süresi dolmuş. Lütfen yeniden giriş yapın." });
+  const u = JSON.parse(await env.AYAR.get("uye:" + tel) || "null");
+  if (!u) return json({ ok: false, hata: "Hesap bulunamadı." });
+  u.tuz = crypto.randomUUID(); u.hash = await hashle(sifre, u.tuz); u.sifreDeg = new Date().toISOString(); delete u.gecici;
   await env.AYAR.put("uye:" + tel, JSON.stringify(u));
   return json({ ok: true, token: await tokenVer(env, tel), uye: disaAc(u, await kuralAl(env)) });
 }
@@ -348,6 +368,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (String(b.islem || "").startsWith("admin_")) return yonetim(env, b);
   if (b.islem === "sifre_iste") return sifreIste(env, request, b, waitUntil);
   if (b.islem === "sifre_yenile") return sifreYenile(env, b);
+  if (b.islem === "sifre_degistir") return sifreDegistir(env, b);
   if (b.islem === "gonderi") return gonderiKaydet(env, b);
   if (b.islem === "gonderilerim") return gonderilerim(env, b);
   if (b.islem === "gonderi_iptal") return gonderiIptal(env, b);
@@ -414,7 +435,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
       await new Promise(r => setTimeout(r, 700));
       return json({ ok: false, hata: "Telefon/e-posta veya şifre hatalı." });
     }
-    return json({ ok: true, token: await tokenVer(env, tel), uye: disaAc(u, kural) });
+    return json({ ok: true, token: await tokenVer(env, tel), uye: disaAc(u, kural), gecici: !!u.gecici });
   }
   return json({ ok: false, hata: "Bilinmeyen işlem." });
 }
