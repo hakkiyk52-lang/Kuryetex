@@ -280,7 +280,7 @@ var lastFl=0;function txn(){if(cur&&cur.np)return _t("Eczane teslimi mahalle bö
         ln.push(kxL("🚨 ACİL İLAÇ – KURYE ÇAĞRISI","🚨 URGENT MEDICINE – COURIER REQUEST","🚨 دواء عاجل – طلب مندوب"),S);
         ln.push(kxL("📍 Mahalle: ","📍 Neighbourhood: ","📍 الحي: ")+tv);
         ln.push(pE?kxL("💰 Kurye ücreti: ","💰 Courier fee: ","💰 أجرة المندوب: ")+tl(pE)+kxL(" + ilaç ücreti"," + medicine cost"," + ثمن الدواء"):kxL("💰 Kurye ücreti: WhatsApp'ta netleşecek","💰 Courier fee: to be confirmed","💰 الأجرة: يتم تأكيدها"));
-        if(pE)ln.push(kdvLn(pE));if(abE&&window.__kxUye){var U=window.__kxUye;ln.push("👤 Üye: "+U.ad+(U.firma?" ("+U.firma+")":"")+" – "+U.turAd+", %"+U.oran+" indirim uygulandı");ln.push("📞 Üye tel: 0"+String(U.tel).slice(2))}ln.push(kxL("💊 İlaç ücreti: eczane fişine göre","💊 Medicine cost: as per pharmacy receipt","💊 ثمن الدواء: حسب إيصال الصيدلية"));
+        if(pE)ln.push(kdvLn(pE));if(abE&&window.__kxUye){var U=window.__kxUye;ln.push("👤 Üye: "+U.ad+(U.firma?" ("+U.firma+")":"")+" – "+U.turAd+", %"+U.oran+" indirim uygulandı");ln.push("📞 Üye tel: "+(U.telG||"0"+String(U.tel).slice(2)))}ln.push(kxL("💊 İlaç ücreti: eczane fişine göre","💊 Medicine cost: as per pharmacy receipt","💊 ثمن الدواء: حسب إيصال الصيدلية"));
         ln.push(kxL("💳 Ödeme: ilaç + kurye ücreti teslimde kapıda nakit veya IBAN (havale)","💳 Payment: medicine + courier fee on delivery, cash or bank transfer","💳 الدفع: الدواء + الأجرة عند التسليم نقداً أو تحويل"));
         
         ln.push(S);
@@ -310,7 +310,7 @@ var lastFl=0;function txn(){if(cur&&cur.np)return _t("Eczane teslimi mahalle bö
         ln.push("🅰️ Alım: "+from.value);ln.push("🅱️ Teslim: "+to.value);
         if(cur.size&&sizeName)ln.push("📐 Boyut: "+sizeName);if(cur.kg)ln.push("⚖️ Ağırlık: "+(w||0)+" kg");
         ln.push("⏱️ Teslim: VIP kurye (süre WhatsApp'ta netleşir)");ln.push("📏 Tahmini mesafe: ~"+Math.round(ikm/10)*10+" km");
-        ln.push("💰 Fiyat: "+tl(ip)+" (şehirler arası tahmini, KDV dahil)");if(abC&&window.__kxUye){var U=window.__kxUye;ln.push("👤 Üye: "+U.ad+(U.firma?" ("+U.firma+")":"")+" – "+U.turAd+", %"+U.oran+" indirim uygulandı");ln.push("📞 Üye tel: 0"+String(U.tel).slice(2))}
+        ln.push("💰 Fiyat: "+tl(ip)+" (şehirler arası tahmini, KDV dahil)");if(abC&&window.__kxUye){var U=window.__kxUye;ln.push("👤 Üye: "+U.ad+(U.firma?" ("+U.firma+")":"")+" – "+U.turAd+", %"+U.oran+" indirim uygulandı");ln.push("📞 Üye tel: "+(U.telG||"0"+String(U.tel).slice(2)))}
         var fx=[];if(sx)fx.push("koli ebat +"+tl(sx));if(wx)fx.push("ağırlık +"+tl(wx));if(fx.length)ln.push("   (dahil: "+fx.join(", ")+")");
         
         ln.push(S,"📝 Gönderi / not: ","👤 Teslim alacak kişi / tel: ",S);
@@ -343,7 +343,7 @@ var lastFl=0;function txn(){if(cur&&cur.np)return _t("Eczane teslimi mahalle bö
     var PK=[from].concat(SS.from),DL=[to].concat(SS.to),mP=PK.length>1,mD=DL.length>1;PK.forEach(function(e,i){ln.push((cur.ezf?"🏥 Alınacak eczane: ":"🅰️ Alım"+(mP?" "+(i+1):"")+": ")+e.value)});DL.forEach(function(e,i){ln.push("🅱️ Teslim"+(mD?" "+(i+1):"")+": "+e.value)});if(STT.n)ln.push("📍 Ek durak: "+STT.n+" adet (+"+tl(STT.tot)+" dahil)");if(cur.ezf){ln.push("💊 İlaç bilgisi: (WhatsApp'tan iletilecek)");ln.push("💳 İlaç ücreti eczane fişine göre, kapıda ödenir")}
     if(cur.size&&sizeName)ln.push("📐 Boyut: "+sizeName);if(cur.kg)ln.push("⚖️ Ağırlık: "+(w||0)+" kg");
     ln.push("⏱️ Teslim süresi: "+tmText());ln.push("📏 Tahmini mesafe: "+km.toFixed(1).replace(".",",")+" km");
-    ln.push("💰 Fiyat: "+(p!==null?tl(p)+" (KDV dahil)":_t("WhatsApp'ta netleşecek")));if(window.__kxAb&&window.__kxUye){var U=window.__kxUye;ln.push("👤 Üye: "+U.ad+(U.firma?" ("+U.firma+")":"")+" – "+U.turAd+", %"+U.oran+" indirim uygulandı");ln.push("📞 Üye tel: 0"+String(U.tel).slice(2))}
+    ln.push("💰 Fiyat: "+(p!==null?tl(p)+" (KDV dahil)":_t("WhatsApp'ta netleşecek")));if(window.__kxAb&&window.__kxUye){var U=window.__kxUye;ln.push("👤 Üye: "+U.ad+(U.firma?" ("+U.firma+")":"")+" – "+U.turAd+", %"+U.oran+" indirim uygulandı");ln.push("📞 Üye tel: "+(U.telG||"0"+String(U.tel).slice(2)))}
     var fx=[];if(sx)fx.push("koli ebat +"+tl(sx));if(wx)fx.push("ağırlık +"+tl(wx));if(fx.length)ln.push("   (dahil: "+fx.join(", ")+")");
     
     ln.push(S,"📝 Gönderi / not: ","👤 Teslim alacak kişi / tel: ",S);
@@ -993,10 +993,10 @@ var st=document.createElement("style");st.textContent=".kxf .field:not(.kxfo) .i
 
 ;(function(){/*uye_fiyat*/var K="kxUye",tok=null;try{tok=localStorage.getItem(K)}catch(e){}
 function yer(){var c=document.getElementById("calcBtn");if(!c)return null;var d=document.getElementById("uyeDurum");if(!d){d=document.createElement("p");d.id="uyeDurum";d.className="uye-dr";var e=document.getElementById("cerr")||c;e.parentNode.insertBefore(d,e)}return d}
-function yaz(u){var d=yer();if(!d)return;if(!u){var g=(document.documentElement.lang||"tr").slice(0,2);d.innerHTML=g==="en"?'👤 Business customer? <a href="/uyelik/#uye-ol">Log in</a> to see your discounted price.':g==="ar"?'👤 عميل مشترك؟ <a href="/uyelik/#uye-ol">سجّل الدخول</a> ليظهر سعرك المخفّض تلقائياً.':'👤 Üye misiniz? <a href="/uyelik/#uye-ol">Giriş yapın</a>, indirimli fiyatınız otomatik çıksın.';return}
- if(u.durum!=="onayli"){d.innerHTML="⏳ "+u.ad.split(" ")[0]+", üyeliğiniz onay bekliyor. Onaylanınca indirim otomatik uygulanır.";return}
+function yaz(u){var d=yer();if(!d)return;if(!u){var g=(document.documentElement.lang||"tr").slice(0,2);d.innerHTML=g==="en"?'👤 Member? <a href="/uyelik/#uye-ol">Log in</a> so the discount on your account shows in your price.<small>You can also get a price and order without signing up.</small>':g==="ar"?'👤 هل لديك عضوية؟ <a href="/uyelik/#uye-ol">سجّل الدخول</a> لينعكس الخصم المعرّف لحسابك على السعر.<small>يمكنك أيضاً حساب السعر وإرسال الطلب دون تسجيل.</small>':'👤 Üyeliğiniz var mı? <a href="/uyelik/#uye-ol">Giriş yapın</a>, hesabınıza tanımlı indirim fiyatınıza otomatik yansısın.<small>Üye olmadan da fiyat hesaplayabilir ve sipariş verebilirsiniz.</small>';return}
+ if(u.durum!=="onayli"){d.innerHTML="⏳ "+u.ad.split(" ")[0]+", başvurunuz inceleniyor. Onaylanınca indirim otomatik uygulanır.";return}
  if(u.oran>0)d.innerHTML="✅ "+u.ad.split(" ")[0]+", üye fiyatınız gösteriliyor: <b>%"+u.oran+" indirim</b> otomatik uygulanır.";
- else d.innerHTML="👤 "+u.ad.split(" ")[0]+", "+(u.tur==="bireysel"?(5-(u.toplam||0))+" gönderi sonra %10 indiriminiz başlar.":"üyeliğiniz aktif.")}
+ else d.innerHTML="👤 "+u.ad.split(" ")[0]+", "+(u.tur==="bireysel"&&(u.esik==null?5:u.esik)>(u.toplam||0)?((u.esik==null?5:u.esik)-(u.toplam||0))+" gönderi sonra %"+(u.bireyselOran||10)+" indiriminiz başlar.":"üyeliğiniz aktif.")}
 function uygula(u){window.__kxUye=u||null;window.__kxUyeOran=u&&u.durum==="onayli"?(+u.oran||0):0;yaz(u);var r=document.getElementById("result"),b=document.getElementById("calcBtn");if(r&&b&&r.style.display!=="none")b.click()}
 if(!tok){yaz(null);return}
 var c=null;try{c=JSON.parse(sessionStorage.getItem("kxUyeD")||"null")}catch(e){}
