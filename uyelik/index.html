@@ -45,7 +45,7 @@
 .uy-tab{display:flex;gap:8px;margin:0 0 14px}
 .uy-tab button{flex:1;min-height:46px;border-radius:999px;border:2px solid var(--acc);background:#fff;color:var(--acc2);font:inherit;font-weight:800;cursor:pointer}
 .uy-tab button.on{background:var(--acc);color:#fff}
-.uy-tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.uy-st{display:grid;gap:14px}.uy-st[hidden],.uy-firma[hidden]{display:none!important}.uy-tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .uy-tr label{display:block!important;text-align:center;border:2px solid #cfe8e1;border-radius:12px;padding:10px 4px;cursor:pointer;font-weight:800}
 .uy-tr input{position:absolute;opacity:0;pointer-events:none;width:1px!important}
 .uy-tr label:has(input:checked){border-color:var(--acc);background:#fff1e6;color:var(--acc2)}
@@ -92,9 +92,17 @@
 <div class="cform sform" style="margin-top:18px">
 <div class="uy-tab" role="tablist"><button type="button" class="on" data-t="kayit">Üye ol</button><button type="button" data-t="giris">Giriş yap</button></div>
 <form id="fKayit" novalidate style="display:grid;gap:14px">
-<div class="uy-tr"><label><input type="radio" name="tur" value="bireysel">👤 Bireysel</label><label><input type="radio" name="tur" value="isletme" checked>🏢 İşletme</label><label><input type="radio" name="tur" value="restoran">🍔 Restoran</label></div>
+<label>Üyelik türü *<select name="tur"><option value="">Seçin</option><option value="bireysel">👤 Bireysel</option><option value="isletme">🏢 İşletme / kurumsal</option><option value="restoran">🍔 Restoran</option></select></label>
+<div class="uy-st" data-s="2" hidden>
 <div class="g2"><label>Ad soyad *<input name="ad" autocomplete="name" placeholder="Ad Soyad"></label><label>Telefon *<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx"><small class="uy-i">05xx veya +90 ile yazabilirsiniz. Yurt dışı için +ülke kodu (örn. +49).</small></label></div>
-<div class="g2"><label>E-posta *<input name="eposta" type="email" autocomplete="email" placeholder="ornek@firma.com"><small class="uy-i">Doğrulama kodu bu adrese gelir. Giriş ve şifre yenilemede de kullanılır.</small></label><span></span></div><div class="g2"><label>Şifre *<input name="sifre" type="password" autocomplete="new-password"><small class="uy-i">En az 8 karakter, harf ve rakam içersin.</small></label><label>Şifre (tekrar) *<input name="sifre2" type="password" autocomplete="new-password"></label></div>
+</div>
+<div class="uy-st" data-s="3" hidden>
+<div class="g2"><label>E-posta *<input name="eposta" type="email" autocomplete="email" placeholder="ornek@firma.com"><small class="uy-i">Doğrulama kodu bu adrese gelir. Giriş ve şifre yenilemede de kullanılır.</small></label><span></span></div>
+</div>
+<div class="uy-st" data-s="4" hidden>
+<div class="g2"><label>Şifre *<input name="sifre" type="password" autocomplete="new-password"><small class="uy-i">En az 8 karakter, harf ve rakam içersin.</small></label><label>Şifre (tekrar) *<input name="sifre2" type="password" autocomplete="new-password"></label></div>
+</div>
+<div class="uy-st" data-s="5" hidden>
 <div class="g2"><label><span id="hacimL">Günde tahmini gönderi sayınız *</span><select name="hacim" id="hacimS"></select></label><label>Ödeme şekli *<select name="odeme"><option value="">Seçin</option><option>Günlük (her siparişte)</option><option>Haftalık</option><option>Aylık</option></select></label></div>
 <p class="uy-eim">🔏 E-imza ve e-fatura kullanıyoruz: faturalarınız elektronik olarak düzenlenir, güvenle arşivlenir.</p>
 <div class="uy-firma" style="display:grid;gap:14px">
@@ -103,7 +111,8 @@
 <label>Fatura adresi<input name="adres"></label></div>
 <label class="kvkk-ok"><input type="checkbox" name="ticari"> <span>Kampanya ve duyuruları e-posta, SMS veya WhatsApp ile almak istiyorum. (isteğe bağlı)</span></label>
 <label class="kvkk-ok"><input type="checkbox" name="kvkk"> <span><a href="/kvkk/" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni okudum, onaylıyorum. *</span></label>
-<button class="btn btn-main" type="submit" style="width:100%">Üye Ol ve Kod Gönder</button><p class="cmsg" role="status" aria-live="polite"></p></form>
+<button class="btn btn-main" type="submit" style="width:100%">Üye Ol ve Kod Gönder</button><p class="cmsg" role="status" aria-live="polite"></p></div>
+</form>
 <form id="fGiris" novalidate style="display:none;gap:14px">
 <label>Telefon numarası veya e-posta<input name="tel" type="text" autocomplete="username" placeholder="05xx xxx xx xx veya e-posta adresiniz"></label>
 <label>Şifre<input name="sifre" type="password" autocomplete="current-password"></label>
@@ -132,10 +141,8 @@
 
 <section class="uy-av-s"><div class="wrap"><div class="uy-av"><div><i>⚡</i><b>Kolay sipariş</b><span>Giriş yaptığınızda indiriminiz fiyata yansır; Gönder ile tek mesajda sipariş verirsiniz.</span></div><div><i>📦</i><b>Gönderilerinizi izleyin</b><span>Hesabınızda gönderi geçmişinizi ve bugünkü indiriminizi görürsünüz.</span></div><div><i>🏆</i><b>Gönderdikçe kazanın</b><span>Aynı gün gönderi sayınız arttıkça indiriminiz %25'e kadar yükselir.</span></div></div></div></section>
 <section class="sec" id="turler"><div class="wrap prose"><h2>Üyelik türleri</h2>
-<p>Üyelik türünü kayıt formunun en üstünden seçersiniz; seçime göre gerekli alanlar açılır. Her üyelikte e-postanıza gelen kodla doğrulama yapılır.</p>
-<h3 id="bireysel">👤 Bireysel üyelik: kod girince anında aktif</h3><p>Kayıt ücretsizdir, asgari gönderi şartı yoktur. E-posta kodunu girince hesabınız açılır, hemen giriş yapıp fiyat hesaplayabilirsiniz. Aynı gün 2. gönderinizden itibaren indirim başlar. Ödeme teslimden sonra nakit, kredi kartı ya da havale/EFT ile yapılır.</p>
-<h3 id="isletme">🏢 İşletme / kurumsal üyelik: onaylı</h3><p>Firma adı ve fatura bilgisiyle başvurulur; kodu girdikten sonra başvurunuzu inceleyip onaylarız, onaydan sonra aynı günlük indirim kuralı geçerli olur. e-Fatura doğrudan muhasebe sisteminize düşer. Ödeme günlük, haftalık (pazartesi fatura, salı ödeme) veya aylık olabilir.</p>
-<h3 id="restoran">🍔 Restoran üyeliği: onaylı</h3><p>Adisyonu WhatsApp'tan iletirsiniz, kurye yola çıkar. Başvurunuz kodla doğrulandıktan sonra incelenip onaylanır. Haftada 150 ve üzeri paketi olan restoranlara, anlaşılan gün ve saatlerde özel kurye ayrılır; ücret görüşmede belirlenir. <a href="https://wa.me/905515315234?text=Merhaba%2C%20restoran%C4%B1m%20i%C3%A7in%20%C3%B6zel%20kurye%20teklifi%20almak%20istiyorum.%20Haftal%C4%B1k%20paket%20say%C4%B1m%3A%20" target="_blank" rel="nofollow noopener">Haftada 150+ paket mi? Özel kurye teklifi alın →</a></p></div></section>
+<p id="bireysel">Bireysel üyelik e-posta kodunu girince hemen aktif olur. <span id="isletme"></span><span id="restoran"></span>İşletme ve restoran üyelikleri, kod doğrulamasından sonra incelenip onaylanır.</p>
+<p>Üçünde de ücret yoktur, indirim kuralı aynıdır. İşletme ve restoranlar e-fatura ile günlük, haftalık veya aylık ödeme yapabilir; haftada 150+ paketi olan restoranlara <a href="https://wa.me/905515315234?text=Merhaba%2C%20restoran%C4%B1m%20i%C3%A7in%20%C3%B6zel%20kurye%20teklifi%20almak%20istiyorum.%20Haftal%C4%B1k%20paket%20say%C4%B1m%3A%20" target="_blank" rel="nofollow noopener">özel kurye teklifi</a> veriyoruz.</p></div></section>
 <section class="sec" id="indirim"><div class="wrap prose"><h2>Üyelik indirimi nasıl işler?</h2>
 <p>Bireysel, işletme ve restoran üyeliğinde aynı günlük kademe uygulanır. İndirim, aynı gün içinde kaçıncı gönderiniz olduğuna göre belirlenir:</p>
 <table class="uy-kd"><thead><tr><th>Günün gönderisi</th><th>İndirim</th></tr></thead><tbody><tr><td>1. gönderi</td><td>Normal fiyat</td></tr><tr><td>2.–9. gönderi</td><td>%10</td></tr><tr><td>10.–19. gönderi</td><td>%15</td></tr><tr><td>20.–29. gönderi</td><td>%20</td></tr><tr><td>30. gönderi ve sonrası</td><td>%25 (en yüksek indirim)</td></tr></tbody></table>
@@ -182,8 +189,8 @@ var fk=$("fKayit"),fg=$("fGiris");
 var fs=$("fSifre"),fy=$("fYeni"),fd=$("fDogrula");function tab(t){[].forEach.call(document.querySelectorAll(".uy-tab button"),function(b){b.classList.toggle("on",b.dataset.t===(t==="kayit"?"kayit":"giris"))});document.querySelector(".uy-tab").style.display=t==="yeni"||t==="sifre"||t==="dogrula"?"none":"";fd.style.display=t==="dogrula"?"grid":"none";fk.style.display=t==="kayit"?"grid":"none";fg.style.display=t==="giris"?"grid":"none";fs.style.display=t==="sifre"?"grid":"none";fy.style.display=t==="yeni"?"grid":"none"}
 [].forEach.call(document.querySelectorAll(".uy-tab button"),function(b){b.onclick=function(){tab(b.dataset.t)}});
 var HACIM={bireysel:["Günde tahmini gönderi sayınız *",["1 gönderi","2–9 gönderi","10–19 gönderi","20–29 gönderi","30 ve üzeri"]],isletme:["Günde tahmini gönderi sayınız *",["1 gönderi","2–9 gönderi","10–19 gönderi","20–29 gönderi","30 ve üzeri"]],restoran:["Günde tahmini paket sayınız *",["1 paket","2–9 paket","10–19 paket","20–29 paket","30 ve üzeri (özel kurye)"]]};
-function firma(){var t=(fk.querySelector("input[name=tur]:checked")||{}).value;fk.querySelector(".uy-firma").hidden=t==="bireysel";var h=HACIM[t]||HACIM.isletme,s=$("hacimS"),v=s.value;$("hacimL").textContent=h[0];s.innerHTML='<option value="">Seçin</option>'+h[1].map(function(x){return"<option>"+x+"</option>"}).join("");if(h[1].indexOf(v)>-1)s.value=v}
-[].forEach.call(fk.querySelectorAll("input[name=tur]"),function(r){r.onchange=firma});firma();
+function firma(){var t=fk.tur.value;fk.querySelector(".uy-firma").hidden=t==="bireysel";var h=HACIM[t]||HACIM.isletme,s=$("hacimS"),v=s.value;$("hacimL").textContent=h[0];s.innerHTML='<option value="">Seçin</option>'+h[1].map(function(x){return"<option>"+x+"</option>"}).join("");if(h[1].indexOf(v)>-1)s.value=v}
+fk.tur.onchange=firma;firma();function adim(){var q=function(n){return fk.querySelector('.uy-st[data-s="'+n+'"]')},a=fk.tur.value&&1;if(a)q(2).hidden=false;if(a&&fk.ad.value.trim().length>1&&fk.tel.value.replace(/\D/g,"").length>=10)q(3).hidden=false;if(!q(3).hidden&&/.+@.+\..+/.test(fk.eposta.value))q(4).hidden=false;if(!q(4).hidden&&fk.sifre.value.length>=8&&fk.sifre2.value.length>0)q(5).hidden=false}["input","change"].forEach(function(ev){fk.addEventListener(ev,adim)});adim();
 [].forEach.call(document.querySelectorAll(".uy-c a[data-tur]"),function(a){a.addEventListener("click",function(){var r=fk.querySelector("input[value="+a.dataset.tur+"]");if(r){r.checked=true;firma()}tab("kayit");var sc=$("uySec");if(sc){sc.hidden=false;sc.textContent="Seçilen üyelik: "+(a.dataset.tur==="bireysel"?"Bireysel (kayıtla hemen aktif)":a.dataset.tur==="restoran"?"Restoran (onaylı üyelik)":"İşletme / Kurumsal (onaylı üyelik)")}})});
 function clr(f){[].forEach.call(f.querySelectorAll(".bad"),function(i){i.classList.remove("bad")})}
 function bad(i){if(!i||!i.classList)return;i.classList.add("bad");try{i.focus({preventScroll:true})}catch(e){}}
@@ -213,8 +220,8 @@ function gonderiler(){var t=null;try{t=localStorage.getItem(K)}catch(e){}if(!t)r
 $("uyGon").addEventListener("click",function(ev){var b=ev.target.closest(".uy-ipt");if(!b)return;if(!confirm("Bu gönderi iptal edilsin mi? İptal edilen gönderi günlük sayaçtan düşülür."))return;var t=null;try{t=localStorage.getItem(K)}catch(e){}b.disabled=true;
  post({islem:"gonderi_iptal",token:t,id:b.dataset.id}).then(function(r){if(!r.ok){alert(r.hata||"İptal edilemedi.");b.disabled=false;return}try{sessionStorage.removeItem("kxUyeD")}catch(e){}hesap(r.uye,false)}).catch(function(){b.disabled=false})});
 function post(o){return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}).then(function(r){return r.json()})}
-fk.addEventListener("submit",function(e){e.preventDefault();var d={islem:"kayit",kvkk:fk.kvkk.checked,ticari:fk.ticari.checked};["ad","tel","sifre","sifre2","eposta","firma","ilce","vkn","vd","adres","hacim","odeme"].forEach(function(k){d[k]=fk[k].value.trim()});d.tur=(fk.querySelector("input[name=tur]:checked")||{}).value;
- if(!d.ad||!d.tel||!d.sifre||!d.eposta)return msg(fk,"Ad, telefon, e-posta ve şifre gerekli.");if(d.sifre.length<8||!/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(d.sifre)||!/\d/.test(d.sifre))return msg(fk,"Şifre en az 8 karakter olmalı ve harf ile rakam içermeli.");if(d.sifre!==d.sifre2)return msg(fk,"Şifreler eşleşmiyor. İki kutuya aynı şifreyi yazın.");if(d.tur!=="bireysel"&&!d.firma)return msg(fk,"Firma / işletme adı gerekli.");if(!d.hacim||!d.odeme)return msg(fk,"Gönderi sayısı ve ödeme şeklini seçin.");if(!d.kvkk)return msg(fk,"KVKK onayını işaretleyin.");
+fk.addEventListener("submit",function(e){e.preventDefault();var d={islem:"kayit",kvkk:fk.kvkk.checked,ticari:fk.ticari.checked};["ad","tel","sifre","sifre2","eposta","firma","ilce","vkn","vd","adres","hacim","odeme"].forEach(function(k){d[k]=fk[k].value.trim()});d.tur=fk.tur.value;
+ if(!d.tur)return msg(fk,"Üyelik türünü seçin.");if(!d.ad||!d.tel||!d.sifre||!d.eposta)return msg(fk,"Ad, telefon, e-posta ve şifre gerekli.");if(d.sifre.length<8||!/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(d.sifre)||!/\d/.test(d.sifre))return msg(fk,"Şifre en az 8 karakter olmalı ve harf ile rakam içermeli.");if(d.sifre!==d.sifre2)return msg(fk,"Şifreler eşleşmiyor. İki kutuya aynı şifreyi yazın.");if(d.tur!=="bireysel"&&!d.firma)return msg(fk,"Firma / işletme adı gerekli.");if(!d.hacim||!d.odeme)return msg(fk,"Gönderi sayısı ve ödeme şeklini seçin.");if(!d.kvkk)return msg(fk,"KVKK onayını işaretleyin.");
  var btn=fk.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="Kaydediliyor…";
  post(d).then(function(r){btn.disabled=false;btn.textContent="Üye Ol ve Kod Gönder";if(!r.ok)return msg(fk,r.hata||"Bir sorun oluştu.");PEND=d;dgGoster(r)}).catch(function(){btn.disabled=false;btn.textContent="Üye Ol ve Kod Gönder";msg(fk,"Bağlantı sorunu, tekrar deneyin.")})});
 var PEND=null,DT="";
