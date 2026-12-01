@@ -67,7 +67,10 @@ async function tokenCoz(env, tok) {
 const VARSAYILAN = {
   gunluk: [[2, 10], [10, 15], [20, 20], [30, 25]],   // [günün kaçıncı gönderisinden itibaren, indirim %]
   tavan: 25,                                         // en yüksek indirim
-  bireyselOtomatik: true                             // bireysel hesap kayıtla birlikte aktif
+  bireyselOtomatik: true,                            // bireysel hesap kayıtla birlikte aktif
+  minAra: 1,                                         // iki sayım arası en az (dakika); daha sık kayıt sayaca eklenmez
+  saatlikMax: 20,                                    // bir saatte sayaca eklenen en fazla gönderi
+  iptalDk: 15                                        // müşterinin kendi gönderisini iptal edebileceği süre (dakika)
 };
 function kuralTemizle(k) {
   const v = JSON.parse(JSON.stringify(VARSAYILAN));
@@ -77,6 +80,9 @@ function kuralTemizle(k) {
   }
   if (k && k.tavan != null) v.tavan = n(k.tavan, 0, 50, 25);
   if (k && typeof k.bireyselOtomatik === "boolean") v.bireyselOtomatik = k.bireyselOtomatik;
+  if (k && k.minAra != null) v.minAra = n(k.minAra, 0, 60, 1);
+  if (k && k.saatlikMax != null) v.saatlikMax = n(k.saatlikMax, 1, 500, 20);
+  if (k && k.iptalDk != null) v.iptalDk = n(k.iptalDk, 0, 240, 15);
   return v;
 }
 async function kuralAl(env) {
@@ -96,7 +102,7 @@ function disaAc(u, k) {
   let sonraki = null;
   for (const [m, p] of k.gunluk) if (m > sira && Math.min(p, k.tavan) > oran) { sonraki = { kalan: m - sira, oran: Math.min(p, k.tavan) }; break; }
   return { ad: u.ad, tel: u.tel, telG: telGoster(u.tel), tur: u.tur, turAd: TURLER[u.tur], firma: u.firma || "", durum,
-    oran, bugun, sira, sonraki, toplam: u.toplam || 0, kayit: u.kayit, gunluk: k.gunluk, tavan: k.tavan };
+    oran, bugun, sira, sonraki, toplam: u.toplam || 0, kayit: u.kayit, gunluk: k.gunluk, tavan: k.tavan, iptalDk: k.iptalDk, sinirsiz: !!u.sinirsiz };
 }
 const gonKey = tel => "gon:" + tel;
 const gunListeKey = g => "gonler:" + g;
@@ -176,6 +182,7 @@ async function yonetim(env, b) {
   gunDevir(u);
   if (b.islem === "admin_onay") u.durum = b.on === false ? "bekliyor" : "onayli";
   else if (b.islem === "admin_red") u.durum = "red";
+  else if (b.islem === "admin_sinirsiz") u.sinirsiz = b.on !== false;
   else if (b.islem === "admin_gonderi") {          // telefonla gelen işler için bugünkü sayıyı elle düzelt
     const n = Math.max(-5, Math.min(20, Math.round(+b.adet) || 1));
     u.gunSay = Math.max(0, (u.gunSay || 0) + n); u.toplam = Math.max(0, (u.toplam || 0) + n);
@@ -186,8 +193,8 @@ async function yonetim(env, b) {
     if (!x) return json({ ok: false, hata: "Gönderi bulunamadı." });
     if (!x.iptal) {
       x.iptal = true;
-      if (x.gun === u.gun) u.gunSay = Math.max(0, (u.gunSay || 0) - 1);
-      u.toplam = Math.max(0, (u.toplam || 0) - 1);
+      if (!x.sayilmadi && x.gun === u.gun) u.gunSay = Math.max(0, (u.gunSay || 0) - 1);
+      if (!x.sayilmadi) u.toplam = Math.max(0, (u.toplam || 0) - 1);
       await env.AYAR.put(gonKey(tel), JSON.stringify(l));
       const gl = JSON.parse(await env.AYAR.get(gunListeKey(x.gun)) || "[]");
       const y = gl.find(o => o.id === id); if (y) { y.iptal = true; await env.AYAR.put(gunListeKey(x.gun), JSON.stringify(gl), { expirationTtl: 86400 * 120 }); }
@@ -221,18 +228,45 @@ async function gonderiKaydet(env, b) {
   const son = l[0];
   if (son && !son.iptal && son.hizmet === hizmet && son.rota === rota && son.fiyat === fiyat && Date.now() - Date.parse(son.t) < 600000)
     return json({ ok: true, tekrar: true, uye: disaAc(u, k) });
-  if ((u.gunSay || 0) >= 200) return json({ ok: false, hata: "Günlük gönderi sınırı." }, 429);
+  if (l.length && Date.now() - Date.parse(l[0].t) < 5000) return json({ ok: true, tekrar: true, uye: disaAc(u, k) });
   const once = disaAc(u, k);
-  const x = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: new Date().toISOString(), gun: u.gun,
+  const x = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: new Date(Date.now()).toISOString(), gun: u.gun,
     sira: once.sira, oran: once.oran, hizmet, rota, fiyat };
+  // Kötüye kullanım sınırı: çok sık ya da saatte çok fazla kayıt sayaca eklenmez (listeye "sayılmadı" olarak düşer)
+  if (!u.sinirsiz) {
+    const sayilan = l.filter(o => !o.iptal && !o.sayilmadi);
+    const sonS = sayilan[0], simdi = Date.now();
+    const saatte = sayilan.filter(o => simdi - Date.parse(o.t) < 36e5).length;
+    if ((sonS && simdi - Date.parse(sonS.t) < k.minAra * 6e4) || saatte >= k.saatlikMax || (u.gunSay || 0) >= 300) x.sayilmadi = true;
+  }
   l.unshift(x);
-  u.gunSay = (u.gunSay || 0) + 1; u.toplam = (u.toplam || 0) + 1;
+  if (!x.sayilmadi) { u.gunSay = (u.gunSay || 0) + 1; u.toplam = (u.toplam || 0) + 1; }
   await env.AYAR.put(gonKey(tel), JSON.stringify(l.slice(0, 200)));
   await env.AYAR.put(anahtar, JSON.stringify(u));
   const gl = JSON.parse(await env.AYAR.get(gunListeKey(u.gun)) || "[]");
   gl.unshift(Object.assign({ tel, ad: u.ad, firma: u.firma || "", tur: u.tur }, x));
   await env.AYAR.put(gunListeKey(u.gun), JSON.stringify(gl.slice(0, 2000)), { expirationTtl: 86400 * 120 });
   return json({ ok: true, gonderi: x, uye: disaAc(u, k) });
+}
+async function gonderiIptal(env, b) {
+  const tel = await tokenCoz(env, b.token);
+  if (!tel) return json({ ok: false, hata: "Oturum süresi doldu, tekrar giriş yapın." }, 401);
+  const u = JSON.parse(await env.AYAR.get("uye:" + tel) || "null");
+  if (!u) return json({ ok: false, hata: "Üyelik bulunamadı." }, 404);
+  const k = await kuralAl(env); gunDevir(u);
+  const l = JSON.parse(await env.AYAR.get(gonKey(tel)) || "[]");
+  const x = l.find(o => o.id === String(b.id || ""));
+  if (!x) return json({ ok: false, hata: "Gönderi bulunamadı." });
+  if (x.iptal) return json({ ok: true, uye: disaAc(u, k) });
+  if (Date.now() - Date.parse(x.t) > k.iptalDk * 6e4 || x.gun !== u.gun)
+    return json({ ok: false, hata: "Bu gönderi artık buradan iptal edilemez. İptal için WhatsApp'tan yazın." });
+  x.iptal = true; x.musteriIptal = true;
+  if (!x.sayilmadi) { u.gunSay = Math.max(0, (u.gunSay || 0) - 1); u.toplam = Math.max(0, (u.toplam || 0) - 1); }
+  await env.AYAR.put(gonKey(tel), JSON.stringify(l));
+  await env.AYAR.put("uye:" + tel, JSON.stringify(u));
+  const gl = JSON.parse(await env.AYAR.get(gunListeKey(x.gun)) || "[]");
+  const y = gl.find(o => o.id === x.id); if (y) { y.iptal = true; y.musteriIptal = true; await env.AYAR.put(gunListeKey(x.gun), JSON.stringify(gl), { expirationTtl: 86400 * 120 }); }
+  return json({ ok: true, uye: disaAc(u, k) });
 }
 async function gonderilerim(env, b) {
   const tel = await tokenCoz(env, b.token);
@@ -302,6 +336,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (b.islem === "sifre_yenile") return sifreYenile(env, b);
   if (b.islem === "gonderi") return gonderiKaydet(env, b);
   if (b.islem === "gonderilerim") return gonderilerim(env, b);
+  if (b.islem === "gonderi_iptal") return gonderiIptal(env, b);
   const ip = request.headers.get("CF-Connecting-IP") || "x";
   const kural = await kuralAl(env);
   // Girişte telefon yerine e-posta da yazılabilir
