@@ -1620,3 +1620,6 @@ html body #hesapla .calc:has(.kx-ez:not([hidden])) #result>#price::before{conten
 html[lang=en] body #hesapla .calc:has(.kx-ez:not([hidden])) #result>#price::before{content:"Courier fee"}
 html[lang=ar] body #hesapla .calc:has(.kx-ez:not([hidden])) #result>#price::before{content:"أجرة المندوب"}
 #hesapla #vipNote,#hesapla #cevNote,#hesapla .ip-ilh,#hesapla .kx-ez-hd small{display:none!important}
+
+/* 1 Ara 2026: sokak kutusunun × düğmesi kendi kutusunda kalsın */
+#hesapla .calc .ip:has(.ip-mh:not(:placeholder-shown))>.ip-adw:not(.ip-ilac){position:relative}

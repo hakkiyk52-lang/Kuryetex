@@ -32,7 +32,7 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
   function lift(x){if(!matchMedia("(max-width:899px)").matches)return;var done=0,vv=window.visualViewport;
     function go(){if(done)return;done=1;var r=x.getBoundingClientRect(),off=vv?vv.offsetTop:0;window.scrollTo({top:Math.max(0,scrollY+r.top-off-64),behavior:"smooth"})}
     if(vv){var h=function(){vv.removeEventListener("resize",h);setTimeout(go,80)};vv.addEventListener("resize",h)}setTimeout(go,450)}
-  function lbl(m){return m.replace(/ Mah$/,"").replace(/\s+/g," ").trim()}
+  function lbl(m){return m.replace(/ Mah$/,"").replace(/\s+/g," ").trim().replace(/([a-zçğıöşü])osb$/i,"$1 OSB")}
   function enhance(el,word){
     if(!el||el.__ip)return;el.__ip=1;var C=window.K360||{},D=C.D||{};
     var names=Object.keys(D).sort(function(a,b){return nz(a).localeCompare(nz(b))});if(!names.length)return;
@@ -57,7 +57,7 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
     function qsync(){if(document.activeElement!==qi)qi.value=xc?xlabel():(sel.value||"");qi.classList.toggle("bad",sel.classList.contains("bad"))}
     function qhide(){qb.style.display="none";qi.setAttribute("aria-expanded","false")}
     function qshow(){var t=nz(qi.value===sel.value?"":qi.value),all=qopts();if(xc&&qi.value===xlabel())t=nz(xc.il);
-      qc=all.filter(function(o){return!t||nz(o.value).indexOf(t)===0});if(t&&!qc.length)qc=all.filter(function(o){return nz(o.value).indexOf(t)>0});if(t&&!qc.length)qc=all.filter(function(o){var g=o.parentNode.label||"";return g&&nz(g).indexOf(t)===0});xs=[];if(t&&t.length>=2&&!isEz()){if(!window.__kxCI){ciLoad(function(){if(document.activeElement===qi)qshow()})}else{var cm=window.__kxCI.filter(function(x){return!x.ilce&&x.k.indexOf(t)===0});cm.forEach(function(c){xs.push(c);window.__kxCI.forEach(function(x){if(x.ilce&&x.code===c.code)xs.push(x)})});if(t.length>=3)window.__kxCI.forEach(function(x){if(x.ilce&&x.k.indexOf(t)===0&&xs.indexOf(x)<0)xs.push(x)});xs=xs.slice(0,60)}}var cty=xs.length;
+      qc=all.filter(function(o){return!t||nz(o.value).indexOf(t)===0});if(t&&!qc.length)qc=all.filter(function(o){return nz(o.value).indexOf(t)>0});if(t&&!qc.length)qc=all.filter(function(o){var g=o.parentNode.label||"";return g&&nz(g).indexOf(t)===0});xs=[];if(t&&t.length>=2&&!isEz()){if(!window.__kxCI){ciLoad(function(){if(document.activeElement===qi)qshow()})}else{var cm=window.__kxCI.filter(function(x){return!x.ilce&&x.k.indexOf(t)===0});cm.forEach(function(c){xs.push(c);window.__kxCI.forEach(function(x){if(x.ilce&&x.code===c.code)xs.push(x)})});if(t.length>=3)window.__kxCI.forEach(function(x){if(x.ilce&&x.k.indexOf(t)===0&&xs.indexOf(x)<0)xs.push(x)});xs=xs.slice(0,60)}}if(qc.length||ms.length)xs=xs.filter(function(x){return!x.ilce});var cty=xs.length;
       ms=[];ps=[];os=[];var ld=0;
       if(t&&t.length>=2){KXY.forEach(function(y){var k=nz(y[0]+" "+y[3]);if((" "+k).indexOf(" "+t)>-1&&D[y[1]])ps.push(y)});ps=ps.slice(0,6)}
       if(t&&t.length>=3&&window.EKZ){Object.keys(EKZ.d).forEach(function(ic){if(!D[ic])return;EKZ.d[ic][1].forEach(function(m){m=m.split("|")[0];if(nz(m).indexOf(t)===0)ms.push([ic,m])})});ms=ms.slice(0,8)}
@@ -99,7 +99,7 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
 
     function stale(){var r=document.getElementById("result");if(r)r.style.display="none";var e=document.getElementById("cerr");if(e)e.textContent="";
       var t=document.getElementById("tmc");if(t)t.dispatchEvent(new Event("input"))} // hesaplayıcının adım görünürlüğünü günceller
-    function setOrig(v,d){if(el.__prefix&&v&&v.indexOf(el.__prefix)!==0)v=el.__prefix+", "+v;el.value=v;el.dataset.d=d;delete el.dataset.ll;var _a=document.getElementById(el.id+"Adr");if(_a&&_a.dataset.auto){_a.value="";delete _a.dataset.auto;var _h=document.getElementById(el.id+"AdrH");if(_h)_h.hidden=true}stale();el.classList.remove("bad");field.classList.remove("bad");sel.classList.remove("bad")}
+    function setOrig(v,d){el.dataset.mh=(d&&!/^CITY:/.test(d)&&v&&v.indexOf(",")>-1)?"1":"";if(el.__prefix&&v&&v.indexOf(el.__prefix)!==0)v=el.__prefix+", "+v;el.value=v;el.dataset.d=d;delete el.dataset.ll;var _a=document.getElementById(el.id+"Adr");if(_a&&_a.dataset.auto){_a.value="";delete _a.dataset.auto;var _h=document.getElementById(el.id+"AdrH");if(_h)_h.hidden=true}stale();el.classList.remove("bad");field.classList.remove("bad");sel.classList.remove("bad")}
     function show(){if(!il&&!(xc&&xc.ilce)){box.style.display="none";return}var q=nz(inp.value);hi=-1;
       cur=list.filter(function(m){var k=nz(m);return!q||k.indexOf(q)===0||k.indexOf(" "+q)>-1});
       box.innerHTML=cur.length?cur.map(function(m,i){return'<li role="option" data-i="'+i+'"><span>'+lbl(m)+'</span><em>'+(il||xc.ilce)+'</em></li>'}).join(""):'<li class="none">'+T("Bu ilçede böyle bir mahalle yok.")+'</li>';
@@ -116,7 +116,7 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
       else if(e.key==="Enter"){e.preventDefault();if(hi>=0&&cur[hi])choose(cur[hi]);else if(cur.length)choose(cur[0])}else if(e.key==="Escape")hide()});
     box.addEventListener("mousedown",function(e){e.preventDefault()});
     box.addEventListener("click",function(e){var li=e.target.closest("li[data-i]");if(li)choose(cur[+li.getAttribute("data-i")])});
-    inp.addEventListener("blur",function(){setTimeout(hide,150)});
+    inp.addEventListener("blur",function(){setTimeout(function(){if(document.activeElement===inp)return;var v=nz(inp.value);if(v&&el.dataset.mh!=="1"&&list.length){var ex=list.filter(function(m){return nz(lbl(m))===v||nz(m)===v});if(!ex.length){var cs=list.filter(function(m){var k=nz(m);return k.indexOf(v)===0||k.indexOf(" "+v)>-1});if(cs.length===1)ex=cs}if(ex.length)choose(ex[0])}hide()},150)});
     alt.addEventListener("click",function(){var open=acWrap.classList.toggle("ip-hide")===false;w.querySelector(".ip-r").hidden=open;
       alt.textContent=open?T("İlçe ve mahalle listesinden seçmek için tıklayın"):T("Başka şehir, sokak adresi ya da haritadan seçmek için tıklayın");
       if(open){el.value="";el.dataset.d="";stale();el.focus()}else{sel.value="";sel.dispatchEvent(new Event("change"))}});
@@ -168,7 +168,7 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
     ezb.onclick=function(){ezf(!ezOn)};document.addEventListener("kxsvc",function(){if(ezOn)ezf(false)});
     function other(on){calcBox.classList.toggle("kx-is-other",on);ot.hidden=!on;if(on)ot.scrollIntoView({block:"nearest"})}
     own.onclick=function(){other(true)};ot.querySelector(".kx-other-back").onclick=function(){other(false)};
-    var last=null;function tick(){var v=svc.value||"",tm=document.getElementById("toMh"),ez=/eczane|ilaç|ilac|pharmacy|medicine|صيدلية|الأدوية/i.test(v);if(tm&&!tm.disabled&&!/^CITY:/.test((document.getElementById("to")||{dataset:{}}).dataset.d||"")){var ph=T("Mahalle seçin (zorunlu)");if(tm.placeholder!==ph)tm.placeholder=ph}if(v===last)return;last=v;var on=/eczane|ilaç|ilac|pharmacy|medicine|صيدلية|الأدوية/i.test(v);w.hidden=!on;g.hidden=on;calcBox.classList.toggle("kx-svc",!!v);if(ezOn){ezOn=false;ezb.classList.remove("on");ezb.textContent=T("🏥 Farklı bir eczaneden talep ediyorum");if(flab)flab.innerHTML=flab0}if(!on){other(false);gset(v)}
+    var last=null;function tick(){var v=svc.value||"",tm=document.getElementById("toMh"),ez=/eczane|ilaç|ilac|pharmacy|medicine|صيدلية|الأدوية/i.test(v);if(tm&&!tm.disabled&&!/^CITY:/.test((document.getElementById("to")||{dataset:{}}).dataset.d||"")){var ph=T("Mahalle seçin (zorunlu)").replace(/^Mahalle seçin \(zorunlu\)$/,"Mahalle seçin").replace(/^Choose a neighbourhood \(required\)$/,"Neighbourhood");if(tm.placeholder!==ph)tm.placeholder=ph}if(v===last)return;last=v;var on=/eczane|ilaç|ilac|pharmacy|medicine|صيدلية|الأدوية/i.test(v);w.hidden=!on;g.hidden=on;calcBox.classList.toggle("kx-svc",!!v);if(ezOn){ezOn=false;ezb.classList.remove("on");ezb.textContent=T("🏥 Farklı bir eczaneden talep ediyorum");if(flab)flab.innerHTML=flab0}if(!on){other(false);gset(v)}
       if(f)f.style.display=on?"none":"";var ts=document.getElementById("toIl");
       if(tlab)tlab.innerHTML=on?tlab0.replace(/^\s*\d+\.\s*(Nereye gidecek\?|Deliver to\?|إلى أين يتم التوصيل؟)/,T("2. İlaç nereye gelecek? (ilçe ve mahalle)")):tlab0}tick();calcBox.classList.add("kx-ready");setInterval(tick,300);
   }
@@ -207,7 +207,7 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
   var lb=f.querySelector("label");if(lb)row.setAttribute("aria-label",lb.textContent.replace(/[*]/g,"").trim());
   function sync(){var v=(inp.value||"").trim();[].forEach.call(row.children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===v?"true":"false")})}
   var ORD=[0,3,5,7,1,2,4,6,8,9].filter(function(i){return i<L.length});
-  ORD.forEach(function(i,n){var t=L[i];var b=document.createElement("button");b.type="button";b.className="kx-chip";b.setAttribute("data-l",t);b.setAttribute("data-k",i);b.setAttribute("aria-pressed","false");b.textContent=t.replace(/^[^\p{L}\p{N}]+/u,"").replace(/\s*\([^)]*\)\s*$/,"").replace(/^(Araçlı) kurye$/,"$1").replace(/^Evrak gönderi$/,"Evrak").trim();
+  ORD.forEach(function(i,n){var t=L[i];var b=document.createElement("button");b.type="button";b.className="kx-chip";b.setAttribute("data-l",t);b.setAttribute("data-k",i);b.setAttribute("aria-pressed","false");b.textContent=t.replace(/^[^\p{L}\p{N}]+/u,"").replace(/\s*\([^)]*\)\s*$/,"").replace(/^(Araçlı) kurye$/,"$1").replace(/^Evrak gönderi$/,"Evrak").replace(/ (hizmeti|service)$/i,"").trim();
     b.addEventListener("click",function(){open();var li=[].filter.call(box.querySelectorAll("li"),function(l){return l.textContent===t})[0];if(li)li.dispatchEvent(new MouseEvent("mousedown",{bubbles:true,cancelable:true}));box.style.display="none";sync()});
     if(n>=4)b.className+=" kx-chip-sub";row.appendChild(b)});
   var cw=f.closest(".calc");if(cw){row.className+=" kx-chips-top";cw.appendChild(row);f.className+=" kx-svc-h"}else f.insertBefore(row,ac);sync();setInterval(sync,300);
@@ -251,11 +251,11 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
     [].forEach.call(calc.querySelectorAll("#svc button,#tm button"),function(b){a.push(b.getAttribute("aria-pressed"))});
     [].forEach.call(calc.querySelectorAll(".kx-stop input"),function(i){a.push(i.value)});return a.join("~")}
   var last="",tmr=0;
-  function zero(k){pr.className="price";pr.textContent="₺0";res.classList.add("kx-off");var e=document.getElementById("cerr");if(e&&!k)e.textContent=""}
+  function zero(k){pr.className="price";pr.textContent="₺0";var _km=document.getElementById("km");if(_km)_km.textContent="";res.classList.add("kx-off");var e=document.getElementById("cerr");if(e&&!k)e.textContent=""}
   var rt=0;function tick(){labels();
     var s=sig();if(s===last)return;last=s;clearTimeout(tmr);
     if(!ready()){zero();return}
-    tmr=setTimeout(function(){if(ready()){res.classList.remove("kx-off");cb.click();setTimeout(function(){var e=document.getElementById("cerr");if(e&&e.textContent){zero(1);if(/yükleniyor|loading|تحميل/i.test(e.textContent)&&rt<8){rt++;setTimeout(function(){last=null},1500)}}else rt=0},40)}else zero()},220)}
+    tmr=setTimeout(function(){if(ready()){res.classList.remove("kx-off");cb.click();setTimeout(function(){var e=document.getElementById("cerr");if(e&&e.textContent){zero(1);if(/yükleniyor|loading|تحميل/i.test(e.textContent)&&rt<8){rt++;setTimeout(function(){last=null},1500)}}else rt=0},40)}else zero()},90)}
   try{if(window.IntersectionObserver){var fo=new IntersectionObserver(function(en){en.forEach(function(e){document.documentElement.classList.toggle("kx-focus",e.isIntersecting&&e.intersectionRatio>=0.2)})},{threshold:[0,0.2,0.4]});fo.observe(calc)}}catch(e){}
   zero();setTimeout(dflt,700);setTimeout(dflt,1600);setInterval(function(){dflt();tick()},250);
   document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#svc,#tm"))setTimeout(tick,60)},true);
@@ -265,6 +265,6 @@ var LG=(document.documentElement.lang||"tr").slice(0,2),PH=LG==="en"?"Street, no
 function fit(inp){var w=inp.parentNode;if(!w)return;var o=w.querySelector(":scope>.ip-ov");if(!o){o=document.createElement("span");o.className="ip-ov";o.setAttribute("aria-hidden","true");w.appendChild(o)}
 var v=inp.value||"",on=v&&document.activeElement!==inp&&inp.scrollWidth>inp.clientWidth+2;if(o.textContent!==v)o.textContent=v;w.classList.toggle("ovon",!!on);if(on){var z=13;o.style.fontSize=z+"px";while(z>10&&o.scrollWidth>o.clientWidth+1){z-=.5;o.style.fontSize=z+"px"}}}
 function run(){document.querySelectorAll("#hesapla .ip-mh,#hesapla .ip-q").forEach(function(i){if(!i._fit){i._fit=1;["focus","blur","input","change"].forEach(function(e){i.addEventListener(e,function(){setTimeout(function(){fit(i)},0)})})}fit(i)});
-document.querySelectorAll("#hesapla .ip-adr:not(.ip-ilin)").forEach(function(a){if(a.placeholder!==PH)a.placeholder=PH});document.querySelectorAll("#hesapla .ip-mh").forEach(function(m){var q=m.placeholder||"",n=q.replace(/^Mahalle seçin \(zorunlu\)$/,"Mahalle seçin").replace(/^Mahalle seçin \(isteğe bağlı\)$/,"Mahalle (varsa)").replace(/^Choose a neighbourhood \(required\)$/,"Neighbourhood").replace(/ \(optional\)$/,"");if(n!==q)m.placeholder=n})}
+var QP=LG==="en"?"District / area":LG==="ar"?"المنطقة / الحي":"İlçe / mahalle";document.querySelectorAll("#hesapla .ip-q").forEach(function(q){if(q.placeholder!==QP)q.placeholder=QP});document.querySelectorAll("#hesapla .ip-adr:not(.ip-ilin)").forEach(function(a){if(a.placeholder!==PH)a.placeholder=PH});document.querySelectorAll("#hesapla .ip-mh").forEach(function(m){var q=m.placeholder||"",n=q.replace(/^Mahalle seçin \(zorunlu\)$/,"Mahalle seçin").replace(/^Mahalle seçin \(isteğe bağlı\)$/,"Mahalle (varsa)").replace(/^Choose a neighbourhood \(required\)$/,"Neighbourhood").replace(/ \(optional\)$/,"");if(n!==q)m.placeholder=n})}
 setInterval(run,600);addEventListener("resize",run);
 })();
