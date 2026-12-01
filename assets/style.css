@@ -1606,3 +1606,16 @@ html.kx-focus .langbar,html.kx-focus .tick,html.kx-focus .top,html.kx-focus .bar
 #hesapla .calc .ac{position:relative}#hesapla .calc .ip-ov{display:none;position:absolute;left:11px;right:30px;top:2px;bottom:2px;align-items:center;font-size:.8rem;font-weight:700;line-height:1.15;color:#14293f;pointer-events:none;overflow:hidden;white-space:normal;overflow-wrap:normal;word-break:normal}
 #hesapla .calc .ovon>.ip-ov{display:flex}#hesapla .calc .ovon>input{color:transparent!important}
 #hesapla .calc .acl li{white-space:normal;overflow-wrap:anywhere;flex-wrap:wrap;row-gap:2px}#hesapla .calc .acl li em{white-space:nowrap}
+#hesapla .calc #tm button[data-t=custom]{background:#fff4ea!important;border:1.5px solid #f28c28!important;color:#a8500c!important;font-weight:800}
+#hesapla .calc #tm button[data-t=custom][aria-pressed=true]{background:#f28c28!important;color:#fff!important;box-shadow:0 0 0 1px #f28c28 inset!important}
+#hesapla .calc #svc button,#hesapla .calc #tm button:not([data-t=custom]){background:#f5f9f7}
+#hesapla .calc #svc button[aria-pressed=true],#hesapla .calc #tm button:not([data-t=custom])[aria-pressed=true]{background:#e6f4ec!important;border-color:#178a46!important;box-shadow:0 0 0 1px #178a46 inset!important}
+#hesapla #kgnote{display:none!important}
+#hesapla .calc #result{background:#fff!important;border:2px solid #cfe6d8!important}
+html body #hesapla .calc #result>#price{color:#178a46!important;font-size:2.05rem!important;font-weight:700!important;letter-spacing:-.01em}
+html body #hesapla .calc #result>#price::before{content:"Toplam ücret";display:block;font-size:12px;font-weight:600;letter-spacing:0;color:#4a5d70}
+html[lang=en] body #hesapla .calc #result>#price::before{content:"Total price"}
+html[lang=ar] body #hesapla .calc #result>#price::before{content:"السعر الإجمالي"}
+html body #hesapla .calc:has(.kx-ez:not([hidden])) #result>#price::before{content:"Kurye ücreti"}
+html[lang=en] body #hesapla .calc:has(.kx-ez:not([hidden])) #result>#price::before{content:"Courier fee"}
+html[lang=ar] body #hesapla .calc:has(.kx-ez:not([hidden])) #result>#price::before{content:"أجرة المندوب"}
