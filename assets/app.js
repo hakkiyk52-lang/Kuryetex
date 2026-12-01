@@ -62,7 +62,7 @@ window.__hv=true;window.__rs={};window.__RF=function(k,f){if(window.__hv&&!docum
   [from,to].forEach(function(el){el.addEventListener("focus",function(){loadIL();loadILM()});el.addEventListener("input",function(){loadIL();loadILM()})});
   window.__kxLoadILM=loadILM;
   function val(el){return el.dataset.d||""}
-  function hasMah(el){var d=el.dataset.d||"";if(!d||/^CITY:/.test(d)||el.dataset.ll)return true;var f=(el.value||"").split(",")[0].replace(/ Mah\.?\s*$/i,"").trim();return !!f&&nz(f)!==nz(d)}
+  function hasMah(el){var d=el.dataset.d||"";if(!d||/^CITY:/.test(d)||el.dataset.ll||el.dataset.mh==="1")return true;var f=(el.value||"").split(",")[0].replace(/ Mah\.?\s*$/i,"").trim();return !!f&&nz(f)!==nz(d)}
   var MC=null;fetch("/assets/data/mahcoord.json").then(function(r){return r.json()}).then(function(j){MC=j}).catch(function(){});
   function mahPt(el){var d=el.dataset.d;if(!MC||!d||!MC[d]||!C.D[d])return null;var o=MC[d],ps=(el.value||"").split(",");for(var i=0;i<ps.length;i++){var k=nz(ps[i].replace(/ Mah\.?\s*$/i,"").trim());for(var m in o){if(nz(m)===k)return{lat:o[m][0],lon:o[m][1],side:C.D[d].side}}}return null}
 
@@ -221,7 +221,7 @@ window.__hv=true;window.__rs={};window.__RF=function(k,f){if(window.__hv&&!docum
       function ymd(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
       var t0=new Date(),mx=new Date();mx.setDate(mx.getDate()+30);DI.min=ymd(t0);DI.max=ymd(mx);
       var day=0;function lbl(d){if(d===0)return L("Bugün","Today","اليوم");if(d===1)return L("Yarın","Tomorrow","غداً");var x=new Date();x.setDate(x.getDate()+d);return x.toLocaleDateString(LG==="ar"?"ar":LG==="en"?"en-GB":"tr-TR",{day:"numeric",month:"long",weekday:"short"})}
-      function fill(keep){var nowM=new Date().getHours()*60+new Date().getMinutes()+30,h="";for(var q=0;q<48;q++){var mm=q*30;if(day===0&&mm<nowM)continue;var v=pad(Math.floor(mm/60))+":"+pad(mm%60);h+='<option value="'+v+'">'+v+'</option>'}S.innerHTML=h||'<option value="">—</option>';if(keep&&[].some.call(S.options,function(o){return o.value===keep}))S.value=keep}
+      function fill(keep){var nowM=new Date().getHours()*60+new Date().getMinutes()+(window.__kxVipFar?90:60),h="";for(var q=0;q<48;q++){var mm=q*30;if(day===0&&mm<nowM)continue;var v=pad(Math.floor(mm/60))+":"+pad(mm%60);h+='<option value="'+v+'">'+v+'</option>'}S.innerHTML=h||'<option value="">—</option>';if(keep&&[].some.call(S.options,function(o){return o.value===keep}))S.value=keep}
       function mark(){[].forEach.call(B,function(b){b.classList.toggle("on",+b.dataset.d===day)});var DL=DI.parentNode;DL.classList.toggle("on",day>1);DL.querySelector("span").textContent=day>1?"📅 "+lbl(day):"📅 "+L("Başka gün","Other day","يوم آخر")}
       function apply(){window.__kxTmDay=day;window.__kxTmDayL=lbl(day);if(S.value&&tmc.value!==S.value){tmc.value=S.value}tmInfo();reset();if(I)I.value=tmc.value}
       function setDay(d,keep){day=d;mark();fill(keep||S.value);apply()}
@@ -254,7 +254,7 @@ window.__hv=true;window.__rs={};window.__RF=function(k,f){if(window.__hv&&!docum
   (function(){var w=document.getElementById("tmcWrap"),i=document.getElementById("tmcIn");if(!w||!i||document.getElementById("tmAl"))return;var l=document.createElement("label");l.htmlFor="tmAl";l.style.cssText="font-weight:700;display:block;margin-top:12px";l.textContent=_t("Paket hangi saatte alınsın? (isteğe bağlı)");var x=document.createElement("input");x.id="tmAl";x.type="text";x.inputMode="numeric";x.autocomplete="off";x.maxLength=5;x.placeholder=_t("ör. 21:00");x.style.cssText="font-size:20px;letter-spacing:1px";x.setAttribute("aria-label",l.textContent);x.addEventListener("input",function(){var v=x.value.replace(/[^\d]/g,"").slice(0,4);x.value=v.length>=3?v.slice(0,v.length-2)+":"+v.slice(-2):v;i.dispatchEvent(new Event("input",{bubbles:true}))});w.appendChild(l);w.appendChild(x)})();
   function nightFee(){var F=C.NIGHT_FEE||0;if(!F)return 0;var h;if(tmv==="custom"&&tmc&&tmc.value){h=+tmc.value.split(":")[0]}else{h=new Date(Date.now()+(180+new Date().getTimezoneOffset())*60000).getHours()}var a=C.NIGHT_START||0,b=C.NIGHT_END||7;return (a<b?(h>=a&&h<b):(h>=a||h<b))?F:0}
 var lastFl=0;function txn(){if(cur&&cur.np)return _t("Eczane teslimi mahalle bölgesine göre hesaplanır.");if(lastFl)return _t("Kısa mesafede en uygun fiyat uygulanır.");return lastTx>0?_t("Hızlı teslim farkı: ")+txs(lastTx)+".":lastTx<0?_t("Geç teslim indirimi: ")+txs(lastTx)+".":_t("Express (90 dk) standart fiyat.")}
-  function tmText(){if(cur&&cur.np)return _t("30–45 dakika (hava şartlarına bağlı)");if(window.__kxCev)return _t("Şehirler arası, beklemeden doğrudan (süre WhatsApp'ta netleşir)");return tmv==="custom"?(tmc&&tmc.value?(window.__kxTmDay?(window.__kxTmDayL||"")+" ":"")+_t("Saat ")+tmc.value+" (seçilen saat)"+(alV()?_t(" · Alım saati: ")+alV():""):""):tmv}
+  function tmText(){if(cur&&(cur.k==="sofor-vale"||cur.k==="aracli-kurye")&&tmv!=="custom")return _t("Hemen (en kısa sürede)");if(cur&&cur.np)return _t("30–45 dakika (hava şartlarına bağlı)");if(window.__kxCev)return _t("Şehirler arası, beklemeden doğrudan (süre WhatsApp'ta netleşir)");return tmv==="custom"?(tmc&&tmc.value?(window.__kxTmDay?(window.__kxTmDayL||"")+" ":"")+_t("Saat ")+tmc.value+" (seçilen saat)"+(alV()?_t(" · Alım saati: ")+alV():""):""):tmv}
   var cur=null,size=-1,sizeName="",raf=0,shown=0;
   var res=$("result"),errEl=$("cerr");
 
@@ -359,19 +359,19 @@ var lastFl=0;function txn(){if(cur&&cur.np)return _t("Eczane teslimi mahalle bö
     var det=[];if(cur.size&&sizeName)det.push(sizeName);if(cur.kg)det.push((w||0)+" kg");det.push(_t("Teslim: ")+tmText());$("detail").textContent=det.join(" · ");
     $("kgnote").textContent=(cur.ezf?_t("İlacı belirttiğiniz eczaneden alıp getiririz; ilaç ücreti kapıda ayrıca ödenir. "):"")+(xnote()?xnote()+". ":"")+(cur.ezf?"":txn())+(rz?" "+rzn+": +"+tl(rz)+".":"")+(nf?" "+_t("Gece farkı (00:00–07:00): +")+tl(nf)+".":"")+(ab?" "+_t("Üye fiyatı: %")+uo+_t(" indirim uygulandı."):"")+"";
     var pe=$("price");
-    if(p!==null){pe.className="price";cancelAnimationFrame(raf);var s0=0,t0=performance.now();(function step(now){var t=Math.min(1,(now-t0)/500);pe.textContent=tl(Math.round(s0+(p-s0)*(1-Math.pow(1-t,3))));if(t<1)raf=requestAnimationFrame(step)})(t0);$("pnote").textContent=(rz?rzn+" (+"+tl(rz)+") dahildir. ":"")+(exN.txt?exN.txt+" ":"")+(nf?_t("🌙 Gece farkı dahildir (00:00–07:00): +")+tl(nf)+". ":"")+_t("Bu fiyatla hemen kurye çağırabilirsiniz.")}
+    if(p!==null){pe.className="price";cancelAnimationFrame(raf);var s0=+(pe.textContent||"").replace(/[^\d]/g,"")||0,t0=performance.now();(function step(now){var t=Math.min(1,(now-t0)/220);pe.textContent=tl(Math.round(s0+(p-s0)*(1-Math.pow(1-t,3))));if(t<1)raf=requestAnimationFrame(step)})(t0);$("pnote").textContent=(rz?rzn+" (+"+tl(rz)+") dahildir. ":"")+(exN.txt?exN.txt+" ":"")+(nf?_t("🌙 Gece farkı dahildir (00:00–07:00): +")+tl(nf)+". ":"")+_t("Bu fiyatla hemen kurye çağırabilirsiniz.")}
     else{pe.className="price ask";pe.textContent=_t("Fiyat WhatsApp'ta netleşir");$("pnote").textContent=_t("Bu hizmetin fiyatı mesafe, saat ve gönderiye göre belirlenir. Bilgileriniz hazır mesajla bize ulaşacak.")}
     var bmG=function(){var ln=[],fA=kxAdr(from),tA=kxAdr(to),S="━━━━━━━━━━━━";
-    ln.push("📦 KURYE SİPARİŞİ – "+hl,S);
-    var PK=[from].concat(SS.from),DL=[to].concat(SS.to),mP=PK.length>1,mD=DL.length>1;PK.forEach(function(e,i){ln.push((cur.ezf?"🏥 Alınacak eczane: ":"🅰️ Alım"+(mP?" "+(i+1):"")+": ")+e.value)});DL.forEach(function(e,i){ln.push("🅱️ Teslim"+(mD?" "+(i+1):"")+": "+e.value)});if(STT.n)ln.push("📍 Ek durak: "+STT.n+" adet (+"+tl(STT.tot)+" dahil)");if(cur.ezf){ln.push("💊 İlaç bilgisi: (WhatsApp'tan iletilecek)");ln.push("💳 İlaç ücreti eczane fişine göre, kapıda ödenir")}
+    var VL=cur.k==="sofor-vale";ln.push((VL?"🔑 ŞOFÖR / VALE TALEBİ":"📦 KURYE SİPARİŞİ")+" – "+hl,S);
+    var PK=[from].concat(SS.from),DL=[to].concat(SS.to),mP=PK.length>1,mD=DL.length>1;PK.forEach(function(e,i){ln.push((cur.ezf?"🏥 Alınacak eczane: ":(VL?"🅰️ Alış":"🅰️ Alım")+(mP?" "+(i+1):"")+": ")+e.value)});DL.forEach(function(e,i){ln.push((VL?"🅱️ Varış":"🅱️ Teslim")+(mD?" "+(i+1):"")+": "+e.value)});if(STT.n)ln.push("📍 Ek durak: "+STT.n+" adet (+"+tl(STT.tot)+" dahil)");if(cur.ezf){ln.push("💊 İlaç bilgisi: (WhatsApp'tan iletilecek)");ln.push("💳 İlaç ücreti eczane fişine göre, kapıda ödenir")}
     if(cur.size&&sizeName)ln.push("📐 Boyut: "+sizeName);if(cur.kg)ln.push("⚖️ Ağırlık: "+(w||0)+" kg");
-    ln.push("⏱️ Teslim süresi: "+tmText());ln.push("📏 Tahmini mesafe: "+km.toFixed(1).replace(".",",")+" km");
+    ln.push((VL||cur.k==="aracli-kurye"?(tmv==="custom"?"📅 Zaman: ":"⏱️ Zaman: "):"⏱️ Teslim süresi: ")+tmText());ln.push("📏 Tahmini mesafe: "+km.toFixed(1).replace(".",",")+" km");
     ln.push("💰 Fiyat: "+(p!==null?tl(p)+" (KDV dahil)":_t("WhatsApp'ta netleşecek")));if(window.__kxAb&&window.__kxUye){var U=window.__kxUye;ln.push("👤 Üye: "+U.ad+(U.firma?" ("+U.firma+")":"")+" – "+U.turAd+", %"+U.oran+" indirim uygulandı (bugünkü "+(U.sira||1)+". gönderi)");ln.push("📞 Üye tel: "+(U.telG||"0"+String(U.tel).slice(2)))}
     var fx=[];if(sx)fx.push("koli ebat +"+tl(sx));if(wx)fx.push("ağırlık +"+tl(wx));if(fx.length)ln.push("   (dahil: "+fx.join(", ")+")");
     
-    ln.push(S,"📝 Gönderi / not: ","👤 Teslim alacak kişi / tel: ",S);
+    ln.push(S,VL?"📝 Not (araç modeli, vites vb.): ":"📝 Gönderi / not: ",VL?"👤 İletişim kişisi / tel: ":"👤 Teslim alacak kişi / tel: ",S);
     var adrL=function(e,w,n){var A=kxAdr(e);ln.push("🏠 "+w+" adresi"+n+": "+(A||""));ln.push(e.dataset.ll?"🗺️ "+w+" konumu"+n+": https://maps.google.com/?q="+e.dataset.ll:A?"🗺️ "+w+" haritası"+n+": "+kxMap(A+", "+e.value):e.value?"🗺️ "+w+" haritası (mahalle)"+n+": "+kxMap(e.value):"🗺️ "+w+" konumu"+n+": (WhatsApp'tan gönderilecek)")};
-    PK.forEach(function(e,i){adrL(e,"Alım",mP?" "+(i+1):"")});DL.forEach(function(e,i){adrL(e,"Teslim",mD?" "+(i+1):"")});if(p!==null)ln.push("","✅ Onaylıyorum");
+    PK.forEach(function(e,i){adrL(e,VL?"Alış":"Alım",mP?" "+(i+1):"")});DL.forEach(function(e,i){adrL(e,VL?"Varış":"Teslim",mD?" "+(i+1):"")});if(p!==null)ln.push("","✅ Onaylıyorum");
     return ln.join("\n")};
     kdvShow(p);$("waBtn").href="https://api.whatsapp.com/send?phone="+C.PHONE+"&text="+encodeURIComponent(bmG());$("waBtn").__kxMsg=bmG;
     res.style.display="block";res.scrollIntoView({behavior:"smooth",block:"nearest"});
