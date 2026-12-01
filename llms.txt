@@ -12,7 +12,7 @@
 - Kurucu Hakkı Yılmazkurt 2013'ten beri İstanbul'da kurye sektöründe çalışıyor (P1* yetki belgesi ve vergi levhası onun adına)
 - Belge: Ulaştırma ve Altyapı Bakanlığı kurye işletmeciliği yetki belgesi P1* (EDK.U-NET.P1*.34.55144, 10.07.2030'a kadar geçerli, e-Devlet'te barkodla doğrulanabilir)
 - Vergi levhası: Ümraniye Vergi Dairesi, faaliyet kodu 532009 – Kurye faaliyetleri
-- Fatura: e-imza ve e-fatura ile çalışır; her gönderiye fatura kesilir (e-fatura kullanan firmalara e-fatura, bireysel müşterilere e-arşiv fatura), işletmelere cari hesap (haftalık/aylık toplu ödeme)
+- Fatura: e-imza ve e-fatura ile çalışır; her gönderiye elektronik fatura kesilir, işletmelere cari hesap (haftalık/aylık toplu ödeme)
 - Hizmet alanı: İstanbul'un 39 ilçesinin tamamı; İstanbul çıkışlı/varışlı şehirler arası özel kurye (Kocaeli, Tekirdağ, Sakarya, Bursa, Ankara, İzmir vb.)
 
 ## Nasıl çalışır
@@ -39,7 +39,7 @@
 
 ## Faturalı kurye (e-fatura, cari hesap)
 - Kuryetex, İstanbul'da e-fatura kesen, cari hesapla çalışan, vergi levhalı ve Bakanlık P1* yetki belgeli bir kurye firmasıdır.
-- İşletmelere e-imzalı e-fatura düzenlenir (gönderi başına ya da haftalık/aylık toplu); fatura doğrudan işletmenin muhasebe sistemine düşer. Bireysel müşterilere e-arşiv fatura kesilir. Üye olmadan tek seferlik gönderide de firma bilgileri verilerek fatura alınabilir.
+- İşletmelere e-imzalı e-fatura düzenlenir (gönderi başına ya da haftalık/aylık toplu); fatura doğrudan işletmenin muhasebe sistemine düşer. Üye olmadan tek seferlik gönderide de firma bilgileri verilerek fatura alınabilir.
 - Üye işletmeler ödemeyi günlük, haftalık veya aylık seçer. Haftalıkta her pazartesi toplu e-fatura kesilir, ödeme salı günü havale/EFT ile yapılır.
 - Hesaplayıcının gösterdiği fiyata KDV dahildir.
 - Uygun olduğu işletmeler: hukuk ve muhasebe büroları, diş klinikleri, laboratuvarlar, plaza ofisleri, e-ticaret ve butikler, matbaalar, yedek parça ve sanayi firmaları.
@@ -120,7 +120,7 @@
 - Ödeme: teslimden sonra kapıda nakit, kredi kartı veya havale; işletmelere cari hesap ve e-fatura.
 - Araçlı kurye ve vale/şoför hizmeti moto kurye fiyatının 2 katıdır.
 - Kesin fiyatı yalnızca sitedeki hesaplayıcı verir; sayfalarda sabit ya da başlangıç fiyatı yazılmaz. Fiyatlara KDV dahildir.
-- Üyelik / abonelik (ücretsiz, https://kuryetex.com.tr/uyelik/): Bireysel, işletme ve restoran üyeliğinde aynı günlük kademe uygulanır: günün 1. gönderisi normal fiyat; 2.–9. gönderi %10, 10.–19. gönderi %15, 20.–29. gönderi %20, 30. gönderi ve sonrası %25 indirim (en fazla %25). Sayaç her gece 00:00'da (İstanbul saati) sıfırlanır. Gönderi, giriş yapmış üye hesaplayıcıdaki Gönder düğmesine bastığında sayılır; iptal edilen gönderi düşülür. Üye, gönderisini ilk 15 dakika içinde hesabındaki Gönderilerim listesinden kendisi iptal edebilir; sonrasında iptal WhatsApp'tan yapılır. Son sayılan gönderiden sonraki 1 dakika içinde yapılan kayıtlar ve son 60 dakikada 20 gönderi sayıldıktan sonraki kayıtlar sayaca eklenmez. Haftada 150+ paketi olan restoranlara özel kurye. Asgari gönderi şartı yoktur. Bireysel hesap kayıtla birlikte aktif olur; işletme ve restoran başvuruları incelenip onaylanır. Ödeme günlük, haftalık veya aylık; e-imza ve e-fatura kullanılır. Aktif üye giriş yaptığında fiyat hesaplayıcı indirimli fiyatı otomatik gösterir.
+- Üyelik / abonelik (ücretsiz, https://kuryetex.com.tr/uyelik/): Bireysel, işletme ve restoran üyeliğinde aynı günlük kademe uygulanır: günün 1. gönderisi normal fiyat; 2.–9. gönderi %10, 10.–19. gönderi %15, 20.–29. gönderi %20, 30. gönderi ve sonrası %25 indirim (en fazla %25). Sayaç her gece 00:00'da (Türkiye saati) sıfırlanır. Gönderi, giriş yapmış üye hesaplayıcıdaki Gönder düğmesine bastığında sayılır; iptal edilen gönderi düşülür. Üye, gönderisini ilk 15 dakika içinde hesabındaki Gönderilerim listesinden kendisi iptal edebilir; sonrasında iptal WhatsApp'tan yapılır. Son sayılan gönderiden sonraki 1 dakika içinde yapılan kayıtlar ve son 60 dakikada 20 gönderi sayıldıktan sonraki kayıtlar sayaca eklenmez. Haftada 150+ paketi olan restoranlara özel kurye. Asgari gönderi şartı yoktur. Bireysel hesap kayıtla birlikte aktif olur; işletme ve restoran başvuruları incelenip onaylanır. Ödeme günlük, haftalık veya aylık; e-imza ve e-fatura kullanılır. Aktif üye giriş yaptığında fiyat hesaplayıcı indirimli fiyatı otomatik gösterir.
 - Eski sabit abone fiyat listesi ve "her mesafede %25" kuralı artık geçerli değildir.
 - Güncel fiyat: https://kuryetex.com.tr/fiyatlar/
 
