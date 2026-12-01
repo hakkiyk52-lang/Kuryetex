@@ -265,6 +265,6 @@ var LG=(document.documentElement.lang||"tr").slice(0,2),PH=LG==="en"?"Street, no
 function fit(inp){var w=inp.parentNode;if(!w)return;var o=w.querySelector(":scope>.ip-ov");if(!o){o=document.createElement("span");o.className="ip-ov";o.setAttribute("aria-hidden","true");w.appendChild(o)}
 var v=inp.value||"",on=v&&document.activeElement!==inp&&inp.scrollWidth>inp.clientWidth+2;if(o.textContent!==v)o.textContent=v;w.classList.toggle("ovon",!!on);if(on){var z=13;o.style.fontSize=z+"px";while(z>10&&o.scrollWidth>o.clientWidth+1){z-=.5;o.style.fontSize=z+"px"}}}
 function run(){document.querySelectorAll("#hesapla .ip-mh,#hesapla .ip-q").forEach(function(i){if(!i._fit){i._fit=1;["focus","blur","input","change"].forEach(function(e){i.addEventListener(e,function(){setTimeout(function(){fit(i)},0)})})}fit(i)});
-document.querySelectorAll("#hesapla .ip-adr:not(.ip-ilin)").forEach(function(a){if(a.placeholder!==PH)a.placeholder=PH})}
+document.querySelectorAll("#hesapla .ip-adr:not(.ip-ilin)").forEach(function(a){if(a.placeholder!==PH)a.placeholder=PH});document.querySelectorAll("#hesapla .ip-mh").forEach(function(m){var q=m.placeholder||"",n=q.replace(/^Mahalle seçin \(zorunlu\)$/,"Mahalle seçin").replace(/^Mahalle seçin \(isteğe bağlı\)$/,"Mahalle (varsa)").replace(/^Choose a neighbourhood \(required\)$/,"Neighbourhood").replace(/ \(optional\)$/,"");if(n!==q)m.placeholder=n})}
 setInterval(run,600);addEventListener("resize",run);
 })();
