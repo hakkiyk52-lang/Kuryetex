@@ -155,10 +155,26 @@
 <h3>Ödemeyi nasıl yaparım?</h3><p>Kayıt olurken ödeme şeklinizi seçersiniz: günlük (her siparişte teslimde), haftalık veya aylık. Haftalık ödemede her pazartesi e-fatura kesilir, ödeme salı günü havale/EFT ile yapılır. E-imza ve e-fatura kullanıyoruz. Ayrıntılar: <a href="/faturali-kurye/">Faturalı kurye</a>.</p>
 <h3>Restoranıma özel kurye ayırabilir misiniz?</h3><p>Haftada 150 ve üzeri paketi olan restoranlara anlaşılan gün ve saatlerde özel kurye ayırıyoruz. Teklif için WhatsApp'tan yazabilirsiniz.</p>
 </div></section>
-<script>(function(){var t=document.getElementById("uySl");if(!t)return;var dur=0,rm=false;try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}if(rm)return;
-function dur_(ms){dur=Date.now()+ms}["pointerdown","touchstart","wheel","mouseenter","focusin"].forEach(function(ev){t.addEventListener(ev,function(){dur_(8000)},{passive:true})});
-setInterval(function(){if(Date.now()<dur||document.hidden)return;var r=t.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var c=t.firstElementChild;if(!c)return;var w=c.getBoundingClientRect().width+10;
-if(t.scrollLeft+t.clientWidth>=t.scrollWidth-4)t.scrollTo({left:0,behavior:"smooth"});else t.scrollBy({left:w,behavior:"smooth"})},2800)})();</script>
+<script>function kxMarquee(tr,secPerCard,onUserStop){if(!tr||tr._mq)return;tr._mq=1;try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){}
+tr.style.scrollBehavior="auto";tr.style.scrollSnapType="none";tr.classList.remove("on");
+var orig=[].slice.call(tr.children),N=orig.length;if(N<2)return;
+orig.forEach(function(c){var k=c.cloneNode(true);k.setAttribute("aria-hidden","true");k.setAttribute("inert","");tr.appendChild(k)});
+function half(){return tr.children[N].offsetLeft-tr.children[0].offsetLeft}
+function step(){return tr.children[1].offsetLeft-tr.children[0].offsetLeft||tr.clientWidth}
+var pos=tr.scrollLeft,hold=0,down=false,vis=true,last=0;
+function stop(ms){hold=Date.now()+ms}
+["pointerdown","touchstart"].forEach(function(e){tr.addEventListener(e,function(){down=true;stop(1e9);if(onUserStop)onUserStop()},{passive:true})});
+["pointerup","touchend","pointercancel","touchcancel"].forEach(function(e){tr.addEventListener(e,function(){down=false;stop(3500)},{passive:true})});
+tr.addEventListener("mouseenter",function(){stop(1e9)});tr.addEventListener("mouseleave",function(){if(!down)stop(1200)});
+tr.addEventListener("wheel",function(){stop(3500)},{passive:true});
+tr.kxHold=stop;
+if("IntersectionObserver" in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(tr);
+function f(t){var dt=last?Math.min(t-last,100):0;last=t;var h=half();
+ if(Date.now()>hold&&vis&&!document.hidden&&h>0){pos+=step()/(secPerCard*1000)*dt;if(pos>=h)pos-=h;tr.scrollLeft=pos}
+ else{pos=tr.scrollLeft;if(h>0&&pos>=h){pos-=h;tr.scrollLeft=pos}}
+ requestAnimationFrame(f)}
+requestAnimationFrame(f)}
+kxMarquee(document.getElementById("uySl"),4.5);</script>
 <script>
 (function(){var K="kxUye",API="/api/uye";function $(i){return document.getElementById(i)}
 var fk=$("fKayit"),fg=$("fGiris");

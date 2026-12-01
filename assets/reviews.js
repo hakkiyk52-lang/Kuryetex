@@ -84,18 +84,38 @@ h+='<article class="kxrv-c"><div class="kxrv-u"><span class="kxrv-a" style="back
 h+='</div></div><div class="kxrv-nv"><button type="button" class="kxrv-ar p" aria-label="'+esc(L.p)+'">‹</button><span class="kxrv-ct" aria-live="polite"></span><button type="button" class="kxrv-ar x" aria-label="'+esc(L.x)+'">›</button></div></div>';
 box.innerHTML=h;
 var tr=box.querySelector(".kxrv-tr"),cards=tr.children,ct=box.querySelector(".kxrv-ct"),n=cards.length,cur=0,paused=false;
-[].forEach.call(cards,function(c){var p=c.querySelector(".kxrv-t"),b=c.querySelector(".kxrv-m");if(p.scrollHeight>p.clientHeight+4){b.style.visibility="visible";b.onclick=function(){paused=true;var o=c.classList.toggle("op");b.textContent=o?M.less:M.more}}});
+kxMarquee(tr,8,null);
+[].forEach.call(cards,function(c){var p=c.querySelector(".kxrv-t"),b=c.querySelector(".kxrv-m");if(p.scrollHeight>p.clientHeight+4){b.style.visibility="visible";b.onclick=function(){paused=true;if(tr.kxHold)tr.kxHold(1e9);var o=c.classList.toggle("op");b.textContent=o?M.less:M.more}}});
 function step(){return cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:tr.clientWidth}
-function go(k){cur=(k+n)%n;tr.scrollTo({left:cur*step(),behavior:"smooth"});}
-function mark(){var s=step();cur=Math.round(tr.scrollLeft/(s||1));ct.textContent=(cur+1)+" / "+n}
+function go(k){cur=(k+n)%n;if(tr.kxHold)tr.kxHold(5000);tr.scrollTo({left:cur*step(),behavior:"smooth"});}
+function mark(){var s=step();cur=Math.round(tr.scrollLeft/(s||1))%n;ct.textContent=(cur+1)+" / "+n}
 tr.addEventListener("scroll",function(){clearTimeout(tr._t);tr._t=setTimeout(mark,80)},{passive:true});
 box.querySelector(".kxrv-ar.p").onclick=function(){paused=true;go(cur-1)};
 box.querySelector(".kxrv-ar.x").onclick=function(){paused=true;go(cur+1)};
 ["touchstart","pointerdown","mouseenter","focusin"].forEach(function(ev){tr.addEventListener(ev,function(){paused=true},{passive:true})});
 mark();
 var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(!rm){setInterval(function(){if(!paused&&!document.hidden){var vis=tr.getBoundingClientRect();if(vis.bottom>0&&vis.top<innerHeight){var maxi=Math.round((tr.scrollWidth-tr.clientWidth)/(step()||1));go(cur>=maxi?0:cur+1);}}},5000);}
+
 }
+function kxMarquee(tr,secPerCard,onUserStop){if(!tr||tr._mq)return;tr._mq=1;try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){}
+tr.style.scrollBehavior="auto";tr.style.scrollSnapType="none";tr.classList.remove("on");
+var orig=[].slice.call(tr.children),N=orig.length;if(N<2)return;
+orig.forEach(function(c){var k=c.cloneNode(true);k.setAttribute("aria-hidden","true");k.setAttribute("inert","");tr.appendChild(k)});
+function half(){return tr.children[N].offsetLeft-tr.children[0].offsetLeft}
+function step(){return tr.children[1].offsetLeft-tr.children[0].offsetLeft||tr.clientWidth}
+var pos=tr.scrollLeft,hold=0,down=false,vis=true,last=0;
+function stop(ms){hold=Date.now()+ms}
+["pointerdown","touchstart"].forEach(function(e){tr.addEventListener(e,function(){down=true;stop(1e9);if(onUserStop)onUserStop()},{passive:true})});
+["pointerup","touchend","pointercancel","touchcancel"].forEach(function(e){tr.addEventListener(e,function(){down=false;stop(3500)},{passive:true})});
+tr.addEventListener("mouseenter",function(){stop(1e9)});tr.addEventListener("mouseleave",function(){if(!down)stop(1200)});
+tr.addEventListener("wheel",function(){stop(3500)},{passive:true});
+tr.kxHold=stop;
+if("IntersectionObserver" in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(tr);
+function f(t){var dt=last?Math.min(t-last,100):0;last=t;var h=half();
+ if(Date.now()>hold&&vis&&!document.hidden&&h>0){pos+=step()/(secPerCard*1000)*dt;if(pos>=h)pos-=h;tr.scrollLeft=pos}
+ else{pos=tr.scrollLeft;if(h>0&&pos>=h){pos-=h;tr.scrollLeft=pos}}
+ requestAnimationFrame(f)}
+requestAnimationFrame(f)}
 function wa(f){if(window.__kxAyar)return f();var d=0,g=function(){if(!d){d=1;f()}};document.addEventListener("kxayar",g);setTimeout(g,1500)}
 function lazy(){var b=document.getElementById("kxReviews");if(!b)return;if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();wa(init)}},{rootMargin:"500px 0px"});io.observe(b)}else wa(init)}
 function late(){setTimeout(lazy,2500)}if(document.readyState==="complete")late();else addEventListener("load",late);
