@@ -456,7 +456,6 @@ html[dir=rtl] #hesapla .kx-hd .kx-rst{margin-left:8px;margin-right:auto}
 #hesapla .calc a[href="/uyelik/#uye-ol"]{color:#b84a08}
 *:has(>a[href="/uyelik/#uye-ol"])>small{color:#44566b!important}
 .faq details p a{color:#b84a08}
-#hesapla .kx-hd .kx-rst{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0;margin-left:auto;margin-right:10px;border:0;background:transparent;color:#dbe8f5;font-size:13px;font-weight:700;padding:6px 4px;text-decoration:underline;text-underline-offset:3px}
-#hesapla .kx-hd .kx-rst *{display:inline;margin:0;font-size:inherit}
-#hesapla .calc>.kx-hd .kx-logo,#hesapla .calc>.kx-hd>:first-child{flex-shrink:1;min-width:0}
-@media(max-width:400px){#hesapla .kx-hd .kx-rst{font-size:12px;margin-right:6px;gap:3px}#hesapla .calc>.kx-hd>:first-child{font-size:.82em}#hesapla .kx-hd .kx-ara{white-space:nowrap;font-size:13px;padding:9px 12px}}
+#hesapla .kx-rsth>.kx-rst{top:5px;right:2px;min-height:0;height:28px;box-sizing:border-box;font-size:12.5px;line-height:1;padding:0 11px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+#hesapla .kx-rsth>.kx-rst[hidden]{display:none}
+@media(max-width:380px){#hesapla .kx-rsth>.kx-rst{font-size:12px;padding:0 9px;height:26px}}

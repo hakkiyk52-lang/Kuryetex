@@ -273,7 +273,7 @@ setInterval(run,600);addEventListener("resize",run);
 var calc=document.querySelector("#hesapla .calc"),fe=document.getElementById("from");if(!calc||!fe||calc.__kxr)return;calc.__kxr=1;
 var form=fe.closest(".field").parentNode,LG=(document.documentElement.lang||"tr").slice(0,2);
 var b=document.createElement("button");b.type="button";b.className="kx-rst";b.hidden=true;b.textContent=LG==="en"?"↺ Clear all":LG==="ar"?"↺ مسح الكل":"↺ Temizle";b.setAttribute("data-ev","calc_reset");
-var hd=calc.querySelector(".kx-hd"),ar=hd&&hd.querySelector(".kx-ara");if(ar)hd.insertBefore(b,ar);else{form.classList.add("kx-rsth");form.insertBefore(b,form.firstChild)}
+var hd=calc.querySelector(".kx-hd"),ar=hd&&hd.querySelector(".kx-ara");form.classList.add("kx-rsth");form.insertBefore(b,form.firstChild)
 function filled(){return [].some.call(form.querySelectorAll("input.ip-q,input.ip-mh,input.ip-adr,#kg,#tmc"),function(i){return i.value&&i.value.trim()&&!(i.id==="kg"&&!i.offsetParent)})||!!form.querySelector(".kx-strm")}
 setInterval(function(){var f=filled();if(b.hidden===f)b.hidden=!f},400);
 function ev(e,t){e.dispatchEvent(new Event(t,{bubbles:true}))}
