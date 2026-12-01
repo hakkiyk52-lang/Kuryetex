@@ -17,7 +17,7 @@
 
 ## Nasıl çalışır
 - Müşteri sitede fiyatı hesaplar, WhatsApp'tan veya telefonla sipariş verir.
-- Kurye en geç 30 dakika içinde yola çıkar; İstanbul içi teslimat genellikle 30–45 dakikadır.
+- Müşteri onayından sonra kurye ortalama 20 dakikada alım adresinde olur; İstanbul içi teslimat genellikle 30–45 dakikadır.
 - Canlı takip: kurye anlık konumunu WhatsApp'tan doğrudan müşteriyle canlı paylaşır; her siparişte vardır, ayrıca istemeye gerek yoktur.
 - Her teslimatta kurye teslim fotoğrafı çeker; paket alındığı andan teslime kadar sorumluluk Kuryetex'tedir.
 - İlaç ve soğuk ürünler ısı yalıtımlı çantayla taşınır.
