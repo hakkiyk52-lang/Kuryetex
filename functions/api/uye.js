@@ -102,7 +102,7 @@ function disaAc(u, k) {
   let sonraki = null;
   for (const [m, p] of k.gunluk) if (m > sira && Math.min(p, k.tavan) > oran) { sonraki = { kalan: m - sira, oran: Math.min(p, k.tavan) }; break; }
   return { ad: u.ad, tel: u.tel, telG: telGoster(u.tel), tur: u.tur, turAd: TURLER[u.tur], firma: u.firma || "", durum,
-    oran, bugun, sira, sonraki, toplam: u.toplam || 0, kayit: u.kayit, gunluk: k.gunluk, tavan: k.tavan, iptalDk: k.iptalDk, sinirsiz: !!u.sinirsiz };
+    oran, bugun, sira, sonraki, toplam: u.toplam || 0, kayit: u.kayit, gunluk: k.gunluk, tavan: k.tavan, iptalDk: k.iptalDk, sinirsiz: !!u.sinirsiz, dogrulanmadi: u.dogrulandi === false };
 }
 const gonKey = tel => "gon:" + tel;
 const gunListeKey = g => "gonler:" + g;
@@ -137,7 +137,7 @@ function hosgeldinMail(u, kuralMetin) {
   const g = aktif
     ? "<p>Hesabınız aktif. Giriş yapıp fiyat hesaplayabilir, gönderi geçmişinizi ve avantajlarınızı hesabınızdan görebilirsiniz. " + kuralMetin + "</p>"
     : "<p>" + (u.tur === "restoran" ? "Restoran" : "İşletme") + " üyelik başvurunuzu aldık. İnceledikten sonra size bilgi vereceğiz; onaydan sonra avantajlarınız hesabınızda aktif olur.</p>";
-  return SARMAL("Merhaba " + u.ad.replace(/[<>&]/g, "") + ", aramıza hoş geldiniz", g + '<p><a href="https://kuryetex.com.tr/fiyatlar/#hesapla" style="background:#ff7a1a;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700">Fiyat hesapla</a></p>');
+  return SARMAL("Kuryetex ailesine hoş geldiniz, " + u.ad.replace(/[<>&]/g, ""), g + '<p><a href="https://kuryetex.com.tr/fiyatlar/#hesapla" style="background:#ff7a1a;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700">Fiyat hesapla</a></p>');
 }
 function kuralMetin(k) { return "Aynı gün içindeki 2. gönderinizden itibaren indirim başlar ve gönderi sayınız arttıkça yükselir (en fazla %" + k.tavan + "). Sayaç her gece sıfırlanır."; }
 
@@ -348,6 +348,46 @@ async function sifreYenile(env, b) {
   await env.AYAR.put("uye:" + tel, JSON.stringify(u));
   return json({ ok: true, token: await tokenVer(env, tel), uye: disaAc(u, await kuralAl(env)) });
 }
+
+const MASKE = ep => { const [a, d] = String(ep).split("@"); return (a.slice(0, 2) + "***@" + (d || "")); };
+async function kayitKodGonder(env, u) {
+  const kod = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0");
+  await env.AYAR.put("kayitk:" + u.tel, JSON.stringify({ h: await sha256(kod + ":" + u.tel), d: 0 }), { expirationTtl: 600 });
+  return posta(env, u.eposta, "Kuryetex doğrulama kodunuz: " + kod,
+    SARMAL("E-posta doğrulama kodunuz", '<p>Kuryetex üyeliğinizi tamamlamak için sitedeki ekrana aşağıdaki kodu yazın. Kod 10 dakika geçerlidir.</p><p style="font-size:34px;letter-spacing:8px;font-weight:800;margin:14px 0;color:#16314b">' + kod + '</p><p style="color:#5a6b7c;font-size:14px">Bu işlemi siz yapmadıysanız bu e-postayı yok sayabilirsiniz.</p>'));
+}
+async function kayitKodTekrar(env, b) {
+  const tel = telNorm(String(b.tel || ""));
+  const GENEL = { ok: true, mesaj: "Doğrulama kodu e-posta adresinize gönderildi." };
+  const u = tel ? JSON.parse(await env.AYAR.get("uye:" + tel) || "null") : null;
+  if (!u || u.dogrulandi !== false) return json(GENEL);
+  if (await sinirDolu(env, "kodH:" + tel, 5)) return json({ ok: false, hata: "Çok fazla kod istendi. Bir saat sonra tekrar deneyin veya WhatsApp'tan yazın.", wa: WA_YEDEK });
+  await sinirArtir(env, "kodH:" + tel, 3600);
+  const s = await kayitKodGonder(env, u);
+  if (!s.ok) return json({ ok: false, hata: "E-posta şu an gönderilemedi. Birkaç dakika sonra tekrar deneyin veya WhatsApp'tan yazın.", wa: WA_YEDEK });
+  return json(GENEL);
+}
+async function kayitDogrula(env, b, bg) {
+  const tel = telNorm(String(b.tel || ""));
+  const YANLIS = { ok: false, hata: "Kod hatalı ya da süresi dolmuş. Yeni kod isteyin." };
+  const u = tel ? JSON.parse(await env.AYAR.get("uye:" + tel) || "null") : null;
+  if (!u || u.dogrulandi !== false) return json(YANLIS);
+  const kj = "kayitk:" + tel, kay = JSON.parse(await env.AYAR.get(kj) || "null");
+  if (!kay) return json(YANLIS);
+  if (kay.d >= 5) { await env.AYAR.delete(kj); return json({ ok: false, hata: "Çok fazla hatalı deneme. Yeni kod isteyin." }); }
+  if (kay.h !== await sha256(String(b.kod || "").trim() + ":" + tel)) {
+    kay.d++; await env.AYAR.put(kj, JSON.stringify(kay), { expirationTtl: 600 });
+    return json({ ok: false, hata: "Kod hatalı. Kalan deneme: " + (5 - kay.d) + "." });
+  }
+  await env.AYAR.delete(kj);
+  u.dogrulandi = true; await env.AYAR.put("uye:" + tel, JSON.stringify(u));
+  const kural = await kuralAl(env);
+  bg(Promise.all([
+    posta(env, u.eposta, "Kuryetex ailesine hoş geldiniz", hosgeldinMail(u, kuralMetin(kural))),
+    yoneticiyeBildir(env, "Yeni üyelik: " + TURLER[u.tur] + "\n" + u.ad + (u.firma ? " · " + u.firma : "") + "\nTel: " + telGoster(tel) + "\nE-posta: " + u.eposta + "\nDurum: " + (u.durum === "onayli" ? "aktif" : "onay bekliyor") + (u.hacim ? "\nGönderi: " + u.hacim : ""))
+  ]));
+  return json({ ok: true, token: await tokenVer(env, tel), uye: disaAc(u, kural) });
+}
 async function sifreDegistir(env, b) {   // geçici şifreyle girmiş üye kendi şifresini belirler
   const sifre = String(b.sifre || "");
   if (!sifreUygun(sifre)) return json({ ok: false, hata: SIFRE_HATA });
@@ -369,6 +409,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (b.islem === "sifre_iste") return sifreIste(env, request, b, waitUntil);
   if (b.islem === "sifre_yenile") return sifreYenile(env, b);
   if (b.islem === "sifre_degistir") return sifreDegistir(env, b);
+  if (b.islem === "kayit_kod_tekrar") return kayitKodTekrar(env, b);
+  if (b.islem === "kayit_dogrula") return kayitDogrula(env, b, bg);
   if (b.islem === "gonderi") return gonderiKaydet(env, b);
   if (b.islem === "gonderilerim") return gonderilerim(env, b);
   if (b.islem === "gonderi_iptal") return gonderiIptal(env, b);
@@ -405,14 +447,24 @@ export async function onRequestPost({ request, env, waitUntil }) {
     const ep = temiz(b.eposta, 80).toLowerCase();
     if (!EPOSTA_RE.test(ep)) return json({ ok: false, hata: "Geçerli bir e-posta adresi yazın. Giriş ve şifre yenileme işlemlerinde kullanılır." });
     if (tur !== "bireysel" && !temiz(b.firma, 80)) return json({ ok: false, hata: "Firma / işletme adı gerekli." });
-    if (await env.AYAR.get(anahtar)) return json({ ok: false, hata: "Bu numarayla zaten üyelik var. Giriş yapın." });
-    if (await env.AYAR.get("uyeep:" + ep)) return json({ ok: false, hata: "Bu e-postayla zaten üyelik var. Giriş yapın." });
+    if (b.sifre2 !== undefined && String(b.sifre2) !== sifre) return json({ ok: false, hata: "Şifreler eşleşmiyor." });
+    // Doğrulanmamış eski kayıt (yanlış e-posta vb.) aynı telefonla yeniden kayıtta silinir
+    const eski = JSON.parse(await env.AYAR.get(anahtar) || "null");
+    if (eski && eski.dogrulandi !== false) return json({ ok: false, hata: "Bu numarayla zaten üyelik var. Giriş yapın." });
+    if (eski) { await env.AYAR.delete(anahtar); if (eski.eposta) await env.AYAR.delete("uyeep:" + String(eski.eposta).toLowerCase()); }
+    const epTel = await env.AYAR.get("uyeep:" + ep);
+    if (epTel) {
+      const eu = JSON.parse(await env.AYAR.get("uye:" + epTel) || "null");
+      if (eu && eu.dogrulandi !== false) return json({ ok: false, hata: "Bu e-postayla zaten üyelik var. Giriş yapın." });
+      if (eu) { await env.AYAR.delete("uye:" + epTel); }
+      await env.AYAR.delete("uyeep:" + ep);
+    }
     const tuz = crypto.randomUUID();
     const u = {
       tel, ad, tur, durum: tur === "bireysel" && kural.bireyselOtomatik ? "onayli" : "bekliyor", kayit: new Date().toISOString(),
       eposta: ep, firma: temiz(b.firma, 80), vkn: temiz(b.vkn, 20), vd: temiz(b.vd, 50), ticari: !!b.ticari,
       adres: temiz(b.adres, 200), ilce: temiz(b.ilce, 40), hacim: temiz(b.hacim, 40), odeme: temiz(b.odeme, 40),
-      tuz, hash: await hashle(sifre, tuz), toplam: 0, gun: "", gunSay: 0, oran: 0
+      tuz, hash: await hashle(sifre, tuz), toplam: 0, gun: "", gunSay: 0, oran: 0, dogrulandi: false
     };
     await env.AYAR.put(anahtar, JSON.stringify(u));
     await env.AYAR.put("uyeep:" + ep, tel);
@@ -421,11 +473,9 @@ export async function onRequestPost({ request, env, waitUntil }) {
       const l = JSON.parse(await env.AYAR.get("uyeler") || "[]");
       if (!l.includes(tel)) { l.unshift(tel); await env.AYAR.put("uyeler", JSON.stringify(l.slice(0, 5000))); }
     } catch (e) {}
-    bg(Promise.all([
-      posta(env, ep, "Kuryetex'e hoş geldiniz", hosgeldinMail(u, kuralMetin(kural))),
-      yoneticiyeBildir(env, "Yeni üyelik: " + TURLER[tur] + "\n" + ad + (u.firma ? " · " + u.firma : "") + "\nTel: " + telGoster(tel) + "\nE-posta: " + ep + "\nDurum: " + (u.durum === "onayli" ? "aktif" : "onay bekliyor") + (u.hacim ? "\nGönderi: " + u.hacim : ""))
-    ]));
-    return json({ ok: true, token: await tokenVer(env, tel), uye: disaAc(u, kural) });
+    const sk = await kayitKodGonder(env, u);
+    if (!sk.ok) await hataLogla(env, "kayit_kod_eposta");
+    return json({ ok: true, dogrula: true, tel, eposta: MASKE(ep), mailGitti: !!sk.ok });
   }
 
   if (b.islem === "giris") {
@@ -434,6 +484,10 @@ export async function onRequestPost({ request, env, waitUntil }) {
       await sinirArtir(env, "giris:" + ip, 900);
       await new Promise(r => setTimeout(r, 700));
       return json({ ok: false, hata: "Telefon/e-posta veya şifre hatalı." });
+    }
+    if (u.dogrulandi === false) {
+      if (!(await sinirDolu(env, "kodH:" + tel, 5))) { await sinirArtir(env, "kodH:" + tel, 3600); await kayitKodGonder(env, u); }
+      return json({ ok: false, dogrula: true, tel, eposta: MASKE(u.eposta), hata: "E-posta adresiniz henüz doğrulanmadı. Size yeni bir kod gönderdik." });
     }
     return json({ ok: true, token: await tokenVer(env, tel), uye: disaAc(u, kural), gecici: !!u.gecici });
   }
