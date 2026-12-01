@@ -56,20 +56,24 @@
 .uy-bar{height:10px;border-radius:99px;background:#ffe7d4;overflow:hidden}.uy-bar span{display:block;height:100%;background:var(--acc)}
 .uy-i{display:block;margin-top:4px;font-weight:500;font-size:.8rem;line-height:1.35;color:#c9d7e8}.uy-hs .uy-ok{background:#e3f7ea;color:#0b7a3b;border-radius:12px;padding:10px 12px;font-weight:700}
 .uy-gz{justify-self:start;background:none;border:0;padding:4px 0;color:var(--acc2);font:inherit;font-weight:800;font-size:.88rem;cursor:pointer}
-#uye-ol .cform{background:linear-gradient(160deg,#1c3f72,#16314b);color:#fff;border:0;box-shadow:0 16px 40px -12px rgba(22,49,75,.55)}
-#uye-ol .cform label{color:#fff}#uye-ol .cform .kvkk-ok,#uye-ol .cform .kvkk-ok span{color:#14293f}
-#uye-ol .cform a{color:#ffb27a}
-#uye-ol .cform input:not([type=radio]):not([type=checkbox]){background:#fff;border-color:#fff}
-#uye-ol .uy-tab button{background:transparent;border-color:#ff9a52;color:#fff}
-#uye-ol .uy-tab button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-#uye-ol .uy-tr label{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35);color:#fff}
-#uye-ol .uy-tr label:has(input:checked){background:var(--acc);border-color:var(--acc);color:#fff}
-#uye-ol .btn-main{background:var(--acc)!important;color:#fff}
-#uye-ol .cmsg.err{color:#ffb4a8}#uye-ol .cmsg.ok{color:#9ff0bd}
-#uye-ol .uy-gz{color:#ffb27a}
-#uye-ol .uy-eim{margin:0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.1);color:#e8f0fa;font-size:.9rem;font-weight:600}
-#uye-ol select{background:#fff}
-#uye-ol #fGiris p{color:#d7e2ef!important}
+#uye-ol .cform{background:#2f6a9e;color:#14293f;border:0;border-radius:26px;padding:14px;box-shadow:0 16px 36px -16px rgba(20,41,63,.55)}
+#uye-ol .cform form{background:#fff;border-radius:18px;padding:16px 14px;color:#14293f}
+#uye-ol .cform label{color:#14293f;font-weight:700}
+#uye-ol .cform input:not([type=radio]):not([type=checkbox]),#uye-ol .cform select{min-height:46px;background:#fff;border:1.5px solid #c9dae9;border-radius:12px;color:#14293f}
+#uye-ol .cform input:focus,#uye-ol .cform select:focus{border-color:#c9520a;outline:none}
+#uye-ol .cform a{color:#c9520a}
+#uye-ol .uy-tab{margin:0 0 12px}
+#uye-ol .uy-tab button{background:transparent;border:2px solid rgba(255,255,255,.75);color:#fff}
+#uye-ol .uy-tab button.on{background:#ff7a1a;border-color:#ff7a1a;color:#14293f}
+#uye-ol .uy-tr label{background:#fff;border:1.5px solid #c9dae9;color:#14293f;border-radius:12px}
+#uye-ol .uy-tr label:has(input:checked){background:#fff1e6;border:2px solid #c9520a;color:#14293f}
+#uye-ol .btn-main{background:#c9520a!important;color:#fff;border-radius:14px;min-height:52px}
+#uye-ol .cmsg.err{color:#b42318}#uye-ol .cmsg.ok{color:#0b7a3b}
+#uye-ol .uy-i{color:#5a6b7c}
+#uye-ol .uy-gz{color:#c9520a}
+#uye-ol .uy-eim{margin:0;padding:10px 12px;border-radius:12px;background:#eef4fa;color:#14293f;font-size:.9rem;font-weight:600}
+#uye-ol .kvkk-ok,#uye-ol .kvkk-ok span{color:#14293f;font-weight:500}
+#uye-ol #fGiris p,#uye-ol #fSifre p{color:#14293f!important}
 .uy-kd{width:100%;max-width:520px;border-collapse:collapse;margin:10px 0 14px;background:#fff;border-radius:14px;overflow:hidden}.uy-kd th,.uy-kd td{padding:10px 14px;border-bottom:1px solid #f1e3d6;text-align:left}.uy-kd th{background:#16314b;color:#fff}.uy-kd td:last-child{font-weight:800;color:var(--acc2)}
 .uy-gl h3{margin:6px 0 8px;font-size:1.05rem}.uy-gr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-top:1px solid #eef1f5;font-size:.92rem}.uy-gr b{color:var(--tx)}.uy-gr span{color:var(--tx2)}.uy-gr em{font-style:normal;font-weight:800;color:var(--acc2);text-align:right}.uy-gr.ip{opacity:.55;text-decoration:line-through}.uy-ipt{grid-column:1/-1;justify-self:start;margin-top:4px;background:#fff;border:1.5px solid #b42318;color:#b42318;border-radius:10px;padding:6px 12px;font:inherit;font-weight:800;font-size:.85rem;cursor:pointer}.uy-bos{margin:0;color:var(--tx2);font-size:.92rem}
 .uy-sec{margin:6px 0 0;font-weight:800;color:var(--acc2)}
@@ -84,7 +88,7 @@
 <div class="uy-tr"><label><input type="radio" name="tur" value="bireysel">👤 Bireysel</label><label><input type="radio" name="tur" value="isletme" checked>🏢 İşletme</label><label><input type="radio" name="tur" value="restoran">🍔 Restoran</label></div>
 <div class="g2"><label>Ad soyad *<input name="ad" autocomplete="name" placeholder="Ad Soyad"></label><label>Telefon *<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx"><small class="uy-i">05xx veya +90 ile yazabilirsiniz. Yurt dışı için +ülke kodu (örn. +49).</small></label></div>
 <div class="g2"><label>Şifre *<input name="sifre" type="password" autocomplete="new-password"><small class="uy-i">En az 8 karakter, harf ve rakam içersin.</small></label><label>E-posta *<input name="eposta" type="email" autocomplete="email" placeholder="ornek@firma.com"><small class="uy-i">Giriş ve şifre yenileme işlemlerinde kullanılır.</small></label></div>
-<div class="g2"><label><span id="hacimL">Ayda tahmini gönderi sayınız *</span><select name="hacim" id="hacimS"></select></label><label>Ödeme şekli *<select name="odeme"><option value="">Seçin</option><option>Günlük (her siparişte)</option><option>Haftalık</option><option>Aylık</option></select></label></div>
+<div class="g2"><label><span id="hacimL">Günde tahmini gönderi sayınız *</span><select name="hacim" id="hacimS"></select></label><label>Ödeme şekli *<select name="odeme"><option value="">Seçin</option><option>Günlük (her siparişte)</option><option>Haftalık</option><option>Aylık</option></select></label></div>
 <p class="uy-eim">🔏 E-imza ve e-fatura kullanıyoruz: faturalarınız elektronik olarak düzenlenir, güvenle arşivlenir.</p>
 <div class="uy-firma" style="display:grid;gap:14px">
 <div class="g2"><label>Firma / işletme adı *<input name="firma" placeholder="Ünvan"></label><label>İlçe<input name="ilce" placeholder="Örn. Kadıköy"></label></div>
@@ -135,7 +139,7 @@
 <p>Bireysel, işletme ve restoran üyeliğinde aynı günlük kademe uygulanır. İndirim, aynı gün içinde kaçıncı gönderiniz olduğuna göre belirlenir:</p>
 <table class="uy-kd"><thead><tr><th>Günün gönderisi</th><th>İndirim</th></tr></thead><tbody><tr><td>1. gönderi</td><td>Normal fiyat</td></tr><tr><td>2.–9. gönderi</td><td>%10</td></tr><tr><td>10.–19. gönderi</td><td>%15</td></tr><tr><td>20.–29. gönderi</td><td>%20</td></tr><tr><td>30. gönderi ve sonrası</td><td>%25 (en yüksek indirim)</td></tr></tbody></table>
 <ul><li>Sayaç her gece 00:00'da (Türkiye saati) sıfırlanır; ertesi günün ilk gönderisi yine normal fiyattandır.</li><li>Gönderi, üyeliğinizle giriş yapmışken fiyat hesaplayıcıdaki Gönder düğmesine bastığınızda sayılır. Gönderiyi ilk 15 dakika içinde Gönderilerim listesinden kendiniz iptal edebilirsiniz; iptal edilen gönderi sayımdan düşülür.</li><li>Bireysel hesapta indirim kayıtla birlikte geçerlidir. İşletme ve restoran hesaplarında indirim, başvuru onaylandıktan sonra başlar.</li><li>İndirim, hesaplayıcının gösterdiği fiyattan düşülür; fiyatlara KDV dahildir.</li></ul></div></section>
-<section class="sec"><div class="wrap prose"><h2>Abonelik kimler için?</h2><ul><li><b>Eczaneler:</b> Eve ilaç teslimatı için vardiyalı veya çağrı üzerine kurye; gece nöbetlerinde de destek.</li><li><b>Avukatlık ve muhasebe büroları:</b> Adliye, vergi dairesi ve noter teslimleri; imza alıp geri getirme.</li><li><b>Mağaza ve e-ticaret:</b> Aynı gün müşteri teslimatı, şubeler arası ürün transferi, iade toplama.</li><li><b>Restoran ve kafeler:</b> Yoğun saatlerde paket servis kuryesi; haftada 150+ paket için size özel kurye.</li><li><b>Ofis ve plazalar:</b> Numune, sözleşme ve ofis malzemesi gönderileri.</li><li><b>Bireysel müşteriler:</b> Aynı gün birden fazla gönderi yapanlar için 2. gönderiden itibaren indirim.</li></ul><h2>Üyelik nasıl işliyor?</h2><ol><li><b>Kayıt:</b> Bu sayfadan ücretsiz üye olursunuz; tahmini gönderi sayınızı ve ödeme şeklinizi seçersiniz.</li><li><b>Aktivasyon:</b> Bireysel hesap hemen aktif olur. İşletme ve restoran başvurularını kontrol edip onaylarız.</li><li><b>Sipariş:</b> Giriş yaptığınızda fiyat hesaplayıcı o günkü sıranıza göre indirimli fiyatınızı gösterir; Gönder düğmesiyle siparişi WhatsApp'tan tek mesajla verirsiniz.</li><li><b>Ödeme:</b> Günlük (teslimde), haftalık veya aylık; e-imza ve e-fatura ile.</li></ol><p>Sektörünüze göre örnekler için <a href="/isletmelere-kurye/">işletmelere kurye</a>, şirket gönderileri için <a href="/kurumsal/">kurumsal kurye</a> sayfalarına bakabilirsiniz.</p></div></section>
+<section class="sec"><div class="wrap prose"><h2>Abonelik kimler için?</h2><ul><li><b>Eczaneler:</b> Eve ilaç teslimatı için vardiyalı veya çağrı üzerine kurye; gece nöbetlerinde de destek.</li><li><b>Avukatlık ve muhasebe büroları:</b> Adliye, vergi dairesi ve noter teslimleri; imza alıp geri getirme.</li><li><b>Mağaza ve e-ticaret:</b> Aynı gün müşteri teslimatı, şubeler arası ürün transferi, iade toplama.</li><li><b>Restoran ve kafeler:</b> Yoğun saatlerde paket servis kuryesi; haftada 150+ paket için size özel kurye.</li><li><b>Ofis ve plazalar:</b> Numune, sözleşme ve ofis malzemesi gönderileri.</li><li><b>Bireysel müşteriler:</b> Aynı gün birden fazla gönderi yapanlar için 2. gönderiden itibaren indirim.</li></ul><h2>Üyelik nasıl işliyor?</h2><ol><li><b>Kayıt:</b> Bu sayfadan ücretsiz üye olursunuz; günlük tahmini gönderi sayınızı ve ödeme şeklinizi seçersiniz.</li><li><b>Aktivasyon:</b> Bireysel hesap hemen aktif olur. İşletme ve restoran başvurularını kontrol edip onaylarız.</li><li><b>Sipariş:</b> Giriş yaptığınızda fiyat hesaplayıcı o günkü sıranıza göre indirimli fiyatınızı gösterir; Gönder düğmesiyle siparişi WhatsApp'tan tek mesajla verirsiniz.</li><li><b>Ödeme:</b> Günlük (teslimde), haftalık veya aylık; e-imza ve e-fatura ile.</li></ol><p>Sektörünüze göre örnekler için <a href="/isletmelere-kurye/">işletmelere kurye</a>, şirket gönderileri için <a href="/kurumsal/">kurumsal kurye</a> sayfalarına bakabilirsiniz.</p></div></section>
 <section class="sec"><div class="wrap uy-faq prose"><h2>Üyelik hakkında sık sorulanlar</h2>
 <h3>Üyelik ücretli mi?</h3><p>Hayır. Bireysel, işletme ve restoran üyeliği ücretsizdir; asgari gönderi şartı yoktur.</p>
 <h3>Üyelik indirimi nasıl hesaplanır?</h3><p>İndirim, aynı gün içinde kaçıncı gönderiniz olduğuna göre belirlenir: günün 1. gönderisi normal fiyattır; 2.–9. gönderide %10, 10.–19. gönderide %15, 20.–29. gönderide %20, 30. gönderi ve sonrasında %25 indirim uygulanır. En yüksek indirim %25'tir.</p>
@@ -160,7 +164,7 @@ if(t.scrollLeft+t.clientWidth>=t.scrollWidth-4)t.scrollTo({left:0,behavior:"smoo
 var fk=$("fKayit"),fg=$("fGiris");
 var fs=$("fSifre"),fy=$("fYeni");function tab(t){[].forEach.call(document.querySelectorAll(".uy-tab button"),function(b){b.classList.toggle("on",b.dataset.t===(t==="kayit"?"kayit":"giris"))});document.querySelector(".uy-tab").style.display=t==="yeni"||t==="sifre"?"none":"";fk.style.display=t==="kayit"?"grid":"none";fg.style.display=t==="giris"?"grid":"none";fs.style.display=t==="sifre"?"grid":"none";fy.style.display=t==="yeni"?"grid":"none"}
 [].forEach.call(document.querySelectorAll(".uy-tab button"),function(b){b.onclick=function(){tab(b.dataset.t)}});
-var HACIM={bireysel:["Ayda tahmini gönderi sayınız *",["1–4 gönderi","5–9 gönderi","10 ve üzeri"]],isletme:["Ayda tahmini gönderi sayınız *",["1–9 gönderi","10–19 gönderi","20–29 gönderi","30 ve üzeri"]],restoran:["Günlük tahmini paket sayınız *",["1–9 paket","10–19 paket","20 ve üzeri (özel kurye)"]]};
+var HACIM={bireysel:["Günde tahmini gönderi sayınız *",["1 gönderi","2–9 gönderi","10–19 gönderi","20–29 gönderi","30 ve üzeri"]],isletme:["Günde tahmini gönderi sayınız *",["1 gönderi","2–9 gönderi","10–19 gönderi","20–29 gönderi","30 ve üzeri"]],restoran:["Günde tahmini paket sayınız *",["1 paket","2–9 paket","10–19 paket","20–29 paket","30 ve üzeri (özel kurye)"]]};
 function firma(){var t=(fk.querySelector("input[name=tur]:checked")||{}).value;fk.querySelector(".uy-firma").hidden=t==="bireysel";var h=HACIM[t]||HACIM.isletme,s=$("hacimS"),v=s.value;$("hacimL").textContent=h[0];s.innerHTML='<option value="">Seçin</option>'+h[1].map(function(x){return"<option>"+x+"</option>"}).join("");if(h[1].indexOf(v)>-1)s.value=v}
 [].forEach.call(fk.querySelectorAll("input[name=tur]"),function(r){r.onchange=firma});firma();
 [].forEach.call(document.querySelectorAll(".uy-c a[data-tur]"),function(a){a.addEventListener("click",function(){var r=fk.querySelector("input[value="+a.dataset.tur+"]");if(r){r.checked=true;firma()}tab("kayit");var sc=$("uySec");if(sc){sc.hidden=false;sc.textContent="Seçilen üyelik: "+(a.dataset.tur==="bireysel"?"Bireysel (kayıtla hemen aktif)":a.dataset.tur==="restoran"?"Restoran (onaylı üyelik)":"İşletme / Kurumsal (onaylı üyelik)")}})});
