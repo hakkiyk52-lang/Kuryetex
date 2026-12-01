@@ -268,7 +268,7 @@ var lastFl=0;function txn(){if(cur&&cur.np)return _t("Eczane teslimi mahalle bö
     if(cur.np){var tv=to.value||"",td=val(to),hasM=(tv&&tv!==td&&/,/.test(tv))||!!to.dataset.ll;
       if(!hasM){errEl.textContent=_t("Lütfen ilacın geleceği mahalleyi seçin.");res.style.display="none";if(window.__bad){window.__bad(document.getElementById("toMh")||to,_t("Mahalle seçin"));window.__goBad(document.querySelector("#hesapla .bad"))}return}
       var isCev=!!(C.D[td]&&C.D[td].il);if(!isCev&&!(td&&(window.EKZ||{d:{}}).d[td])&&window.EKZ){var nzE=function(x){return String(x||"").toLocaleLowerCase("tr-TR").replace(/ mah(allesi)?\.?$/,"").replace(/[^a-zçğıöşü0-9]/g,"")};tv.split(",").map(nzE).forEach(function(q){if(td&&EKZ.d[td])return;for(var dk in EKZ.d)if(nzE(dk)===q){td=dk;to.dataset.d=dk}})}
-      if(!isCev&&!(window.EKZ&&EKZ.d[td])){errEl.textContent=window.EKZ?_t("Lütfen teslim mahallesini listeden seçin; fiyatı hemen gösterelim."):_t("Fiyat tablosu yükleniyor, lütfen birkaç saniye sonra tekrar Fiyat Hesapla'ya basın.");res.style.display="none";if(window.__bad){window.__bad(document.getElementById("toMh")||to,_t("Mahalle seçin"));window.__goBad&&window.__goBad(document.querySelector("#hesapla .bad"))}return}
+      if(!isCev&&!(window.EKZ&&EKZ.d[td])){errEl.textContent=window.EKZ?_t("Lütfen teslim mahallesini listeden seçin; fiyatı hemen gösterelim."):_t("Fiyat tablosu yükleniyor, birkaç saniye içinde otomatik yeniden denenecek.");res.style.display="none";if(window.__bad){window.__bad(document.getElementById("toMh")||to,_t("Mahalle seçin"));window.__goBad&&window.__goBad(document.querySelector("#hesapla .bad"))}return}
       var zp=isCev?(C.ECZ_CEVRE||1200):(window.__ekZonePrice?window.__ekZonePrice(to):null);if(!zp)zp=EKZ.p[EKZ.d[td][0]]||null;var Zp=(window.EKZ||{}).p||{},zn={m:_t("Merkezi bölge"),k:_t("Ara bölge"),u:_t("Kırsal bölge"),c:_t("Çevre il")+" ("+C.D[td].il+")"},zk=null;if(isCev)zk="c";else for(var kk in Zp)if(Zp[kk]===zp)zk=kk;
       var slE=-1;if(!isCev&&zk&&Zp.m){zp=(C.ECZ_BASE||C.TIER_BASE||500)+Math.max(0,zp-Zp.m)}
       var nfE=0,dE=C.D[td]||{},exE=zp?extras(dE.lat||41.0,dE.lon||29.0,zp,0):{tot:0,txt:"",msg:""},pE=zp?zp+nfE+exE.tot:null;var uoE=window.__kxUyeOran||0,abE=0;if(pE&&uoE>0){abE=Math.round(pE*uoE/100/5)*5;pE-=abE}window.__kxAb=abE;
@@ -1039,4 +1039,28 @@ function run(){
  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a)return;var u=a.getAttribute("href"),k=u.indexOf("#");if(k<0)return;var p=u.slice(0,k);if(p&&p!==location.pathname)return;chk(decodeURIComponent(u.slice(k+1)))},true);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+}catch(e){}})();
+
+/* kx-menu: menüyü kısa tut — üye kartı üstte, 6 ana hizmet + "Tüm hizmetler", "Sayfalar" açılır (içerik HTML'de kalır) */
+;(function(){try{
+var d=document.querySelector(".mnav .mdr");if(!d||d.dataset.kxm)return;d.dataset.kxm="1";
+var g=d.querySelector(".mgrid"),L=d.querySelector(".mlist");if(!g||!L)return;
+var lg=(document.documentElement.lang||"tr").slice(0,2),T={tr:["Tüm hizmetler","Daha az göster","Hesabım"],en:["All services","Show fewer","My account"],ar:["كل الخدمات","عرض أقل","حسابي"]}[lg]||["Tüm hizmetler","Daha az göster","Hesabım"];
+var H=d.querySelectorAll(".mh5"),hH=H[0],pH=H[1];
+var hl=L.querySelector(".mp.hl");
+if(hl){var box=document.createElement("div");box.className="mu";hl.classList.add("mu-big");box.appendChild(hl);d.insertBefore(box,hH||g);
+ try{if(localStorage.getItem("kxUye")){var sp=hl.querySelector("span");if(sp)sp.textContent=T[2];hl.setAttribute("href","/uyelik/#uye-ol")}}catch(e){}}
+var P=["moto-kurye","eczane-kurye","aracli-kurye","evrak-kurye","paket-servis-kurye","express-kurye"];
+function seg(a){return(a.getAttribute("href")||"").replace(/[?#].*$/,"").replace(/\/$/,"").split("/").pop()}
+var it=[].slice.call(g.children),first=[];
+P.forEach(function(p){it.forEach(function(a){if(seg(a)===p&&first.indexOf(a)<0)first.push(a)})});
+var rest=it.filter(function(a){return first.indexOf(a)<0}),all=first.concat(rest);
+all.forEach(function(a){g.appendChild(a)});
+var n=first.length>=3?first.length:6;
+all.forEach(function(a,i){if(i>=n)a.classList.add("mx")});
+if(all.length>n){var b=document.createElement("button");b.type="button";b.className="mall";b.setAttribute("aria-expanded","false");b.textContent=T[0]+" ▾";
+ b.onclick=function(){var o=g.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");b.textContent=(o?T[1]+" ▴":T[0]+" ▾")};
+ g.parentNode.insertBefore(b,g.nextSibling)}
+if(pH){var dt=document.createElement("details");dt.className="mpg";var sm=document.createElement("summary");sm.textContent=pH.textContent;dt.appendChild(sm);
+ pH.parentNode.insertBefore(dt,pH);dt.appendChild(L);pH.remove()}
 }catch(e){}})();

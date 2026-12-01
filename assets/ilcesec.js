@@ -252,10 +252,10 @@ function kxDeny(er,fb){var c=er&&er.code;if(c===2||c===3)return kxT("Konum alın
     [].forEach.call(calc.querySelectorAll(".kx-stop input"),function(i){a.push(i.value)});return a.join("~")}
   var last="",tmr=0;
   function zero(k){pr.className="price";pr.textContent="₺0";res.classList.add("kx-off");var e=document.getElementById("cerr");if(e&&!k)e.textContent=""}
-  function tick(){labels();
+  var rt=0;function tick(){labels();
     var s=sig();if(s===last)return;last=s;clearTimeout(tmr);
     if(!ready()){zero();return}
-    tmr=setTimeout(function(){if(ready()){res.classList.remove("kx-off");cb.click();setTimeout(function(){var e=document.getElementById("cerr");if(e&&e.textContent)zero(1)},40)}else zero()},220)}
+    tmr=setTimeout(function(){if(ready()){res.classList.remove("kx-off");cb.click();setTimeout(function(){var e=document.getElementById("cerr");if(e&&e.textContent){zero(1);if(/yükleniyor|loading|تحميل/i.test(e.textContent)&&rt<8){rt++;setTimeout(function(){last=null},1500)}}else rt=0},40)}else zero()},220)}
   try{if(window.IntersectionObserver){var fo=new IntersectionObserver(function(en){en.forEach(function(e){document.documentElement.classList.toggle("kx-focus",e.isIntersecting&&e.intersectionRatio>=0.2)})},{threshold:[0,0.2,0.4]});fo.observe(calc)}}catch(e){}
   zero();setTimeout(dflt,700);setTimeout(dflt,1600);setInterval(function(){dflt();tick()},250);
   document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#svc,#tm"))setTimeout(tick,60)},true);
