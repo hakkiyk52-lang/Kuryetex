@@ -1575,3 +1575,5 @@ html.kx-focus .langbar,html.kx-focus .tick,html.kx-focus .top,html.kx-focus .bar
 #hesapla .calc #result{background:#fff1e6!important}
 #hesapla .calc #result>#price{color:#14293f!important}
 #hesapla .calc #result>#kdvnote,#hesapla .calc #result>#pnote,#hesapla .calc #result>#km{color:#14293f!important}
+
+.uye-dr small{display:block;margin-top:3px;font-size:.72rem;font-weight:500;opacity:.8}
