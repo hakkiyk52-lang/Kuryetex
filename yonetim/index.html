@@ -130,11 +130,12 @@ label{font-weight:600;font-size:15px}
   <div class="k ek" id="anK" hidden>
     <h2>Ziyaretçiler</h2>
     <p class="not" id="anGun">Yükleniyor…</p>
-    <div class="anc" id="anDon"><button type="button" data-n="1">Bugün</button><button type="button" data-n="2">Dün</button><button type="button" data-n="7" class="on">7 gün</button><button type="button" data-n="30">30 gün</button></div>
+    <div class="anc" id="anDon"><button type="button" data-n="1">Bugün</button><button type="button" data-n="1" data-o="1">Dün</button><button type="button" data-n="7" class="on">7 gün</button><button type="button" data-n="30">30 gün</button><button type="button" data-n="90">Tümü</button></div>
     <div class="ant" id="anT"></div>
     <h3 class="anh">Günlük ziyaret</h3><div id="anG"></div>
+    <h3 class="anh">Kaynağa göre günlük ziyaret</h3><div id="anSG"></div><div id="anSL" class="anl"></div>
     <h3 class="anh">Ne yaptılar?</h3><div id="anF"></div>
-    <h3 class="anh">Nereden geldiler? <small>(son 30 gün)</small></h3><div id="anK2"></div>
+    <h3 class="anh">Nereden geldiler? <small>(seçili aralık, önceki dönemle kıyas)</small></h3><div id="anK2"></div>
     <h3 class="anh">En çok bakılan sayfalar <small>(son 30 gün)</small></h3><div id="anS"></div>
     <h3 class="anh">İlk girdikleri sayfa ve geldikleri yer <small>(son 7 gün)</small></h3><div id="anL"></div>
     <button type="button" class="kapat" id="anY">🔄 Yenile</button>
@@ -291,7 +292,7 @@ new MutationObserver(function(){if(!$("yayK").hidden&&!$("yayK").dataset.ok){$("
 })();
 </script>
 <script>(function(){
-var $=function(i){return document.getElementById(i)},V=null,N=7;
+var $=function(i){return document.getElementById(i)},V=null,N=7,O=0;
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function sn(x){x=Math.round(+x||0);return Math.floor(x/60)+":"+("0"+(x%60)).slice(-2)}
 function dt(d){d=String(d);return d.slice(6,8)+"."+d.slice(4,6)}
@@ -301,32 +302,42 @@ function yukle(){$("anH").textContent="";$("anY").disabled=true;
  .then(function(j){V=j;ciz()}).catch(function(e){$("anH").textContent=e.message}).then(function(){$("anY").disabled=false})}
 function satir(ad,deg,mx,alt){return '<div class="anr"><span class="n">'+esc(ad)+'</span><em>'+deg+'</em><div class="b"><i style="width:'+Math.max(2,Math.round(100*(+mx>0?parseFloat(String(deg).replace(/\D/g,""))/mx:0)))+'%"></i></div>'+(alt?'<span class="s">'+alt+'</span>':"")+'</div>'}
 function ciz(){if(!V)return;
- var g=(V.gunluk||[]).slice().sort(function(a,b){return String(a.d)<String(b.d)?-1:1}),son=g.slice(-N),ol=V.olay||[];
+ var g=(V.gunluk||[]).slice().sort(function(a,b){return String(a.d)<String(b.d)?-1:1}),ES=g.length-O,son=g.slice(Math.max(0,ES-N),ES),onc=g.slice(Math.max(0,ES-2*N),Math.max(0,ES-N)),ol=V.olay||[],cmp=onc.length===son.length&&son.length>0;
  var gunler={};son.forEach(function(x){gunler[x.d]=1});
  function topla(a,k){return a.reduce(function(t,x){return t+(+x[k]||0)},0)}
  var os=topla(son,"oturum"),ki=topla(son,"kisi"),et=topla(son,"etkin"),gr=topla(son,"goruntu"),sure=son.reduce(function(t,x){return t+(+x.sure||0)*(+x.oturum||0)},0);
- $("anGun").textContent="Son güncelleme: "+(V.guncel||"—");
- $("anT").innerHTML='<div><b>'+os+'</b><span>ziyaret</span></div><div><b>'+ki+'</b><span>kişi</span></div><div><b>'+sn(os?sure/os:0)+'</b><span>ort. süre (dk:sn)</span></div><div><b>%'+Math.round(os?100*et/os:0)+'</b><span>ilgilenen ziyaret</span></div><div><b>'+(os?(gr/os).toFixed(1):"0")+'</b><span>ziyaret başına sayfa</span></div><div><b>'+topla(son,"yeni")+'</b><span>ilk kez gelen</span></div>';
+ $("anGun").textContent="Son güncelleme: "+(V.guncel||"—")+(cmp?" · ▲▼ = önceki "+son.length+" günle kıyas":" · bu aralıkta kıyas için yeterli geçmiş veri yok (veri 7 Ekim'den)");
+ function dd(x,y){if(!cmp||!y)return "";var q=Math.round(100*(x-y)/y);return '<small class="'+(q>=0?"up":"dn")+'">'+(q>=0?"▲":"▼")+' %'+Math.abs(q)+'</small>'}
+ var pos=topla(onc,"oturum"),pki=topla(onc,"kisi"),pyn=topla(onc,"yeni");
+ $("anT").innerHTML='<div><b>'+os+'</b><span>ziyaret</span>'+dd(os,pos)+'</div><div><b>'+ki+'</b><span>kişi</span>'+dd(ki,pki)+'</div><div><b>'+sn(os?sure/os:0)+'</b><span>ort. süre (dk:sn)</span></div><div><b>%'+Math.round(os?100*et/os:0)+'</b><span>ilgilenen ziyaret</span></div><div><b>'+(os?(gr/os).toFixed(1):"0")+'</b><span>ziyaret başına sayfa</span></div><div><b>'+topla(son,"yeni")+'</b><span>ilk kez gelen</span>'+dd(topla(son,"yeni"),pyn)+'</div>';
  var mx=Math.max.apply(null,g.map(function(x){return +x.oturum||0}).concat([1])),W=g.length,bw=100/Math.max(W,1),sv='<svg viewBox="0 0 300 110" width="100%" role="img" aria-label="Günlük ziyaret grafiği">';
  g.forEach(function(x,i){var h=Math.round(80*(+x.oturum||0)/mx),on=gunler[x.d];sv+='<rect x="'+(i*300/W+1)+'" y="'+(90-h)+'" width="'+(300/W-2)+'" height="'+h+'" rx="2" fill="'+(on?"#f07c1b":"#c9d3e3")+'"/>';if(W<=31&&(i%5===0||i===W-1))sv+='<text x="'+(i*300/W+150/W)+'" y="105" font-size="8" text-anchor="middle" fill="#5b6b85">'+dt(x.d)+'</text>';if(h>0&&(W<=16||i===W-1))sv+='<text x="'+(i*300/W+150/W)+'" y="'+(86-h)+'" font-size="8" text-anchor="middle" fill="#13233f">'+x.oturum+'</text>'});
  $("anG").innerHTML=sv+'</svg>';
  var E={};ol.forEach(function(x){if(gunler[x.d])E[x.e]=(E[x.e]||0)+(+x.n||0)});
  var F=[["Siteye girdi",os],["Fiyat hesapladı",E.fiyat_goruldu||0],["WhatsApp'a bastı",(E.whatsapp_calc||0)+(E.whatsapp_click||0)+(E.acil_ilac_whatsapp||0)],["Telefonla aradı",(E.phone_click||0)+(E.call_bar||0)],["Üye oldu",E.uyelik_kayit||0]];
  $("anF").innerHTML=F.map(function(f){return '<div class="anf"><span class="l">'+f[0]+'</span><span class="b"><i style="width:'+Math.round(100*f[1]/Math.max(os,F[1][1],1))+'%"></i></span><span class="v">'+f[1]+(os&&f[0]!=="Siteye girdi"?' <small>%'+Math.round(100*f[1]/os)+'</small>':"")+'</span></div>'}).join("")+(!E.fiyat_goruldu?'<p class="not">"Fiyat hesapladı" sayacı 1 Aralık\'ta devreye girdi; öncesi ve ilk saatler 0 görünür.</p>':"");
- var K=(V.kaynak||[]).slice().sort(function(a,b){return b.oturum-a.oturum}),km=K.length?K[0].oturum:1;
- $("anK2").innerHTML=K.slice(0,10).map(function(x){return satir(x.k,x.oturum,km,"ort. süre "+sn(x.sure)+" · %"+Math.round(x.oturum?100*x.etkin/x.oturum:0)+" ilgilendi")}).join("")||'<p class="not">Veri yok.</p>';
+ var GK=V.gk||[],gm={};GK.forEach(function(r){gm[r[0]]=r});
+ var RC=["#f07c1b","#1f9d55","#2f6a9e","#8a96ab","#d5dbe6"],RN=["Google Reklam","ChatGPT","Google arama (doğal)","Doğrudan","Diğer"];
+ function ks(dn){var t=[0,0,0,0,0];dn.forEach(function(x){var r=gm[x.d]||[0,0,0,0,0],u=r[1]+r[2]+r[3]+r[4];t[0]+=r[1];t[1]+=r[2];t[2]+=r[3];t[3]+=r[4];t[4]+=Math.max(0,(+x.oturum||0)-u)});return t}
+ var kt=ks(son),kp=ks(onc),kx=Math.max.apply(null,kt.concat([1]));
+ var rows=kt.map(function(v,i){return{i:i,v:v}}).sort(function(a,b){return b.v-a.v});
+ $("anK2").innerHTML=rows.filter(function(r){return r.v>0||kp[r.i]>0}).map(function(r){var q=kp[r.i],alt="%"+Math.round(os?100*r.v/os:0)+" pay"+(cmp?" · önceki "+son.length+" gün: "+q+(q?" ("+(r.v>=q?"▲":"▼")+" %"+Math.abs(Math.round(100*(r.v-q)/q))+")":""):"");return satir(RN[r.i],r.v,kx,alt)}).join("")||'<p class="not">Veri yok.</p>';
+ var vd=g.slice(Math.max(0,ES-Math.max(N,14)),ES),m2=Math.max.apply(null,vd.map(function(x){return +x.oturum||0}).concat([1])),s2='<svg viewBox="0 0 300 118" width="100%" role="img" aria-label="Kaynağa göre günlük ziyaret">',bw=300/Math.max(vd.length,1);
+ vd.forEach(function(x,i){var r=gm[x.d]||[0,0,0,0,0],v=[r[1],r[2],r[3],r[4],Math.max(0,(+x.oturum||0)-r[1]-r[2]-r[3]-r[4])],y=95;for(var k=0;k<5;k++){var hh=80*v[k]/m2;if(hh>0){y-=hh;s2+='<rect x="'+(i*bw+0.6)+'" y="'+y.toFixed(1)+'" width="'+Math.max(bw-1.2,0.8)+'" height="'+hh.toFixed(1)+'" fill="'+RC[k]+'"/>'}}if(i%Math.max(1,Math.ceil(vd.length/6))===0||i===vd.length-1)s2+='<text x="'+(i*bw+bw/2)+'" y="110" font-size="8" text-anchor="middle" fill="#5b6b85">'+dt(x.d)+'</text>'});
+ $("anSG").innerHTML=s2+'</svg>';
+ $("anSL").innerHTML=RN.map(function(n,i){return '<span><i style="background:'+RC[i]+'"></i>'+n+'</span>'}).join("");
  var S=(V.sayfa||[]).slice().sort(function(a,b){return b.goruntu-a.goruntu}),sm=S.length?S[0].goruntu:1;
  $("anS").innerHTML=S.slice(0,12).map(function(x){return satir(x.p,x.goruntu,sm,x.kisi+" kişi · ort. "+sn(x.kisi?x.sure/x.kisi:0)+" sayfada kaldı")}).join("")||'<p class="not">Veri yok.</p>';
  var L=(V.giris||[]).slice().sort(function(a,b){return b.oturum-a.oturum}),lm=L.length?L[0].oturum:1;
  $("anL").innerHTML=L.slice(0,12).map(function(x){return satir(x.p+"  ←  "+x.k,x.oturum,lm,"%"+Math.round(x.oturum?100*x.etkin/x.oturum:0)+" ilgilendi")}).join("")||'<p class="not">Veri yok.</p>'}
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#anDon button");if(!b)return;N=+b.dataset.n;[].forEach.call(document.querySelectorAll("#anDon button"),function(x){x.classList.toggle("on",x===b)});ciz()});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#anDon button");if(!b)return;N=+b.dataset.n;O=+(b.dataset.o||0);[].forEach.call(document.querySelectorAll("#anDon button"),function(x){x.classList.toggle("on",x===b)});ciz()});
 $("anY").onclick=yukle;
 new MutationObserver(function(){if(!$("anK").hidden&&!$("anK").dataset.ok){$("anK").dataset.ok=1;yukle()}}).observe($("anK"),{attributes:true});
 })();</script>
 <style>
 .anc{display:flex;gap:8px;margin:6px 0 14px}.anc button{width:auto;flex:1;padding:10px 4px;font-size:15px;background:#fff;color:var(--m);border:1px solid #c9d3e3}.anc button.on{background:var(--m);color:#fff;border-color:var(--m)}
 .ant{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}.ant div{background:#f3f6fb;border-radius:12px;padding:12px 10px;text-align:center}.ant b{display:block;font-size:26px;color:var(--m);line-height:1.1}.ant span{font-size:13px;color:#5b6b85}
-.anh{margin:20px 0 8px;font-size:16px}.anh small{font-weight:400;color:#5b6b85;font-size:12px}
+.ant small{display:block;font-size:12px;font-weight:700;margin-top:2px}.ant small.up{color:#1f9d55}.ant small.dn{color:#c0392b}.anl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#5b6b85;margin-top:4px}.anl i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}.anh{margin:20px 0 8px;font-size:16px}.anh small{font-weight:400;color:#5b6b85;font-size:12px}
 .anr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px;padding:7px 0;border-top:1px solid #eef2f8}.anr .b{grid-column:1/3;height:6px;background:#e8eef7;border-radius:3px;overflow:hidden}.anr .b i{display:block;height:100%;background:var(--t);border-radius:3px}.anr em{font-style:normal;font-weight:700;color:var(--m)}.anr .n{overflow-wrap:anywhere}.anr .s{font-size:12px;color:#5b6b85;grid-column:1/3}
 .anf{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}.anf .l{flex:0 0 112px}.anf .b{flex:1;height:22px;background:#e8eef7;border-radius:6px;overflow:hidden}.anf .b i{display:block;height:100%;background:var(--y);min-width:2px}.anf .v{flex:0 0 74px;text-align:right;font-weight:700}
 </style>
