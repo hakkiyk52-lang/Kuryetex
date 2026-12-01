@@ -288,7 +288,7 @@ var lastFl=0;function txn(){if(cur&&cur.np)return _t("Eczane teslimi mahalle bö
         ln.push(kxL("💊 İlaç bilgisi: ","💊 Medicine info: ","💊 معلومات الدواء: ")+(il||kxL("(WhatsApp'tan iletilecek)","(will be sent on WhatsApp)","(سيتم إرسالها عبر واتساب)")));
         ln.push(S);
         ln.push(kxL("🏠 Açık adres: ","🏠 Full address: ","🏠 العنوان الكامل: ")+(adr?adr+", "+tv:""));
-        ln.push(ll?kxL("🗺️ Konum: ","🗺️ Location: ","🗺️ الموقع: ")+"https://maps.google.com/?q="+ll:adr?kxL("🗺️ Harita: ","🗺️ Map: ","🗺️ الخريطة: ")+kxMap(adr+", "+tv):kxL("📍 Konumumu WhatsApp'tan gönderiyorum.","📍 I'm sending my location on WhatsApp.","📍 سأرسل موقعي عبر واتساب."));if(pE)ln.push("",kxL("✅ Onaylıyorum","✅ I confirm","✅ أؤكد"));
+        ln.push(ll?kxL("🗺️ Konum: ","🗺️ Location: ","🗺️ الموقع: ")+"https://maps.google.com/?q="+ll:adr?kxL("🗺️ Harita: ","🗺️ Map: ","🗺️ الخريطة: ")+kxMap(adr+", "+tv):(tv&&/,/.test(tv))?kxL("🗺️ Mahalle haritası: ","🗺️ Neighbourhood map: ","🗺️ خريطة الحي: ")+kxMap(tv):kxL("📍 Konumumu WhatsApp'tan gönderiyorum.","📍 I'm sending my location on WhatsApp.","📍 سأرسل موقعي عبر واتساب."));if(pE)ln.push("",kxL("✅ Onaylıyorum","✅ I confirm","✅ أؤكد"));
         return ln.join("\n")};
       kdvShow(pE,1);$("waBtn").href="https://api.whatsapp.com/send?phone="+C.PHONE+"&text="+encodeURIComponent(bmE());$("waBtn").__kxMsg=bmE;res.style.display="block";res.scrollIntoView({behavior:"smooth",block:"nearest"});return}
     var fa=val(from),tb=val(to);
@@ -305,7 +305,7 @@ var lastFl=0;function txn(){if(cur&&cur.np)return _t("Eczane teslimi mahalle bö
       var needM=ikm/85*60;$("kgnote").textContent=(xnote()?xnote()+". ":"")+(nf2?" "+_t("Gece farkı (00:00–07:00): +")+tl(nf2)+".":"");
       $("pnote").textContent=(exC.txt?exC.txt+" ":"")+(nf2?_t("🌙 Gece farkı dahildir (00:00–07:00): +")+tl(nf2)+". ":"")+(abC?_t("Üye fiyatı: %")+uoC+_t(" indirim uygulandı. "):"")+_t("Şehirler arası tahmini fiyattır; araç cinsine, yüke ve güzergâha göre kesin fiyat WhatsApp'ta netleşir.");
       var bmC=function(){var ln=[],fA=kxAdr(from),tA=kxAdr(to),S="━━━━━━━━━━━━";
-        var mp=function(el,a){var q=a+", "+el.value;return /^CITY:/.test(el.dataset.d||"")?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q.replace(/\s+/g," ").trim()):kxMap(q)};
+        var mp=function(el,a){var q=(a?a+", ":"")+el.value;return /^CITY:/.test(el.dataset.d||"")?"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q.replace(/\s+/g," ").trim()):kxMap(q)};
         ln.push("🚚 ŞEHİRLER ARASI KURYE SİPARİŞİ – "+hl2,S);
         ln.push("🅰️ Alım: "+from.value);ln.push("🅱️ Teslim: "+to.value);
         if(cur.size&&sizeName)ln.push("📐 Boyut: "+sizeName);if(cur.kg)ln.push("⚖️ Ağırlık: "+(w||0)+" kg");
@@ -314,8 +314,8 @@ var lastFl=0;function txn(){if(cur&&cur.np)return _t("Eczane teslimi mahalle bö
         var fx=[];if(sx)fx.push("koli ebat +"+tl(sx));if(wx)fx.push("ağırlık +"+tl(wx));if(fx.length)ln.push("   (dahil: "+fx.join(", ")+")");
         
         ln.push(S,"📝 Gönderi / not: ","👤 Teslim alacak kişi / tel: ",S);
-        ln.push("🏠 Alım adresi: "+(fA||""));ln.push(from.dataset.ll?"🗺️ Alım konumu: https://maps.google.com/?q="+from.dataset.ll:fA?"🗺️ Alım haritası: "+mp(from,fA):"🗺️ Alım konumu: (WhatsApp'tan gönderilecek)");
-        ln.push("🏠 Teslim adresi: "+(tA||""));ln.push(to.dataset.ll?"🗺️ Teslim konumu: https://maps.google.com/?q="+to.dataset.ll:tA?"🗺️ Teslim haritası: "+mp(to,tA):"🗺️ Teslim konumu: (WhatsApp'tan gönderilecek)");
+        ln.push("🏠 Alım adresi: "+(fA||""));ln.push(from.dataset.ll?"🗺️ Alım konumu: https://maps.google.com/?q="+from.dataset.ll:fA?"🗺️ Alım haritası: "+mp(from,fA):from.value?"🗺️ Alım haritası (mahalle): "+mp(from,""):"🗺️ Alım konumu: (WhatsApp'tan gönderilecek)");
+        ln.push("🏠 Teslim adresi: "+(tA||""));ln.push(to.dataset.ll?"🗺️ Teslim konumu: https://maps.google.com/?q="+to.dataset.ll:tA?"🗺️ Teslim haritası: "+mp(to,tA):to.value?"🗺️ Teslim haritası (mahalle): "+mp(to,""):"🗺️ Teslim konumu: (WhatsApp'tan gönderilecek)");
         ln.push("","✅ Onaylıyorum");return ln.join("\n")};
       kdvShow(ip);$("waBtn").href="https://api.whatsapp.com/send?phone="+C.PHONE+"&text="+encodeURIComponent(bmC());$("waBtn").__kxMsg=bmC;res.style.display="block";res.scrollIntoView({behavior:"smooth",block:"nearest"});return}
     if(C.D[fa]&&C.D[fa].il&&C.D[tb]&&C.D[tb].il){errEl.textContent=_t("Hesaplayıcı İstanbul çıkışlı ya da varışlı gönderiler içindir. Başka şehirdeki işler için WhatsApp'tan yazın; büyükşehirlerde de kuryelerimiz var, iş türüne ve mesafesine göre değerlendirilir.");res.style.display="none";return}var pa=ptOf(from)||mahPt(from),pb=ptOf(to)||mahPt(to),a=pa||C.D[fa],b=pb||C.D[tb],km,raw,ar=air(a,b);
@@ -347,7 +347,7 @@ var lastFl=0;function txn(){if(cur&&cur.np)return _t("Eczane teslimi mahalle bö
     var fx=[];if(sx)fx.push("koli ebat +"+tl(sx));if(wx)fx.push("ağırlık +"+tl(wx));if(fx.length)ln.push("   (dahil: "+fx.join(", ")+")");
     
     ln.push(S,"📝 Gönderi / not: ","👤 Teslim alacak kişi / tel: ",S);
-    var adrL=function(e,w,n){var A=kxAdr(e);ln.push("🏠 "+w+" adresi"+n+": "+(A||""));ln.push(e.dataset.ll?"🗺️ "+w+" konumu"+n+": https://maps.google.com/?q="+e.dataset.ll:A?"🗺️ "+w+" haritası"+n+": "+kxMap(A+", "+e.value):"🗺️ "+w+" konumu"+n+": (WhatsApp'tan gönderilecek)")};
+    var adrL=function(e,w,n){var A=kxAdr(e);ln.push("🏠 "+w+" adresi"+n+": "+(A||""));ln.push(e.dataset.ll?"🗺️ "+w+" konumu"+n+": https://maps.google.com/?q="+e.dataset.ll:A?"🗺️ "+w+" haritası"+n+": "+kxMap(A+", "+e.value):e.value?"🗺️ "+w+" haritası (mahalle)"+n+": "+kxMap(e.value):"🗺️ "+w+" konumu"+n+": (WhatsApp'tan gönderilecek)")};
     PK.forEach(function(e,i){adrL(e,"Alım",mP?" "+(i+1):"")});DL.forEach(function(e,i){adrL(e,"Teslim",mD?" "+(i+1):"")});if(p!==null)ln.push("","✅ Onaylıyorum");
     return ln.join("\n")};
     kdvShow(p);$("waBtn").href="https://api.whatsapp.com/send?phone="+C.PHONE+"&text="+encodeURIComponent(bmG());$("waBtn").__kxMsg=bmG;

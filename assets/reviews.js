@@ -108,7 +108,7 @@ tr.addEventListener("scroll",function(){clearTimeout(tr._t);tr._t=setTimeout(mar
 box.querySelector(".kxrv-ar.p").onclick=function(){paused=true;go(cur-1)};
 box.querySelector(".kxrv-ar.x").onclick=function(){paused=true;go(cur+1)};
 ["touchstart","pointerdown","mouseenter","focusin"].forEach(function(ev){tr.addEventListener(ev,function(){paused=true},{passive:true})});
-mark();
+mark();setInterval(function(){if(!document.hidden)mark()},400);
 var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 }
@@ -120,8 +120,8 @@ function half(){return tr.children[N].offsetLeft-tr.children[0].offsetLeft}
 function step(){return tr.children[1].offsetLeft-tr.children[0].offsetLeft||tr.clientWidth}
 var pos=tr.scrollLeft,hold=0,down=false,vis=true,last=0;
 function stop(ms){hold=Date.now()+ms}
-["pointerdown","touchstart"].forEach(function(e){tr.addEventListener(e,function(){down=true;stop(1e9);if(onUserStop)onUserStop()},{passive:true})});
-["pointerup","touchend","pointercancel","touchcancel"].forEach(function(e){tr.addEventListener(e,function(){down=false;stop(3500)},{passive:true})});
+["pointerdown","touchstart"].forEach(function(e){tr.addEventListener(e,function(){down=true;stop(1e9);var h=half();if(h>0&&tr.scrollLeft<step()){tr.scrollLeft+=h;pos=tr.scrollLeft}if(onUserStop)onUserStop()},{passive:true})});
+["pointerup","touchend","pointercancel","touchcancel"].forEach(function(e){tr.addEventListener(e,function(){down=false;stop(3500);clearTimeout(tr._sn);var sn=function(){tr._sn=setTimeout(function(){if(down)return;var s=step(),t=Math.round(tr.scrollLeft/s)*s;if(Math.abs(t-tr.scrollLeft)>2)tr.scrollTo({left:t,behavior:"smooth"})},140)};tr.addEventListener("scroll",sn,{passive:true});setTimeout(function(){tr.removeEventListener("scroll",sn)},1500);sn()},{passive:true})});
 tr.addEventListener("mouseenter",function(){stop(1e9)});tr.addEventListener("mouseleave",function(){if(!down)stop(1200)});
 tr.addEventListener("wheel",function(){stop(3500)},{passive:true});
 tr.kxHold=stop;
