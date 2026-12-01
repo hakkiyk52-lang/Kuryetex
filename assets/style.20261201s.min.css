@@ -450,3 +450,9 @@ nav.bar{grid-template-columns:repeat(5,minmax(0,1fr))!important}.bar a,.bar butt
 html[dir=rtl] #hesapla .kx-rst{right:auto;left:0}
 #hesapla .kx-hd .kx-rst{position:static;margin-left:auto;margin-right:8px;background:transparent;border:1.5px solid rgba(255,255,255,.75);color:#fff;font-size:14px;padding:8px 13px}
 html[dir=rtl] #hesapla .kx-hd .kx-rst{margin-left:8px;margin-right:auto}
+#hesapla .calc .kx-chips-top .kx-chip,#hesapla .calc .kx-chips-top .kx-chip-sub,.kx-chips-top .kx-chip,.kx-chips-top .kx-chip-sub{background:#2f6a9e!important;border-color:#8fb0d3!important;color:#fff!important}
+#hesapla .calc .kx-chips-top .kx-chip[aria-pressed=true],.kx-chips-top .kx-chip[aria-pressed=true]{background:#ff7a1a!important;border-color:#ff7a1a!important;color:#14293f!important}
+#hesapla .calc .kx-ara,.kx-ara{background:#ff7a1a!important;color:#14293f!important}
+#hesapla .calc a[href="/uyelik/#uye-ol"]{color:#b84a08}
+*:has(>a[href="/uyelik/#uye-ol"])>small{color:#44566b!important}
+.faq details p a{color:#b84a08}
