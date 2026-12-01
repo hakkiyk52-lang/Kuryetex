@@ -69,6 +69,13 @@
 #uye-ol .uy-tr label:has(input:checked){background:#fff1e6;border:2px solid #c9520a;color:#14293f}
 #uye-ol .btn-main{background:#c9520a!important;color:#fff;border-radius:14px;min-height:52px}
 #uye-ol .cmsg.err{color:#b42318}#uye-ol .cmsg.ok{color:#0b7a3b}
+#uye-ol input.bad,#uye-ol select.bad{border-color:#d92d20!important;box-shadow:0 0 0 4px rgba(217,45,32,.22)!important;background:#fff5f4!important}
+#uye-ol .cmsg.err,#uye-ol .cmsg2.err{background:#fef3f2;border:1.5px solid #d92d20;color:#b42318;border-radius:12px;padding:10px 12px;font-weight:700;line-height:1.4}
+#uye-ol .cmsg.ok,#uye-ol .cmsg2.ok{background:#e3f7ea;border:1.5px solid #12a150;color:#0b7a3b;border-radius:12px;padding:10px 12px;font-weight:700;line-height:1.4}
+#uye-ol .cmsg:empty,#uye-ol .cmsg2:empty{display:none}
+#uye-ol .btn.busy{opacity:.75;pointer-events:none}
+#uye-ol .btn.done{background:#12a150!important;box-shadow:0 10px 24px -8px rgba(18,161,80,.6)!important;color:#fff!important}
+
 #uye-ol .uy-i{color:#5a6b7c}
 #uye-ol .uy-gz{color:#c9520a}
 #uye-ol .uy-eim{margin:0;padding:10px 12px;border-radius:12px;background:#eef4fa;color:#14293f;font-size:.9rem;font-weight:600}
@@ -110,7 +117,7 @@
 <p style="margin:0;font-size:.9rem">Kod kayıtlı e-posta adresinize gönderilir (10 dakika geçerli). Gelen kutunuzu ve spam/gereksiz klasörünüzü kontrol etmeyi unutmayın. E-postanıza erişemiyorsanız <a id="sifWa" href="https://wa.me/905515315234?text=Merhaba%2C%20%C3%BCyelik%20%C5%9Fifremi%20yenileyemiyorum." target="_blank" rel="nofollow noopener">WhatsApp destek hattımıza yazabilirsiniz</a>.</p>
 <p style="margin:0"><a href="#giris" id="sifGeri">← Giriş ekranına dön</a></p></form>
 <form id="fYeni" novalidate style="display:none;gap:14px">
-<p style="margin:0;font-weight:800">Yeni şifrenizi belirleyin</p>
+<p style="margin:0;font-weight:800">Yeni şifrenizi belirleyin</p><p id="gecNot" style="display:none;margin:0;background:#fff4d6;border:1.5px solid #f0b429;border-radius:12px;padding:10px 12px;font-weight:700;color:#8a5a00">Geçici şifreyle giriş yaptınız. Devam etmek için kendi şifrenizi belirleyin.</p>
 <label>Yeni şifre<input name="sifre" type="password" autocomplete="new-password"><small class="uy-i">En az 8 karakter, harf ve rakam içersin.</small></label>
 <button class="btn btn-main" type="submit" style="width:100%">Şifreyi kaydet ve giriş yap</button><p class="cmsg" role="status" aria-live="polite"></p></form>
 </div></div>
@@ -185,7 +192,17 @@ var HACIM={bireysel:["Günde tahmini gönderi sayınız *",["1 gönderi","2–9 
 function firma(){var t=(fk.querySelector("input[name=tur]:checked")||{}).value;fk.querySelector(".uy-firma").hidden=t==="bireysel";var h=HACIM[t]||HACIM.isletme,s=$("hacimS"),v=s.value;$("hacimL").textContent=h[0];s.innerHTML='<option value="">Seçin</option>'+h[1].map(function(x){return"<option>"+x+"</option>"}).join("");if(h[1].indexOf(v)>-1)s.value=v}
 [].forEach.call(fk.querySelectorAll("input[name=tur]"),function(r){r.onchange=firma});firma();
 [].forEach.call(document.querySelectorAll(".uy-c a[data-tur]"),function(a){a.addEventListener("click",function(){var r=fk.querySelector("input[value="+a.dataset.tur+"]");if(r){r.checked=true;firma()}tab("kayit");var sc=$("uySec");if(sc){sc.hidden=false;sc.textContent="Seçilen üyelik: "+(a.dataset.tur==="bireysel"?"Bireysel (kayıtla hemen aktif)":a.dataset.tur==="restoran"?"Restoran (onaylı üyelik)":"İşletme / Kurumsal (onaylı üyelik)")}})});
-function msg(f,t,ok){var m=f.querySelector(".cmsg");m.className="cmsg "+(ok?"ok":"err");m.textContent=t}
+function clr(f){[].forEach.call(f.querySelectorAll(".bad"),function(i){i.classList.remove("bad")})}
+function bad(i){if(!i||!i.classList)return;i.classList.add("bad");try{i.focus({preventScroll:true})}catch(e){}}
+function fld(f,t){var l=t.toLowerCase();if(f===fg)return[f.tel,f.sifre];if(f===fy)return[f.sifre];
+ if(/kod/.test(l))return[f.kod];if(/şifre/.test(l))return[f.sifre||f.yeni];if(/telefon|e-posta/.test(l))return[f.eposta&&/e-posta/.test(l)&&!/telefon/.test(l)?f.eposta:f.tel];
+ if(/firma/.test(l))return[f.firma];if(/gönderi sayısı/.test(l))return[f.hacim];if(/ödeme/.test(l))return[f.odeme];if(/ad,/.test(l))return[f.ad,f.tel,f.eposta,f.sifre].filter(function(i){return i&&!i.value.trim()});return[]}
+function btnReset(f){var b=f.querySelector("button[type=submit]");if(b){b.classList.remove("busy");if(b.dataset.t)b.textContent=b.dataset.t}return b}
+function msg(f,t,ok){var m=f.querySelector(".cmsg");clr(f);var b=btnReset(f);m.className="cmsg "+(ok?"ok":"err");m.textContent=(ok?"✓ ":"⚠ ")+t;
+ if(ok&&b){b.classList.add("done");b.textContent="✓ Gönderildi";setTimeout(function(){b.classList.remove("done");b.textContent=f===fs?"Kodu tekrar gönder":(b.dataset.t||b.textContent)},3500)}
+ if(!ok)fld(f,t).forEach(bad);try{m.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}}
+document.addEventListener("submit",function(e){var f=e.target;if(!f.closest||!f.closest("#uye-ol"))return;var b=f.querySelector("button[type=submit]");if(b&&!b.classList.contains("busy")){b.dataset.t=b.textContent;b.textContent="Gönderiliyor…";b.classList.add("busy")}},true);
+document.addEventListener("input",function(e){if(e.target.classList)e.target.classList.remove("bad")});
 function kaydet(d){try{localStorage.setItem(K,d.token);sessionStorage.removeItem("kxUyeD")}catch(e){}}
 function hesap(u,git){$("uyForm").style.display="none";$("uyHesap").style.display="";$("uyAd").textContent="Hoş geldiniz, "+u.ad;
  var on=u.durum==="onayli";$("uyDurum").className="rozet "+(on?"onl":"bek");$("uyDurum").textContent=on?"✅ Hesap aktif":(u.durum==="red"?"Başvuru onaylanmadı":"⏳ Başvuru inceleniyor");$("uyTur").textContent=u.turAd+" üyelik"+(u.firma?" · "+u.firma:"");
@@ -213,12 +230,17 @@ fk.addEventListener("submit",function(e){e.preventDefault();var d={islem:"kayit"
 $("sifUnuttum").onclick=function(e){e.preventDefault();tab("sifre")};$("sifGeri").onclick=function(e){e.preventDefault();tab("giris")};$("uyeOlGit").onclick=function(e){e.preventDefault();tab("kayit")};
 fs.addEventListener("submit",function(e){e.preventDefault();var v=fs.tel.value.trim();if(!v)return msg(fs,"Telefon numaranızı veya e-posta adresinizi yazın.");var btn=fs.querySelector("button[type=submit]");btn.disabled=true;
  post({islem:"sifre_iste",tel:v}).then(function(r){btn.disabled=false;if(r.ok){$("sifAdim2").style.display="grid";btn.textContent="Kodu tekrar gönder"}if(r.wa)$("sifWa").href=r.wa;msg(fs,r.ok?(r.mesaj||"Şifre yenileme e-postası gönderildi. Gelen kutunuzu ve spam/gereksiz klasörünüzü kontrol edin."):(r.hata||"Gönderilemedi."),r.ok)}).catch(function(){btn.disabled=false;msg(fs,"Bağlantı sorunu, tekrar deneyin.")})});
-$("sifKaydet").onclick=function(){var k=fs.kod.value.trim(),p=fs.yeni.value,m=$("sifMsg2"),t=fs.tel.value.trim();m.style.color="#b42318";if(!/^\d{6}$/.test(k)){m.textContent="6 haneli kodu yazın.";return}if(p.length<8||!/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(p)||!/\d/.test(p)){m.textContent="Şifre en az 8 karakter olmalı ve harf ile rakam içermeli.";return}var b=this;b.disabled=true;
- post({islem:"sifre_yenile",tel:t,kod:k,sifre:p}).then(function(r){b.disabled=false;if(!r.ok){m.textContent=r.hata||"Şifre yenilenemedi.";return}kaydet(r);hesap(r.uye)}).catch(function(){b.disabled=false;m.textContent="Bağlantı sorunu, tekrar deneyin."})};
-var JT=(location.search.match(/[?&]sifre=([a-f0-9]{64})/)||[])[1];
+$("sifKaydet").onclick=function(){var k=fs.kod.value.trim(),p=fs.yeni.value,m=$("sifMsg2"),t=fs.tel.value.trim(),b=this;
+ function sm(x,ok,fl){clr(fs);m.className="cmsg2 "+(ok?"ok":"err");m.textContent=(ok?"✓ ":"⚠ ")+x;b.classList.remove("busy");b.textContent=b.dataset.t||"Şifreyi kaydet ve giriş yap";if(!ok)(fl||[]).forEach(bad);try{m.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}}
+ b.dataset.t=b.dataset.t||b.textContent;
+ if(!/^\d{6}$/.test(k))return sm("6 haneli kodu yazın.",false,[fs.kod]);
+ if(p.length<8||!/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(p)||!/\d/.test(p))return sm("Şifre en az 8 karakter olmalı ve harf ile rakam içermeli.",false,[fs.yeni]);
+ b.textContent="Kaydediliyor…";b.classList.add("busy");
+ post({islem:"sifre_yenile",tel:t,kod:k,sifre:p}).then(function(r){if(!r.ok)return sm(r.hata||"Şifre yenilenemedi.",false,/kod/i.test(r.hata||"")?[fs.kod]:[fs.yeni]);b.classList.remove("busy");b.classList.add("done");b.textContent="✓ Şifre kaydedildi";setTimeout(function(){kaydet(r);hesap(r.uye)},700)}).catch(function(){sm("Bağlantı sorunu, tekrar deneyin.",false)})};
+var GECT="";var JT=(location.search.match(/[?&]sifre=([a-f0-9]{64})/)||[])[1];
 fy.addEventListener("submit",function(e){e.preventDefault();var p=fy.sifre.value;if(p.length<8||!/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(p)||!/\d/.test(p))return msg(fy,"Şifre en az 8 karakter olmalı ve harf ile rakam içermeli.");
- post({islem:"sifre_yenile",jeton:JT,sifre:p}).then(function(r){if(!r.ok)return msg(fy,r.hata||"Şifre yenilenemedi.");kaydet(r);try{history.replaceState(null,"","/uyelik/#uye-ol")}catch(x){}hesap(r.uye)}).catch(function(){msg(fy,"Bağlantı sorunu, tekrar deneyin.")})});
-fg.addEventListener("submit",function(e){e.preventDefault();post({islem:"giris",tel:fg.tel.value,sifre:fg.sifre.value}).then(function(r){if(!r.ok)return msg(fg,r.hata||"Giriş yapılamadı.");kaydet(r);hesap(r.uye)}).catch(function(){msg(fg,"Bağlantı sorunu, tekrar deneyin.")})});
+ post(GECT?{islem:"sifre_degistir",token:GECT,sifre:p}:{islem:"sifre_yenile",jeton:JT,sifre:p}).then(function(r){if(!r.ok)return msg(fy,r.hata||"Şifre yenilenemedi.");kaydet(r);try{history.replaceState(null,"","/uyelik/#uye-ol")}catch(x){}hesap(r.uye)}).catch(function(){msg(fy,"Bağlantı sorunu, tekrar deneyin.")})});
+fg.addEventListener("submit",function(e){e.preventDefault();post({islem:"giris",tel:fg.tel.value,sifre:fg.sifre.value}).then(function(r){if(!r.ok)return msg(fg,r.hata||"Giriş yapılamadı.");if(r.gecici){GECT=r.token;$("gecNot").style.display="";tab("yeni");try{fy.sifre.focus()}catch(x){}return}kaydet(r);hesap(r.uye)}).catch(function(){msg(fg,"Bağlantı sorunu, tekrar deneyin.")})});
 $("uyCikis").onclick=function(){try{localStorage.removeItem(K);sessionStorage.removeItem("kxUyeD")}catch(e){}location.reload()};
 var t=null;try{t=localStorage.getItem(K)}catch(e){}
 if(t)fetch(API,{headers:{Authorization:"Bearer "+t}}).then(function(r){return r.json()}).then(function(r){if(r.ok)hesap(r.uye,/#uye-ol|#giris/.test(location.hash));else try{localStorage.removeItem(K)}catch(e){}}).catch(function(){});
