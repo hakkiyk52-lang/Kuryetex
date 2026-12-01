@@ -1055,7 +1055,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 var d=document.querySelector(".mnav .mdr");if(!d||d.dataset.kxm)return;d.dataset.kxm="1";
 var g=d.querySelector(".mgrid"),L=d.querySelector(".mlist");if(!g||!L)return;
 var lg=(document.documentElement.lang||"tr").slice(0,2);
-var T=({tr:{dg:"Diğer hizmetler",bl:"Bölgeler (39 ilçe)",sy:"Diğer sayfalar",hs:"Hesabım"},en:{dg:"Other services",bl:"Districts (39)",sy:"More pages",hs:"My account"},ar:{dg:"خدمات أخرى",bl:"المناطق (39 منطقة)",sy:"صفحات أخرى",hs:"حسابي"}})[lg]||{dg:"Diğer hizmetler",bl:"Bölgeler (39 ilçe)",sy:"Diğer sayfalar",hs:"Hesabım"};
+var T=({tr:{dg:"Diğer hizmetler",bl:"Bölgeler (39 ilçe)",sy:"Diğer sayfalar",hs:"Hesabım",tl:"Teslimatlar"},en:{dg:"Other services",bl:"Districts (39)",sy:"More pages",hs:"My account",tl:"Deliveries"},ar:{dg:"خدمات أخرى",bl:"المناطق (39 منطقة)",sy:"صفحات أخرى",hs:"حسابي",tl:"التسليمات"}})[lg]||{dg:"Diğer hizmetler",bl:"Bölgeler (39 ilçe)",sy:"Diğer sayfalar",hs:"Hesabım",tl:"Teslimatlar"};
 var H=d.querySelectorAll(".mh5"),hH=H[0],pH=H[1];
 function seg(a){return(a.getAttribute("href")||"").replace(/[?#].*$/,"").replace(/\/$/,"").split("/").pop()}
 function bul(k,s){return[].filter.call(k.children,function(a){return seg(a)===s})[0]}
@@ -1066,11 +1066,14 @@ var w=document.createElement("div");w.className="macc";g.parentNode.insertBefore
 function satir(a){if(a){a.classList.remove("mt");a.classList.add("mrow");w.appendChild(a)}}
 ["moto-kurye","eczane-kurye","aracli-kurye"].forEach(function(s){satir(bul(g,s))});
 var kur=bul(g,"kurumsal");
-var dt=document.createElement("details");dt.className="mac";var sm=document.createElement("summary");sm.innerHTML='<i aria-hidden="true">📦</i><span></span>';sm.lastChild.textContent=T.dg;dt.appendChild(sm);dt.appendChild(g);w.appendChild(dt);
 var il=[].filter.call(L.children,function(a){return/#ilceler$/.test(a.getAttribute("href")||"")})[0];
 if(il){il.classList.remove("mp");il.classList.add("mrow");var x=il.querySelector("em");if(x)x.remove();var y=il.querySelector("span");if(y)y.textContent=T.bl;w.appendChild(il)}
 if(kur)satir(kur);
+var gal=bul(g,"teslimatlar");
+var dt=document.createElement("details");dt.className="mac";var sm=document.createElement("summary");sm.innerHTML='<i aria-hidden="true">📦</i><span></span>';sm.lastChild.textContent=T.dg;dt.appendChild(sm);dt.appendChild(g);w.appendChild(dt);
 var q=document.createElement("div");q.className="mql";
-["fiyatlar","rehber","iletisim"].forEach(function(s){var a=bul(L,s);if(a)q.appendChild(a)});
+var fy=bul(L,"fiyatlar");if(fy)q.appendChild(fy);
+if(gal){var ga=document.createElement("a");ga.className="mp";ga.href=gal.getAttribute("href");ga.textContent=T.tl;q.appendChild(ga);gal.remove()}
+["rehber","iletisim"].forEach(function(s){var a=bul(L,s);if(a)q.appendChild(a)});
 if(pH){pH.parentNode.insertBefore(q,pH);var dp=document.createElement("details");dp.className="mpg";var s2=document.createElement("summary");s2.textContent=T.sy;dp.appendChild(s2);pH.parentNode.insertBefore(dp,pH);dp.appendChild(L);pH.remove()}
 }catch(e){}})();
