@@ -99,17 +99,19 @@ h+='<article class="kxrv-c"><div class="kxrv-u"><span class="kxrv-a" style="back
 h+='</div></div><div class="kxrv-nv"><button type="button" class="kxrv-ar p" aria-label="'+esc(L.p)+'">‹</button><span class="kxrv-ct" aria-live="polite"></span><button type="button" class="kxrv-ar x" aria-label="'+esc(L.x)+'">›</button></div></div>';
 box.innerHTML=h;
 var tr=box.querySelector(".kxrv-tr"),cards=tr.children,ct=box.querySelector(".kxrv-ct"),n=cards.length,cur=0,paused=false;
-kxMarquee(tr,8,null);
-[].forEach.call(cards,function(c){var p=c.querySelector(".kxrv-t"),b=c.querySelector(".kxrv-m");if(p.scrollHeight>p.clientHeight+4){b.style.visibility="visible";b.onclick=function(){paused=true;if(tr.kxHold)tr.kxHold(1e9);var o=c.classList.toggle("op");b.textContent=o?M.less:M.more}}});
+var hold=0;tr.kxHold=function(ms){hold=Date.now()+ms};
+[].forEach.call(cards,function(c){var p=c.querySelector(".kxrv-t"),b=c.querySelector(".kxrv-m");if(p.scrollHeight>p.clientHeight+4){b.style.visibility="visible";b.onclick=function(){tr.kxHold(1e9);var o=c.classList.toggle("op");b.textContent=o?M.less:M.more}}});
 function step(){return cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:tr.clientWidth}
 function go(k){cur=(k+n)%n;if(tr.kxHold)tr.kxHold(5000);tr.scrollTo({left:cur*step(),behavior:"smooth"});}
-function mark(){var s=step();cur=Math.round(tr.scrollLeft/(s||1))%n;ct.textContent=(cur+1)+" / "+n}
+function mark(){var s=step();cur=tr.scrollLeft>=tr.scrollWidth-tr.clientWidth-2?n-1:Math.round(tr.scrollLeft/(s||1))%n;ct.textContent=(cur+1)+" / "+n}
 tr.addEventListener("scroll",function(){clearTimeout(tr._t);tr._t=setTimeout(mark,80)},{passive:true});
-box.querySelector(".kxrv-ar.p").onclick=function(){paused=true;go(cur-1)};
-box.querySelector(".kxrv-ar.x").onclick=function(){paused=true;go(cur+1)};
-["touchstart","pointerdown","mouseenter","focusin"].forEach(function(ev){tr.addEventListener(ev,function(){paused=true},{passive:true})});
+box.querySelector(".kxrv-ar.p").onclick=function(){go(cur-1)};
+box.querySelector(".kxrv-ar.x").onclick=function(){go(cur+1)};
+["touchstart","pointerdown","mouseenter","focusin","wheel"].forEach(function(ev){tr.addEventListener(ev,function(){tr.kxHold(8000)},{passive:true})});tr.addEventListener("mouseleave",function(){tr.kxHold(2500)});
 mark();setInterval(function(){if(!document.hidden)mark()},400);
-var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,vis=true;
+if("IntersectionObserver" in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(tr);
+if(!rm)setInterval(function(){if(Date.now()>hold&&vis&&!document.hidden){mark();var k=cur+1;hold=0;cur=(k+n)%n;tr.scrollTo({left:cur*step(),behavior:"smooth"})}},5000);
 
 }
 function kxMarquee(tr,secPerCard,onUserStop){if(!tr||tr._mq)return;tr._mq=1;try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){}
