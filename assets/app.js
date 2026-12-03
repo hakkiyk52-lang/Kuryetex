@@ -178,14 +178,13 @@ window.__hv=true;window.__rs={};window.__RF=function(k,f){if(window.__hv&&!docum
   tmb.forEach(function(b){b.addEventListener("click",function(){setTm(b.getAttribute("data-t"));reset()})});if(tmc){tmc.addEventListener("input",reset);tmc.addEventListener("change",reset)}
   var lastTx=0;function cevreSync(){var rt=$("rowTm");if(!rt||typeof from==="undefined"||!from||!to)return;var fv=val(from)||"",tv0=val(to)||"";var c=!(cur&&cur.np)&&!!((C.D[fv]&&C.D[fv].il)||(C.D[tv0]&&C.D[tv0].il)||/^CITY:/.test(fv)||/^CITY:/.test(tv0));var n=$("cevNote");if(c){window.__kxCev=1;rt.classList.add("kx-cevh");if(tmv!=="90 dakika (Express teslim)")setTm("90 dakika (Express teslim)");if(!n){n=document.createElement("small");n.id="cevNote";n.style.cssText="display:block;margin:8px 0;color:#0f5132;font-weight:600";rt.parentNode.insertBefore(n,rt)}n.textContent=_t("Şehirler arası gönderide süre seçilmez: kurye alır, beklemeden doğrudan götürür. Teslim süresi WhatsApp'ta netleşir.");n.hidden=false}else if(window.__kxCev){window.__kxCev=0;rt.classList.remove("kx-cevh");setTm("");if(n)n.hidden=true}}
 
-  // teslim süresine göre oran: 60 dk VIP, 90 dk standart, sonrası %15; 3 saatten itibaren her ek saatte +%5 (en fazla %30)
+  // teslim süresine göre oran: 60 dk VIP, 90 dk standart, sonrası %15; 3 saatin üzerinde ek 100 TL (kademe yok)
   function tmF(m){m=Math.ceil(m);if(m<=60)return C.TF_VIP||.4;if(m<=90)return 0;return -(C.TF_DAY||.15)}
-  // 3 saat ve sonrası: normal fiyattan ek indirim (yüzde ya da en az tutar, hangisi büyükse)
-  var TF_EK=C.TF_EK||[[.05,80],[.10,160],[.15,240],[.20,300]];
-  function tmK(m){m=Math.ceil(m);return m<180?-1:Math.min(TF_EK.length-1,Math.floor((m-180)/60))}
+  var TF_EK=[[0,100]]; // 3 saatin üzerinde: gün içi (2,5–3 saat) fiyatından sabit 100 TL indirim (en fazla)
+  function tmK(m){m=Math.ceil(m);return m<=180?-1:0}
   function tmM(){var v=tmc&&tmc.value;if(!/^\d{2}:\d{2}$/.test(v||""))return null;var h=v.split(":"),n=new Date(),t=new Date(),D0=window.__kxTmDay||0;t.setHours(+h[0],+h[1],0,0);if(D0)t.setDate(t.getDate()+D0);var m=(t-n)/60000;if(m<0)m+=1440;return m}
   function tmInfo(){var I=$("tmcInfo");if(!I)return;var m=tmM();if(m==null){I.textContent="";return}var tm=Math.round(m),hr=Math.floor(tm/60),mi=tm%60,k=tmK(m),f=tmF(m),D0=window.__kxTmDay||0;
-    I.textContent=(D0?(window.__kxTmDayL||"")+" "+tmc.value:(hr?hr+" "+_t("saat")+" ":"")+(mi?mi+" "+_t("dk")+" ":"")+_t("sonra"))+" · "+(k>=0?"%"+Math.round(TF_EK[k][0]*100)+" "+_t("indirim"):f>0?"VIP +%"+Math.round(f*100):f<0?"%"+Math.round(-f*100)+" "+_t("indirim"):_t("standart fiyat"))}
+    I.textContent=(D0?(window.__kxTmDayL||"")+" "+tmc.value:(hr?hr+" "+_t("saat")+" ":"")+(mi?mi+" "+_t("dk")+" ":"")+_t("sonra"))+" · "+(f>0?"VIP +%"+Math.round(f*100):f<0?"%"+Math.round(-f*100)+" "+_t("indirim"):_t("standart fiyat"))}
   // alarm kurar gibi kaydırmalı saat seçici (saat + 5 dakikalık dakika)
   (function(){var I=$("tmcIn");if(!I||!tmc)return;function pad(x){return("0"+x).slice(-2)}
     I.style.display="none";var IH=44,st=document.createElement("style");
